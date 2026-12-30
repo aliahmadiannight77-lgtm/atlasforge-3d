@@ -1,11 +1,11 @@
-# AtlasForge 3D SDK v0.1.1
+# AtlasForge 3D SDK v0.1.2
 
-A lightweight index of original, visual-only game assets. The first release is a stylized F-35-inspired exterior, distributed with mesh/material metadata and its separate CC BY 4.0 art license.
+A lightweight index of original, visual-only game assets. The catalog includes two original exterior art previews, F-35-inspired exterior and Atlas Ocean Gallery, with verified mesh/material metadata and separate CC BY 4.0 art licenses.
 
 Install from the direct package archive:
 
 ```bash
-npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.1.1.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.1.2.tgz
 ```
 
 ```js
