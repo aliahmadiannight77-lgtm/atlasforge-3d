@@ -1,0 +1,6 @@
+/models/*
+  Access-Control-Allow-Origin: *
+/catalog.json
+  Access-Control-Allow-Origin: *
+/downloads/*
+  Access-Control-Allow-Origin: *

@@ -1,0 +1,136 @@
+let webgl;
+function supportsGL() {
+  if (webgl === undefined) {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    webgl = !!gl;
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+  return webgl;
+}
+export function mount(stage, m, interactive) {
+  const viewer = stage.parentElement;
+  const status = (s) => {
+    if (interactive) viewer.querySelector("[role=status]").textContent = s;
+  };
+  const control = (k) => viewer.querySelector(`[data-control="${k}"]`);
+  const camera = ["out", "in", "reset"];
+  function controls(fn) {
+    if (interactive)
+      camera.forEach((k, i) => {
+        const btn = control(k);
+        btn.disabled = !fn;
+        btn.onclick = fn ? () => fn(i) : null;
+      });
+  }
+  if (interactive) {
+    const full = control("full");
+    full.onclick = async () => {
+      if (document.fullscreenElement) return document.exitFullscreen();
+      try {
+        await viewer.requestFullscreen();
+      } catch {
+        const overlay = document.createElement("dialog");
+        overlay.className = "expanded";
+        viewer.before(overlay);
+        overlay.append(viewer);
+        overlay.showModal();
+        full.onclick = () => overlay.close();
+        overlay.onclose = () => {
+          overlay.replaceWith(viewer);
+          full.onclick = expand;
+          full.focus();
+        };
+      }
+    };
+    const expand = full.onclick;
+  }
+  let token = 0;
+  async function load() {
+    const id = ++token,
+      valid = () => id === token && stage.isConnected;
+    controls(null);
+    status("Loading GLB…");
+    stage.replaceChildren();
+    stage.setAttribute("aria-busy", "true");
+    function ready() {
+      stage.setAttribute("aria-busy", "false");
+    }
+    async function software() {
+      if (!valid()) return;
+      try {
+        const { createSoftwarePreview } =
+          await import("./software-preview-white-v012.js");
+        if (!valid()) return;
+        const tools = await createSoftwarePreview(m.file, stage, status, valid);
+        if (valid()) {
+          controls((i) => tools.children[i].click());
+          ready();
+        }
+      } catch {
+        if (!valid()) return;
+        ready();
+        const msg = document.createElement("div");
+        msg.textContent = interactive
+          ? "Could not load this model. "
+          : "Open model to retry";
+        if (interactive) {
+          const retry = document.createElement("button");
+          retry.className = "btn";
+          retry.textContent = "Retry";
+          retry.onclick = load;
+          msg.append(retry);
+        }
+        stage.replaceChildren(msg);
+        status("Preview unavailable");
+      }
+    }
+    try {
+      if (!supportsGL()) return software();
+      await import("./vendor/model-viewer.min.js");
+      if (!valid()) return;
+      const mv = document.createElement("model-viewer");
+      const orbit =
+        m.category === "naval" ? "56deg 68deg 88%" : "-134deg 62deg 91%";
+      mv.alt = m.name;
+      mv.cameraOrbit = orbit;
+      mv.interactionPrompt = "none";
+      mv.shadowIntensity = 0.65;
+      mv.environmentImage = "neutral";
+      mv.cameraControls = interactive;
+      mv.touchAction = "pan-y";
+      mv.addEventListener(
+        "load",
+        () => {
+          if (!valid() || !mv.isConnected) return;
+          ready();
+          status("Drag to rotate · Pinch or scroll to zoom");
+          controls((i) => {
+            if (i === 2) {
+              mv.resetTurntableRotation();
+              mv.cameraTarget = "auto auto auto";
+              mv.cameraOrbit = orbit;
+              mv.fieldOfView = "auto";
+              mv.jumpCameraToGoal();
+            } else mv.zoom(i ? 3 : -3);
+          });
+        },
+        { once: true },
+      );
+      mv.addEventListener(
+        "error",
+        () => {
+          if (valid()) {
+            mv.remove();
+            software();
+          }
+        },
+        { once: true },
+      );
+      stage.append(mv);
+      mv.src = m.file;
+    } catch {
+      await software();
+    }
+  }
+  load();
+}

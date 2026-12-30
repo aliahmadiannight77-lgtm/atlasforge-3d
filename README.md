@@ -3,7 +3,7 @@
 A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.1.2 lists two preview artworks and seven collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.1.2.tgz` and run `npm install ./atlasforge-3d-0.1.2.tgz`.
 
 ## Registry website
-The web interface provides a documentation sidebar, direct GitHub tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
+The web interface provides a documentation sidebar, direct versioned Worker tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
 
 ## Studio design
 See [design reference review](DESIGN-REFERENCES.md) for all six libraries and the native, free-pattern adaptations.
@@ -13,3 +13,9 @@ The F-35-inspired exterior is an original stylized, nonfunctional game-art previ
 
 ## Atlas Ocean Gallery (SDK 0.1.2)
 Original fictional maritime aviation exhibition vessel (asset v0.1.0) with static exterior artwork, decorative glider displays, 46,860 triangles and 11 materials. Licensed CC BY 4.0; re-import verified. The model is not a real ship replica or functional simulation.
+
+## Registry development
+
+Serve `dist` over HTTP, for example with `python3 -m http.server 8080 --directory dist`. The active UI entry point is `dist/assets/registry.js`. It reads `catalog.json`, uses the shared icon set and guide modules, and loads the viewer through `viewport.js`. The legacy versioned UI entry points are retained for compatibility. No frontend build step is required.
+
+Check the overview, category and asset hash routes with and without WebGL2. The fallback uses actual GLB faces with basic shading, without textures. Check the dark, light and system settings, reduced motion, drawer keyboard navigation, command palette, copied commands and file hashes. Public GLBs, catalog and archives allow cross-origin reads via `dist/_headers`.
