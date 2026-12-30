@@ -35,18 +35,26 @@ export async function createSoftwarePreview(url, stage, onStatus, valid) {
           ),
     );
   }
-  // This fallback intentionally accepts self-contained static, untransformed art meshes only.
-  if (g.nodes.some((n) => n.matrix || n.translation || n.rotation || n.scale))
-    throw Error("Unsupported transform");
-  const triangles = [];
+  // Catalog geometry consists of flat static nodes. Reuse accessors for deck aircraft.
+  if (g.nodes.some((n) => n.matrix || n.rotation || n.children?.length))
+    throw Error("Unsupported hierarchy");
+  const cache = new Map();
+  function access(id) {
+    if (!cache.has(id)) cache.set(id, read(id));
+    return cache.get(id);
+  }
+  const batches = [];
+  let count = 0;
   let lo = [Infinity, Infinity, Infinity],
     hi = [-Infinity, -Infinity, -Infinity];
   for (const n of g.nodes) {
     if (n.mesh == null) continue;
     for (const p of g.meshes[n.mesh].primitives) {
       if (p.mode !== undefined && p.mode !== 4) continue;
-      const pos = read(p.attributes.POSITION),
-        idx = p.indices != null ? read(p.indices) : pos.map((_, i) => i);
+      const pos = access(p.attributes.POSITION).map((v) =>
+          v.map((x, k) => x * (n.scale?.[k] ?? 1) + (n.translation?.[k] ?? 0)),
+        ),
+        idx = p.indices != null ? access(p.indices) : pos.map((_, i) => i);
       const material = g.materials?.[p.material]?.pbrMetallicRoughness
         ?.baseColorFactor || [0.5, 0.5, 0.5, 1];
       const color = material
@@ -57,15 +65,18 @@ export async function createSoftwarePreview(url, stage, onStatus, valid) {
           lo[k] = Math.min(lo[k], v[k]);
           hi[k] = Math.max(hi[k], v[k]);
         }
-      for (let j = 0; j < idx.length; j += 3) {
-        let v = [pos[idx[j]], pos[idx[j + 1]], pos[idx[j + 2]]];
-        if (v.some((x) => !x)) throw Error("Invalid face");
-        triangles.push({ v, color });
-        if (triangles.length > 50000) throw Error("Software viewer limit");
-      }
+      count += idx.length / 3;
+      if (count > 250000 || idx.some((i) => i >= pos.length))
+        throw Error("Invalid mesh or software viewer limit");
+      batches.push({
+        pos,
+        idx,
+        color,
+        projected: new Float32Array(pos.length * 3),
+      });
     }
   }
-  if (!triangles.length || !valid()) throw Error("No triangles");
+  if (!count || !valid()) throw Error("No triangles");
   const center = lo.map((v, i) => (v + hi[i]) / 2),
     radius = Math.max(...hi.map((v, i) => v - lo[i])) / 2 || 1;
   const canvas = document.createElement("canvas");
@@ -122,25 +133,76 @@ export async function createSoftwarePreview(url, stage, onStatus, valid) {
     width = 1,
     height = 1,
     ratio = Math.min(devicePixelRatio, 2);
-  function turn(v) {
-    let [x, y, z] = v.map((n, i) => (n - center[i]) / radius);
-    let xx = x * Math.cos(yaw) + z * Math.sin(yaw),
-      zz = -x * Math.sin(yaw) + z * Math.cos(yaw);
-    return [
-      xx,
-      y * Math.cos(pitch) - zz * Math.sin(pitch),
-      y * Math.sin(pitch) + zz * Math.cos(pitch),
-    ];
-  }
-  function project(v) {
-    const p = turn(v),
-      k = 4 / (4 - p[2]),
-      scale = Math.min(width * 0.48, height * 0.56) * zoom;
-    return {
-      p,
-      x: width / 2 + p[0] * scale * k,
-      y: height / 2 - p[1] * scale * k,
-    };
+  // Orthographic projection keeps depth linear across each face. Per-pixel depth
+  // avoids painting large hull triangles over nearby railings and parked aircraft.
+  let image, depth;
+  function rasterize(w, h) {
+    if (image?.width !== w || image.height !== h) {
+      image = c.createImageData(w, h);
+      depth = new Float32Array(w * h);
+    }
+    depth.fill(-Infinity);
+    const pixels = image.data;
+    pixels.fill(255);
+    const cy = Math.cos(yaw),
+      sy = Math.sin(yaw),
+      cp = Math.cos(pitch),
+      sp = Math.sin(pitch);
+    const scale = (Math.min(w * 0.45, h * 0.55) * zoom) / radius;
+    for (const { pos, idx, color, projected: P } of batches) {
+      for (let i = 0; i < pos.length; i++) {
+        const x = pos[i][0] - center[0],
+          y = pos[i][1] - center[1],
+          z = pos[i][2] - center[2];
+        const forward = z * cy - x * sy;
+        P[i * 3] = w / 2 + (x * cy + z * sy) * scale;
+        P[i * 3 + 1] = h / 2 - (y * cp - forward * sp) * scale;
+        P[i * 3 + 2] = (y * sp + forward * cp) * scale;
+      }
+      for (let i = 0; i < idx.length; i += 3) {
+        const a = idx[i] * 3,
+          b = idx[i + 1] * 3,
+          d = idx[i + 2] * 3;
+        const x = P[a],
+          y = P[a + 1],
+          z = P[a + 2];
+        const ux = P[b] - x,
+          uy = P[b + 1] - y,
+          uz = P[b + 2] - z;
+        const vx = P[d] - x,
+          vy = P[d + 1] - y,
+          vz = P[d + 2] - z;
+        const nz = ux * vy - uy * vx;
+        if (Math.abs(nz) < 0.001) continue;
+        const left = Math.max(0, Math.ceil(Math.min(x, P[b], P[d]))),
+          right = Math.min(w - 1, Math.floor(Math.max(x, P[b], P[d])));
+        const top = Math.max(0, Math.ceil(Math.min(y, P[b + 1], P[d + 1]))),
+          bottom = Math.min(h - 1, Math.floor(Math.max(y, P[b + 1], P[d + 1])));
+        if (left > right || top > bottom) continue;
+        const nx = uy * vz - uz * vy,
+          ny = uz * vx - ux * vz;
+        const intensity =
+          0.55 +
+          0.6 *
+            Math.abs(
+              (-0.4 * nx - 0.65 * ny + 0.64 * nz) /
+                Math.sqrt(nx * nx + ny * ny + nz * nz),
+            );
+        for (let j = top; j <= bottom; j++)
+          for (let k = left; k <= right; k++) {
+            const u = ((k - x) * vy - (j - y) * vx) / nz,
+              v = ((j - y) * ux - (k - x) * uy) / nz;
+            if (u < 0 || v < 0 || u + v > 1) continue;
+            const t = z + u * uz + v * vz,
+              offset = j * w + k;
+            if (t <= depth[offset]) continue;
+            depth[offset] = t;
+            for (let channel = 0; channel < 3; channel++)
+              pixels[offset * 4 + channel] = color[channel] * intensity + 10;
+          }
+      }
+    }
+    c.putImageData(image, 0, 0);
   }
   let pending = false;
   function draw() {
@@ -156,58 +218,14 @@ export async function createSoftwarePreview(url, stage, onStatus, valid) {
     if (!r.width || !r.height) return;
     width = r.width;
     height = r.height;
-    let w = Math.round(width * ratio),
-      h = Math.round(height * ratio);
+    const density = Math.min(ratio, Math.sqrt(2000000 / (width * height)));
+    let w = Math.max(1, Math.round(width * density)),
+      h = Math.max(1, Math.round(height * density));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
     }
-    c.setTransform(ratio, 0, 0, ratio, 0, 0);
-    c.fillStyle = "#ffffff";
-    c.fillRect(0, 0, width, height);
-    const projected = new Map();
-    function once(vertex) {
-      if (!projected.has(vertex)) projected.set(vertex, project(vertex));
-      return projected.get(vertex);
-    }
-    const faces = triangles
-      .map((f) => {
-        const v = f.v.map(once);
-        return {
-          v,
-          color: f.color,
-          z: (v[0].p[2] + v[1].p[2] + v[2].p[2]) / 3,
-        };
-      })
-      .sort((a, b) => a.z - b.z);
-    c.lineJoin = "round";
-    for (const f of faces) {
-      let [a, b, d] = f.v.map((v) => v.p),
-        u = b.map((n, i) => n - a[i]),
-        w = d.map((n, i) => n - a[i]),
-        n = [
-          u[1] * w[2] - u[2] * w[1],
-          u[2] * w[0] - u[0] * w[2],
-          u[0] * w[1] - u[1] * w[0],
-        ],
-        len = Math.hypot(...n) || 1,
-        light =
-          0.72 + 0.44 * Math.abs((-0.4 * n[0] + 0.6 * n[1] + 0.7 * n[2]) / len);
-      const col =
-        "rgb(" +
-        f.color
-          .map((v) => Math.min(255, Math.round(v * light + 22)))
-          .join(",") +
-        ")";
-      c.beginPath();
-      f.v.forEach((v, i) => (i ? c.lineTo(v.x, v.y) : c.moveTo(v.x, v.y)));
-      c.closePath();
-      c.fillStyle = col;
-      c.fill();
-      c.strokeStyle = col;
-      c.lineWidth = 0.65;
-      c.stroke();
-    }
+    rasterize(w, h);
   }
   function clamp(v, a, b) {
     return Math.min(b, Math.max(a, v));

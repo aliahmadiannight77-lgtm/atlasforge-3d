@@ -46,10 +46,15 @@ console.log(url, model.license)`,
 export function docs(path, v, models) {
   if (path === "changelog")
     return (
-      `<h1>Changelog</h1><section class="panel"><h2>Registry interface</h2><p>Live model cards, responsive navigation and fullscreen inspection. SDK unchanged.</p></section>` +
+      `<h1>Changelog</h1><section class="panel"><h2>Registry interface</h2><p>Live model cards, responsive navigation and fullscreen inspection. </p></section>` +
       [
         [
           v,
+          "Studio 07",
+          "Kestrel 07 and Meridian 07 replace the original previews under their existing IDs. Earlier archives retain their original files.",
+        ],
+        [
+          "0.1.2",
           "Atlas Ocean Gallery",
           "Added the fictional maritime exhibition vessel.",
         ],

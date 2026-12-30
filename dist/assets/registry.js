@@ -248,7 +248,7 @@ function boot({ version, models, categories }) {
       Meshes: m.meshCount,
       Materials: m.materialCount,
       Textures: m.textureCount,
-      "UV mapped": m.uvMapped ? "Yes" : "No",
+      "UV mapped": m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
     };
     page.innerHTML = `<div class="heading"><h1>${m.name}</h1><a class="btn primary" href="${m.file}" download>${icon("download")} Download GLB</a></div>
  <div class="inspect"><section class="viewer"><div class="stage"></div><div class="bar"><span role="status">Loading…</span><div class="row">

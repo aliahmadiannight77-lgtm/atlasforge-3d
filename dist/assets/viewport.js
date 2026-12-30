@@ -90,7 +90,7 @@ export function mount(stage, m, interactive) {
       if (!valid()) return;
       const mv = document.createElement("model-viewer");
       const orbit =
-        m.category === "naval" ? "56deg 68deg 88%" : "-134deg 62deg 91%";
+        m.category === "naval" ? "56deg 68deg 101%" : "-134deg 62deg 91%";
       mv.alt = m.name;
       mv.cameraOrbit = orbit;
       mv.interactionPrompt = "none";
