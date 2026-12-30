@@ -182,7 +182,11 @@ function boot({ version, models, categories }) {
       e.preventDefault();
       select(idx + (e.key === "ArrowDown" ? 1 : -1));
     }
-    if (e.key === "Enter") $("#results [aria-selected=true]")?.click();
+    if (e.key === "Enter" && !e.isComposing) {
+      // Closing the dialog restores focus to the trigger before the default click.
+      e.preventDefault();
+      $("#results [aria-selected=true]")?.click();
+    }
   });
   let observer,
     category,
