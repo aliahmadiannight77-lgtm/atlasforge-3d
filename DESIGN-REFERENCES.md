@@ -14,3 +14,8 @@ AtlasForge remains a static HTML/CSS/JavaScript website on Cloudflare. The inter
 Paid Pro samples were not copied or installed. Third-party React implementations were not imported, both to retain the existing buildless architecture and to avoid redistributing code with unverified license terms. Existing vendored model-viewer license stays unchanged.
 
 Actual catalog values drive all counters, coverage and search. No model geometry has been added.
+
+## Model presentation reference: OrganUI
+Reviewed [OrganUI](https://organui.com/), the [component catalog](https://organui.com/docs/components), [heart explorer documentation](https://github.com/organui/heart-3d) and [asset licensing](https://organui.com/docs/licences). The useful product patterns are independent model pages, neutral live viewports with keyboard/touch camera controls, synchronized selection of visible exterior artwork, source/license credits, reproducible model checks, clear preview fallback, and individual installation instructions.
+
+For AtlasForge, use these patterns for nonfunctional game-art exteriors only. Each future visual release should include original/authorized exterior geometry, GLB import validation, render images, a named model page, file size and mesh/art metadata, code and download controls, clearly stated license and limitations, and responsive functional QA. No functional or engineering weapon designs, internal mechanisms, operational specifications, or actual models are included in this website phase.
