@@ -77,3 +77,12 @@ footer{padding:26px 0;margin-top:35px}footer strong{display:flex;align-items:cen
 /* Final accessibility adjustments. */
 .hero p,main>section>p{font-size:16px}.section-heading p,.collection p{font-size:14px}.registry-metrics article div span:not([data-icon]){font-size:12px}.nav-group>p,.aside-search label{font-size:11px}
 @media(max-width:680px){.hero p{font-size:15px}.collection p{font-size:12px}.registry-metrics article div span:not([data-icon]){font-size:11px}}
+
+/* Prism identity: subtle cool highlights across the existing interface. */
+:root{--accent:#a9e3ff;--accentText:#102039}
+body.light{--accent:#235f99;--accentText:#fff}
+.hero-art{background:radial-gradient(ellipse at 60% 48%,#4682b63a,transparent 65%),radial-gradient(circle,var(--line) .75px,transparent 1px);background-size:auto,16px 16px}
+.brand-icon{box-shadow:0 2px 6px var(--shadow)}
+.hero{min-height:320px}
+@media(min-width:1450px){.hero{min-height:360px}.hero-copy{padding-top:32px;padding-bottom:32px}}
+@media(min-width:901px) and (max-width:1449px){.hero-copy{padding-top:28px;padding-bottom:28px}.hero-art img{max-height:365px}}
