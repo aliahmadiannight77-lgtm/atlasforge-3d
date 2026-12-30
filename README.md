@@ -1,9 +1,12 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. Version 0.1.0 contains seven planned collections and no released models. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.1.0.tgz` and run `npm install ./atlasforge-3d-0.1.0.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.1.1 lists one preview artwork and seven collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.1.1.tgz` and run `npm install ./atlasforge-3d-0.1.1.tgz`.
 
 ## Registry website
-The web interface provides a documentation sidebar, direct GitHub tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to the asset's render image and download. No calibration/test asset is shipped.
+The web interface provides a documentation sidebar, direct GitHub tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or the original render and download. No calibration/test asset is shipped.
 
 ## Studio design
 See [design reference review](DESIGN-REFERENCES.md) for all six libraries and the native, free-pattern adaptations.
+
+## First visual asset (SDK 0.1.1)
+The F-35-inspired exterior is an original stylized, nonfunctional game-art preview (asset v0.1.0), available in the catalog with a GLB file and studio renders. Art license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), separate from SDK code. No third-party trademark rights or endorsement are granted. The asset has been re-imported into Blender and its glTF data checked. It contains no rig, animations, collision or simulation.

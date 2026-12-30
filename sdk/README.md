@@ -1,15 +1,18 @@
-# AtlasForge 3D SDK v0.1.0
-A starter catalog library for original nonfunctional visual game assets. No models have been released in this version.
+# AtlasForge 3D SDK v0.1.1
 
-Install from the local package archive:
+A lightweight index of original, visual-only game assets. The first release is a stylized F-35-inspired exterior, distributed with mesh/material metadata and its separate CC BY 4.0 art license.
+
+Install from the direct package archive:
+
 ```bash
-npm install ./atlasforge-3d-0.1.0.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.1.1.tgz
 ```
 
 ```js
-import { categories, listModels, getModelUrl } from 'atlasforge-3d';
-console.log(categories);
-console.log(listModels({category: 'aircraft'})); // [] until a model is released
+import { getModel, getModelUrl, listModels } from 'atlasforge-3d';
+const models = listModels({ category: 'aircraft' });
+const model = getModel('f35-visual');
+const file = getModelUrl(model.id, 'https://atlasforge-3d.codebox-lab.workers.dev/');
 ```
 
-A later model entry may have a file path, title, category, license, thumbnail and preview metadata. The library is not an operational simulation or engineering reference. No registry publication is claimed; this version is an installable tarball. Individual released asset licenses will be specified in their catalog records.
+The SDK package is an index, not the binary assets. The GLB is downloaded separately from the registry. No npm registry listing is claimed. Model licenses are independent of SDK source rights. Visual models are made for interactive art and games, not engineering or functional simulation.
