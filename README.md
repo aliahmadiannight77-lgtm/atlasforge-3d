@@ -4,3 +4,6 @@ A buildless static website and independent JavaScript catalog SDK for nonfunctio
 
 ## Registry website
 The web interface provides a documentation sidebar, direct GitHub tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to the asset's render image and download. No calibration/test asset is shipped.
+
+## Studio design
+See [design reference review](DESIGN-REFERENCES.md) for all six libraries and the native, free-pattern adaptations.
