@@ -427,3 +427,98 @@
     padding: 7px 9px;
   }
 }
+
+/* Sandbox workspace only: model artwork and simulation mechanics are unchanged. */
+.inStudio .workline {
+  padding: 14px 18px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  gap: 12px;
+}
+.inStudio .workline h1 { font-size: clamp(20px, 2vw, 29px); letter-spacing: -.025em; }
+.inStudio .workline .row { flex-wrap: wrap; }
+.inStudio .work {
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 24vw, 350px);
+  height: clamp(560px, calc(100dvh - 211px), 1250px);
+  gap: 14px;
+}
+.viewport-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #354354;
+  background: #101923;
+  color: #e7eef6;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px #15253917;
+}
+.viewport-heading, .viewport-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 15px;
+  font-size: 12px;
+  color: #a9bacb;
+}
+.viewport-heading { border-bottom: 1px solid #354354; }
+.viewport-label, .viewport-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.viewport-label strong { color: #eef5fb; font-weight: 650; font-size: 13px; }
+.viewport-label > span:last-child { color: #9cb1c4; }
+.live-dot { width: 7px; height: 7px; background: #65cfb5; border-radius: 50%; box-shadow: 0 0 0 3px #65cfb526; }
+.viewport-meta span { font: 11px var(--mono); white-space: nowrap; padding: 4px 8px; border: 1px solid #435264; border-radius: 6px; color: #d7e1eb; }
+.viewport-footer { border-top: 1px solid #354354; font-size: 11px; }
+.inStudio #world:not(.bigView) { height: 100%; min-height: 0; border-radius: 0; }
+.inStudio #world .tools { top: 14px; right: 14px; border-radius: 10px; }
+.inStudio #world .tools button { min-width: 42px; min-height: 42px; }
+.inStudio #world #hud {
+  left: 14px; top: 14px; bottom: auto;
+  max-width: calc(100% - 184px);
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.45;
+  border-radius: 9px;
+  padding: 8px 11px;
+  background: #101923e8;
+}
+.inStudio #world #hud:empty { display: none; }
+.inStudio .inspector { padding: 16px; border-radius: 18px; }
+.inspector-head { margin: 0 0 16px; }
+.inspector-head > span { display: block; font-size: 10px; letter-spacing: .14em; color: var(--sub); margin-bottom: 4px; }
+.inspector-head strong { display: block; font-size: 18px; letter-spacing: -.025em; color: var(--ink); }
+.inspector-head p { font-size: 12px; color: var(--sub); margin: 4px 0 0; line-height: 1.5; }
+.inStudio .tabs { top: -16px; padding: 8px 0; margin: 0 0 8px; border-bottom: 1px solid var(--line); }
+.inStudio .tabs button { min-height: 39px; font-size: 12px; border-radius: 8px; }
+.inStudio .inspector h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .045em; padding-top: 14px; border-top: 1px solid var(--line); margin: 20px 0 12px; }
+.inStudio .inspector label { font-size: 12px; gap: 8px; }
+.inStudio .inspector select { min-height: 39px; font-size: 13px; }
+.control-note { font-size: 11px; color: var(--sub); line-height: 1.5; margin: 0 0 14px; }
+.inStudio #capture:disabled { opacity: .55; cursor: wait; }
+@media (max-width: 960px) {
+  .inStudio .work { grid-template-columns: minmax(0, 1fr) 260px; }
+  .viewport-footer { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .inStudio .work { display: block; height: auto; }
+  .viewport-shell { grid-template-rows: auto clamp(320px, 48dvh, 570px) auto; border-radius: 14px; }
+  .inStudio .workline { padding: 12px; }
+  .viewport-heading, .viewport-footer { padding: 9px 10px; }
+  .viewport-meta { gap: 5px; }
+  .viewport-label > span:last-child { display: none; }
+  .inStudio #world #hud { top: 66px; left: 10px; max-width: calc(100% - 20px); }
+  .inStudio #world .tools { top: 10px; right: 10px; }
+  .inStudio .tabs { top: 0; }
+  .inStudio .inspector { overflow: visible; }
+  .inStudio .inspector label, .inStudio .inspector select { min-height: 44px; }
+  .viewport-footer span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inStudio .workline *, .inStudio .inspector *, .viewport-shell * { transition: none !important; }
+}
+.inStudio #world.bigView { width: 100%; height: 100dvh; max-height: none; }
+body.inStudio:has(#world.bigView) { overflow: hidden; }
+.inStudio #world .tools button[aria-pressed="true"] { background: #e7eef6; color: #152539; }

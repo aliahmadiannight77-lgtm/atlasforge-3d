@@ -79,7 +79,9 @@ export function studio(page, models, requested, read, save) {
  <button class="btn" id="keep">Save</button><button class="btn" id="restore">Restore</button>
  <select aria-label="PNG dimensions" id="qualityOut"><option value="1920">HD</option><option value="3840">4K</option></select>
  <button class="btn primary" id="capture">${icon("download")} PNG</button></div></div>
- <div class="work"><div id="world">
+ <div class="work"><div class="viewport-shell">
+ <div class="viewport-heading"><div class="viewport-label"><span class="live-dot" aria-hidden="true"></span><strong>Scene viewport</strong><span>Visual sandbox</span></div><div class="viewport-meta"><span id="renderState">Balanced</span><span id="viewportSize">—</span></div></div>
+ <div id="world" aria-label="Interactive 3D preview">
  <div class="tools">${button("studioPlay", "pause", "Pause animation")}${button("homeView", "history", "Reset camera")}${button("expandView", "expand", "Expand view")}</div>
  <div id="drive" hidden>${[
    ["a", "Turn left", "←"],
@@ -92,8 +94,9 @@ export function studio(page, models, requested, read, save) {
        `<button data-drive="${k}" aria-label="${title}" title="${title} · ${k.toUpperCase()}">${glyph}</button>`,
    )
    .join("")}</div>
- <div id="hud" role="status">Building scene…</div></div>
- <div class="inspector">
+ <div id="hud" role="status" aria-live="polite">Building scene…</div></div>
+ <div class="viewport-footer"><span>Orbit · drag blank space</span><span>Zoom · scroll or pinch</span><span>Esc · exit expanded view</span></div></div>
+ <aside class="inspector" aria-label="Sandbox inspector"><div class="inspector-head"><span>WORKSPACE</span><strong>Scene inspector</strong><p>Arrange, inspect and preview your scene.</p></div>
  <div class="tabs">${["Scene", "Object", "Library"].map((s) => `<button data-tab="${s}">${s === "Library" ? "Add model" : s}</button>`).join("")}</div>
  <section data-pane="Scene"><label>Preset<select id="preset">${options(Object.keys(presets))}<option>Empty scene</option><option hidden>Custom</option></select></label>
  <h3>Environment</h3>
@@ -101,6 +104,7 @@ export function studio(page, models, requested, read, save) {
  <label>Light<select id="time">${options(times)}</select></label>
  <label>Weather<select id="weather">${options(weather)}</select></label>
  <label>Rendering<select id="renderMode"><option>Balanced</option><option>Performance</option><option>High</option></select></label>
+ <label>Color grade<select id="grade"><option>Natural</option><option>Soft</option><option>Bright</option></select></label><p class="control-note">Preview lighting only; original model files stay unchanged.</p>
  <label>Playback<select id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
  <h3>Objects <span id="count"></span></h3><div id="objects"></div>
  <button class="btn wide" id="more">${icon("plus")} Add model</button>
@@ -126,7 +130,7 @@ export function studio(page, models, requested, read, save) {
  <p id="nothing">Add or select a model first.</p></section>
  <section data-pane="Library"><label><input type="search" id="filterModels" placeholder="Find a model…" aria-label="Find a model"></label>
  <div id="choices">${models.map((m) => `<button draggable="true" data-add="${m.id}">${icon("plus")}${m.name}</button>`).join("")}</div></section>
- </div></div><p class="help">Drag a model to move it. Drag empty space to orbit. Pinch or scroll to zoom. Sizes are artistic. Cutout exports a transparent background.</p>`;
+ </aside></div><p class="help">Drag a model to move it. Drag empty space to orbit. Pinch or scroll to zoom. Sizes are artistic. Cutout exports a transparent background.</p>`;
   const $ = (q) => page.querySelector(q),
     world = $("#world"),
     canvas = document.createElement("canvas");
@@ -139,6 +143,7 @@ export function studio(page, models, requested, read, save) {
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
+  canvas.setAttribute("aria-label", "3D scene preview");
   world.prepend(canvas);
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(43, 1, 0.15, 650),
@@ -161,7 +166,8 @@ export function studio(page, models, requested, read, save) {
     drag,
     dirty = true,
     timer,
-    exporting = false;
+    exporting = false,
+    contextLost = false;
   const drive = driver(page, () => active, play);
   const mark = () => {
     dirty = true;
@@ -176,6 +182,7 @@ export function studio(page, models, requested, read, save) {
       }, 2900);
   }
   function status() {
+    if (contextLost) return;
     notice(
       pending
         ? "Loading " + pending + "…"
@@ -216,9 +223,10 @@ export function studio(page, models, requested, read, save) {
     mark();
   }
   function resize() {
-    if (dead || exporting) return;
+    if (dead || exporting || contextLost) return;
     const w = world.clientWidth,
       h = world.clientHeight;
+    if (w < 2 || h < 2) return;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const mode = $("#renderMode").value;
@@ -231,9 +239,33 @@ export function studio(page, models, requested, read, save) {
           : Math.min(devicePixelRatio, 1.45),
     );
     renderer.setSize(w, h, false);
+    $("#renderState").textContent = mode;
+    $("#viewportSize").textContent = w + " × " + h;
     mark();
   }
   $("#renderMode").onchange = resize;
+  $("#grade").onchange = (e) => {
+    renderer.toneMappingExposure =
+      { Natural: 1.12, Soft: 0.88, Bright: 1.35 }[e.target.value] ?? 1.12;
+    mark();
+  };
+  const lost = (e) => {
+    e.preventDefault();
+    if (dead) return;
+    contextLost = true;
+    notice("Graphics connection interrupted. Waiting to reconnect…", true);
+    $("#capture").disabled = true;
+  };
+  const restored = () => {
+    if (dead) return;
+    contextLost = false;
+    $("#capture").disabled = exporting;
+    resize();
+    status();
+    mark();
+  };
+  canvas.addEventListener("webglcontextlost", lost);
+  canvas.addEventListener("webglcontextrestored", restored);
   const observer = new ResizeObserver(resize);
   observer.observe(world);
   resize();
@@ -818,11 +850,21 @@ export function studio(page, models, requested, read, save) {
   }
   $("#studioPlay").onclick = () => play(!moving);
   $("#homeView").onclick = reset;
-  $("#expandView").onclick = () =>
-    world.classList.toggle("bigView") && $("#expandView").focus();
+  function expanded(on) {
+    world.classList.toggle("bigView", on);
+    const b = $("#expandView");
+    const label = on ? "Exit expanded view" : "Expand view";
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", label);
+    b.title = label;
+    b.focus({ preventScroll: true });
+    mark();
+  }
+  $("#expandView").setAttribute("aria-pressed", "false");
+  $("#expandView").onclick = () => expanded(!world.classList.contains("bigView"));
   const escape = (e) => {
-    if (e.key === "Escape" && !e.defaultPrevented)
-      world.classList.remove("bigView");
+    if (e.key === "Escape" && !e.defaultPrevented && world.classList.contains("bigView"))
+      expanded(false);
   };
   document.addEventListener("keydown", escape);
   function updateDrive(dt) {
@@ -882,6 +924,10 @@ export function studio(page, models, requested, read, save) {
   function tick(now) {
     if (dead) return;
     frame = requestAnimationFrame(tick);
+    if (contextLost) {
+      last = now;
+      return;
+    }
     if (
       !dirty &&
       !drive.keys.size &&
@@ -909,9 +955,10 @@ export function studio(page, models, requested, read, save) {
     dirty = false;
     draw();
   }
-  $("#capture").onclick = () => {
-    if (pending || exporting) return notice("Please wait for the scene");
+  $("#capture").onclick = async () => {
+    if (pending || exporting || contextLost) return notice("Please wait for the scene");
     exporting = true;
+    $("#capture").disabled = true;
     const width = Number($("#qualityOut").value);
     try {
       renderer.setPixelRatio(1);
@@ -919,15 +966,17 @@ export function studio(page, models, requested, read, save) {
       camera.aspect = 16 / 9;
       camera.updateProjectionMatrix();
       draw();
-      canvas.toBlob((blob) => {
-        if (blob) download(blob, "AtlasForge-" + width + ".png");
-        if (!dead) notice(blob ? "PNG exported" : "Try HD instead");
-      });
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!dead && blob) download(blob, "AtlasForge-" + width + ".png");
+      if (!dead) notice(blob ? "PNG exported" : "Try HD instead");
     } catch {
-      notice("Try HD instead");
+      if (!dead) notice("Try HD instead");
     } finally {
       exporting = false;
-      resize();
+      if (!dead) {
+        $("#capture").disabled = contextLost;
+        resize();
+      }
     }
   };
   play(moving);
@@ -951,6 +1000,8 @@ export function studio(page, models, requested, read, save) {
     cancelAnimationFrame(frame);
     clearTimeout(timer);
     observer.disconnect();
+    canvas.removeEventListener("webglcontextlost", lost);
+    canvas.removeEventListener("webglcontextrestored", restored);
     drive.dispose();
     controls.dispose();
     document.removeEventListener("keydown", escape);
