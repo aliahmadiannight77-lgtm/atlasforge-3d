@@ -1,6 +1,6 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.1 lists 75 preview artworks and 17 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.1.tgz` and run `npm install ./atlasforge-3d-0.2.1.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.2 lists 75 preview artworks and 17 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.2.tgz` and run `npm install ./atlasforge-3d-0.2.2.tgz`.
 
 ## Registry website
 The web interface provides a documentation sidebar, direct versioned Worker tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
@@ -31,3 +31,8 @@ Ten new static GLBs cover helicopters, uncrewed aircraft, airlift, submarines, p
 
 ## USS Abraham Lincoln (SDK 0.1.6)
 The naval ID `atlas-ocean-gallery` now points to a CVN-72 exterior study (v0.3.0) with two embedded textures and partial UV coverage. Earlier packages retain their original asset URLs.
+
+
+## Studio cosmetic update (SDK 0.2.2)
+
+40 existing decorative exhibits have improved painted surface materials; Kheibar 08 has a horizontally oriented, intentionally stylized exterior. Existing asset versions are retained. Generic standalone visual FX are available at [Visual Effects](https://atlasforge-3d.codebox-lab.workers.dev/fx/). These are alpha sprite animations, not mechanical or physical simulations. Artwork is CC BY 4.0.

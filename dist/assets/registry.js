@@ -155,7 +155,7 @@ function boot({ version, models, categories }) {
       )
       .join("");
   $("#links").innerHTML =
-    `<h3>Registry</h3>${nav(general)}<h3>Simulation</h3>${nav(workspace)}<h3>Collections</h3>${nav(groups)}<h3>Developers</h3>${nav(dev)}`;
+    `<h3>Registry</h3>${nav(general)}<h3>Simulation</h3>${nav(workspace)}<h3>Collections</h3>${nav(groups)}<h3>Developers</h3>${nav(dev)}<a href="fx/">${icon("download")}Visual effects<small>NEW</small></a>`;
   $("#foot").innerHTML =
     `<a href="catalog.json" download>${icon("download")}Catalog JSON</a><div class="row"><b class="dot"></b>${models.length} models · ${categories.length} collections</div>`;
   $("#version").innerHTML =

@@ -1,0 +1,25 @@
+{
+  "title": "AtlasForge cosmetic game FX v2",
+  "description": "Decorative hand-authored sprite animation; graphics only; no physical simulation.",
+  "version": "2.0",
+  "columns": 6,
+  "rows": 4,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "frameCount": 24,
+  "alpha": true,
+  "assets": [
+    {
+      "id": "flame",
+      "file": "flame.png"
+    },
+    {
+      "id": "smoke",
+      "file": "smoke.png"
+    },
+    {
+      "id": "fire_smoke_burst",
+      "file": "fire_smoke_burst.png"
+    }
+  ]
+}
