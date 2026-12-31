@@ -92,6 +92,20 @@
   margin: 0;
   font-size: 27px;
 }
+.studioHeading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+#exitStudio {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+#exitStudio svg {
+  transform: rotate(180deg);
+}
 .workline .row {
   gap: 7px;
 }
@@ -270,8 +284,16 @@
     overflow: visible;
     padding-bottom: 18px;
   }
+  .studioHeading {
+    width: 100%;
+    justify-content: space-between;
+  }
   .workline h1 {
-    display: none;
+    font-size: 19px;
+  }
+  #exitStudio {
+    min-height: 40px;
+    font-size: 13px;
   }
   .workline .row {
     width: 100%;

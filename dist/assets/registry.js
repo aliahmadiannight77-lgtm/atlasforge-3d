@@ -125,13 +125,14 @@ function boot({ version, models, categories }) {
   const mb = (m) => (m.sizeBytes / 1e6).toFixed(2) + " MB";
   const group = (id) => categories.find((c) => c.id === id);
   const address = (m) => "asset/" + m.id;
+  const library = ["library", "All models", "box", models.length];
   const general = [
     ["home", "Overview", "home"],
-    ["studio", "Sandbox", "studio"],
     ["saved", "My collection", "heart"],
     ["compare", "Compare", "compare"],
-    ["library", "All models", "box", models.length],
+    library,
   ];
+  const workspace = [["studio", "3D Sandbox", "studio"]];
   const groups = categories.map((c) => [
     "models/" + c.id,
     c.name,
@@ -143,7 +144,7 @@ function boot({ version, models, categories }) {
     ["api", "API reference", "code"],
     ["changelog", "Changelog", "history", "v" + version],
   ];
-  const items = [...general, ...groups, ...dev];
+  const items = [...general, ...workspace, ...groups, ...dev];
   const nav = (rows) =>
     rows
       .map(
@@ -152,7 +153,7 @@ function boot({ version, models, categories }) {
       )
       .join("");
   $("#links").innerHTML =
-    `<h3>Registry</h3>${nav(general)}<h3>Collections</h3>${nav(groups)}<h3>Developers</h3>${nav(dev)}`;
+    `<h3>Registry</h3>${nav(general)}<h3>Simulation</h3>${nav(workspace)}<h3>Collections</h3>${nav(groups)}<h3>Developers</h3>${nav(dev)}`;
   $("#foot").innerHTML =
     `<a href="catalog.json" download>${icon("download")}Catalog JSON</a><div class="row"><b class="dot"></b>${models.length} models · ${categories.length} collections</div>`;
   $("#version").innerHTML =
@@ -289,7 +290,7 @@ function boot({ version, models, categories }) {
         m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
     };
     page.innerHTML = `<div class="heading"><h1>${m.name}</h1><a class="btn primary" href="${m.file}" download>${icon("download")} Download GLB</a></div>
- <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}<a class="btn" href="#studio/${m.id}">${icon("studio")} Sandbox</a><a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
+ <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}<a class="btn" href="#studio/${m.id}">${icon("studio")} Open in Sandbox</a><a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
  <div class="inspect"><section class="viewer"><div class="stage"></div><div class="bar"><span role="status">Loading…</span><div class="row">
  ${button("minus", "Zoom out", 'data-control="out"')}${button("plus", "Zoom in", 'data-control="in"')}${button("history", "Reset view", 'data-control="reset"')}${button("expand", "Fullscreen", 'data-control="full"')}</div></div></section>
  <div class="panel"><div class="heading"><h2>Asset details</h2><small>Preview v${m.version}</small></div><p>${m.description}</p><dl>${Object.entries(
@@ -355,7 +356,7 @@ function boot({ version, models, categories }) {
  ${home ? `<a class="link" href="#library">View all ${icon("arrow")}</a>` : ""}</div>
  ${
    lib
-     ? `<div class="filters"><label>${icon("search")}<input type="search" id="find" aria-label="Search models" placeholder="Search models…"></label><select id="category" aria-label="Collection">${[general[1], ...groups].map(([path, name]) => `<option value="${path}">${name}</option>`).join("")}</select>
+     ? `<div class="filters"><label>${icon("search")}<input type="search" id="find" aria-label="Search models" placeholder="Search models…"></label><select id="category" aria-label="Collection">${[library, ...groups].map(([path, name]) => `<option value="${path}">${name}</option>`).join("")}</select>
  <select id="sort" aria-label="Sort models"><option value="recent">Newest first</option><option value="name">Name A–Z</option><option value="size">Smallest first</option></select><div class="switch">${["grid", "list"].map((k) => button(k, k + " view", `data-layout="${k}" aria-pressed="${layout === k}"`)).join("")}</div></div>`
      : ""
  }

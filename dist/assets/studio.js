@@ -67,7 +67,12 @@ function camo() {
 export function studio(page, models, requested, read, save) {
   const byId = (id) => models.find((m) => m.id === id);
   const one = byId(requested);
-  page.innerHTML = `<div class="workline"><h1>Sandbox</h1><div class="row">
+  const surfaceFor = (model) =>
+    ["naval", "submarines", "patrol-vessels"].includes(model.category)
+      ? "Ocean"
+      : "Apron";
+  page.innerHTML = `<div class="workline"><div class="studioHeading"><h1>3D Sandbox</h1>
+ <a class="link" id="exitStudio" href="${one ? "#asset/" + one.id : "#library"}">${icon("chevron")}${one ? "Back to model" : "Back to library"}</a></div><div class="row">
  <button class="btn" id="keep">Save</button><button class="btn" id="restore">Restore</button>
  <select aria-label="PNG dimensions" id="qualityOut"><option value="1920">HD</option><option value="3840">4K</option></select>
  <button class="btn primary" id="capture">${icon("download")} PNG</button></div></div>
@@ -75,7 +80,7 @@ export function studio(page, models, requested, read, save) {
  <div class="tools">${button("studioPlay", "pause", "Pause animation")}${button("homeView", "history", "Reset camera")}${button("expandView", "expand", "Expand view")}</div>
  <div id="hud" role="status">Building scene…</div></div>
  <div class="inspector">
- <div class="tabs">${["Scene", "Object", "Library"].map((s) => `<button data-tab="${s}">${s}</button>`).join("")}</div>
+ <div class="tabs">${["Scene", "Object", "Library"].map((s) => `<button data-tab="${s}">${s === "Library" ? "Add model" : s}</button>`).join("")}</div>
  <section data-pane="Scene"><label>Preset<select id="preset">${options(Object.keys(presets))}<option>Empty scene</option><option hidden>Custom</option></select></label>
  <h3>Environment</h3>
  <label>Surface<select id="surface">${options(modes)}</select></label>
@@ -462,10 +467,17 @@ export function studio(page, models, requested, read, save) {
     }
   }
   function newItem(id, p) {
+    if (!byId(id)) return;
+    const first = !items.length && !pending;
+    if (first && !p && $("#preset").value === "Empty scene") {
+      view.terrain = surfaceFor(byId(id));
+      apply();
+      reset();
+    }
     $("#preset").value = "Custom";
     add({
       id,
-      x: p?.x ?? (items.length % 3) * 6 - 4,
+      x: p?.x ?? (first ? 0 : (items.length % 3) * 6 - 4),
       z: p?.z ?? Math.floor(items.length / 3) * 5,
       y: 0,
       yaw: id === carrier ? -2.14 : -0.45,
@@ -519,6 +531,7 @@ export function studio(page, models, requested, read, save) {
     ["weather", "weather"],
   ])
     $("#" + id).onchange = (e) => {
+      if (k === "terrain") $("#preset").value = "Custom";
       view[k] = e.target.value;
       apply();
     };
@@ -736,11 +749,7 @@ export function studio(page, models, requested, read, save) {
   frame = requestAnimationFrame(tick);
   if (one) {
     clear();
-    view.terrain = ["naval", "submarines", "patrol-vessels"].includes(
-      one.category,
-    )
-      ? "Ocean"
-      : "Apron";
+    view.terrain = surfaceFor(one);
     view.time = "Daylight";
     apply();
     reset();
