@@ -7,7 +7,7 @@ function supportsGL() {
   }
   return webgl;
 }
-export function mount(stage, m, interactive) {
+export function mount(stage, m, interactive, ar) {
   const viewer = stage.parentElement;
   // Match each model’s forward axis in both renderers.
   const pose = {
@@ -80,7 +80,13 @@ export function mount(stage, m, interactive) {
         const { createSoftwarePreview } =
           await import("./software-preview-white-v012.js");
         if (!valid()) return;
-        const tools = await createSoftwarePreview(m.file, stage, status, valid, pose);
+        const tools = await createSoftwarePreview(
+          m.file,
+          stage,
+          status,
+          valid,
+          pose,
+        );
         if (valid()) {
           controls((i) => tools.children[i].click());
           ready();
@@ -110,7 +116,28 @@ export function mount(stage, m, interactive) {
       const mv = document.createElement("model-viewer");
       const orbit = pose
         ? `${pose[0]}deg ${pose[1]}deg 100%`
-        : m.category === "naval" ? "56deg 68deg 101%" : "-134deg 62deg 91%";
+        : m.category === "naval"
+          ? "56deg 68deg 101%"
+          : "-134deg 62deg 91%";
+      if (ar) {
+        mv.setAttribute("ar", "");
+        mv.setAttribute("ar-modes", "webxr scene-viewer quick-look");
+        const hidden = document.createElement("button");
+        hidden.slot = "ar-button";
+        hidden.hidden = true;
+        mv.append(hidden);
+        ar.onclick = async () => {
+          try {
+            await mv.activateAR();
+          } catch {
+            status("AR could not start on this device.");
+          }
+        };
+        mv.addEventListener("ar-status", (event) => {
+          if (event.detail.status === "failed")
+            status("AR could not start on this device.");
+        });
+      }
       mv.alt = m.name;
       mv.cameraOrbit = orbit;
       mv.interactionPrompt = "none";
@@ -123,6 +150,7 @@ export function mount(stage, m, interactive) {
         () => {
           if (!valid() || !mv.isConnected) return;
           ready();
+          if (ar) ar.hidden = !mv.canActivateAR;
           status("Drag to rotate · Pinch or scroll to zoom");
           controls((i) => {
             if (i === 2) {

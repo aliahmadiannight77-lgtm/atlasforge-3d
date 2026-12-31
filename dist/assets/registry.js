@@ -1,3 +1,4 @@
+import { haptics, collection } from "./collection.js";
 import { icon } from "./icons.js";
 import { mount } from "./viewport.js";
 import { docs, install, example, highlight } from "./guide.js";
@@ -35,6 +36,7 @@ function appearance() {
     .join("");
 }
 appearance();
+haptics(read, save);
 const phone = matchMedia("(max-width:640px)");
 function moveTheme() {
   if (phone.matches) $("#links").before($("#theme"));
@@ -45,18 +47,35 @@ moveTheme();
 const small = matchMedia("(max-width: 960px)");
 let collapsed = read("collapsed") === "true";
 function drawer(open = false) {
-  document.body.classList.toggle("collapsed", !small.matches && collapsed);
+  document.body.classList.toggle(
+    "collapsed",
+    !small.matches &&
+      collapsed &&
+      !document.body.classList.contains("inStudio"),
+  );
   document.body.classList.toggle("drawer", open);
   $("#shade").hidden = !open;
-  $("#sidebar").inert = small.matches ? !open : collapsed;
+  $("#sidebar").inert = small.matches
+    ? !open
+    : document.body.classList.contains("inStudio")
+      ? !document.body.classList.contains("studioNav")
+      : collapsed;
   $("header").inert = $("main").inert = open;
   $("#menu").setAttribute("aria-expanded", !$("#sidebar").inert);
   if (open) $("#close").focus();
 }
 drawer();
-small.onchange = () => drawer();
+small.onchange = () => {
+  document.body.classList.remove("studioNav");
+  drawer();
+};
 $("#menu").onclick = () => {
   if (!small.matches) {
+    if (document.body.classList.contains("inStudio")) {
+      document.body.classList.toggle("studioNav");
+      drawer();
+      return;
+    }
     collapsed = !collapsed;
     save("collapsed", collapsed);
   }
@@ -73,10 +92,10 @@ const types = {
   "engineering-vehicles": "crane",
   "mobile-radar": "radar",
   "patrol-vessels": "ship",
-  "submarines": "sub",
-  "airlift": "plane",
+  submarines: "sub",
+  airlift: "plane",
   "uncrewed-aircraft": "drone",
-  "helicopters": "rotor",
+  helicopters: "rotor",
   aircraft: "plane",
   naval: "ship",
   armor: "shield",
@@ -98,12 +117,19 @@ try {
 if (catalog) boot(catalog);
 function boot({ version, models, categories }) {
   page.removeAttribute("role");
+  const store = collection(models, page, read, save);
+  let releaseStudio,
+    variants,
+    visit = 0;
   const count = (c) => models.filter((m) => m.category === c).length;
   const mb = (m) => (m.sizeBytes / 1e6).toFixed(2) + " MB";
   const group = (id) => categories.find((c) => c.id === id);
   const address = (m) => "asset/" + m.id;
   const general = [
     ["home", "Overview", "home"],
+    ["studio", "Sandbox", "studio"],
+    ["saved", "My collection", "heart"],
+    ["compare", "Compare", "compare"],
     ["library", "All models", "box", models.length],
   ];
   const groups = categories.map((c) => [
@@ -224,7 +250,7 @@ function boot({ version, models, categories }) {
           (
             m,
           ) => `<article><a class="preview" href="#${address(m)}" data-id="${m.id}" aria-label="Inspect ${m.name}"><div class="stage" inert></div><span class="tag">${icon(types[m.category])}${group(m.category).name}</span>${icon("expand")}</a>
- <div class="caption"><div><a href="#${address(m)}">${m.name}</a><small>GLB <em>·</em> ${mb(m)} <em>·</em> ${m.license}</small></div><a class="btn" download href="${m.file}" aria-label="Download ${m.name}">${icon("download")}</a></div></article>`,
+ <div class="caption"><div><a href="#${address(m)}">${m.name}</a><small>GLB <em>·</em> ${mb(m)} <em>·</em> ${m.license}</small></div>${store.heart(m)}<a class="btn" download href="${m.file}" aria-label="Download ${m.name}">${icon("download")}</a></div></article>`,
         )
         .join("") ||
       `<div class="empty"><h2>${query ? "No matching models" : "No releases in this collection"}</h2><button class="btn" id="clear">Show all models</button></div>`;
@@ -250,7 +276,8 @@ function boot({ version, models, categories }) {
     all(".preview").forEach((a) => observer.observe(a));
   }
 
-  function detail(m) {
+  function detail(source, mode = "original") {
+    const m = { ...source, ...variants?.[source.id]?.[mode] };
     const facts = {
       Format: "GLB / glTF 2.0",
       Size: mb(m),
@@ -258,9 +285,11 @@ function boot({ version, models, categories }) {
       Meshes: m.meshCount,
       Materials: m.materialCount,
       Textures: m.textureCount,
-      "UV mapped": m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
+      "UV mapped":
+        m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
     };
     page.innerHTML = `<div class="heading"><h1>${m.name}</h1><a class="btn primary" href="${m.file}" download>${icon("download")} Download GLB</a></div>
+ <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}<a class="btn" href="#studio/${m.id}">${icon("studio")} Sandbox</a><a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
  <div class="inspect"><section class="viewer"><div class="stage"></div><div class="bar"><span role="status">Loading…</span><div class="row">
  ${button("minus", "Zoom out", 'data-control="out"')}${button("plus", "Zoom in", 'data-control="in"')}${button("history", "Reset view", 'data-control="reset"')}${button("expand", "Fullscreen", 'data-control="full"')}</div></div></section>
  <div class="panel"><div class="heading"><h2>Asset details</h2><small>Preview v${m.version}</small></div><p>${m.description}</p><dl>${Object.entries(
@@ -270,12 +299,39 @@ function boot({ version, models, categories }) {
    .join("")}</dl>
  <a class="link" href="${m.licenseUrl}">${m.license} ↗</a><p>${m.attribution}</p>
  <div class="heading"><b>SHA-256</b>${button("copy", "Copy checksum", 'data-copy="hash"')}</div><code id="hash">${m.sha256}</code></div></div>${install(version)}${example(m)}`;
-    mount($(".stage"), m, true);
+    const quality = $("#quality");
+    quality.value = mode;
+    quality.onchange = async () => {
+      const next = quality.value;
+      quality.disabled = true;
+      try {
+        variants ??= await (await fetch("variants/index.json")).json();
+        if (next !== "original" && !variants[source.id]?.[next]) throw Error();
+        if (!quality.isConnected) return;
+        detail(source, next);
+        setManager(manager);
+        all("pre[data-language]").forEach(highlight);
+        $("#quality").focus({ preventScroll: true });
+      } catch {
+        quality.value = mode;
+        quality.disabled = false;
+        quality.parentElement.querySelector("#qualityMsg").textContent =
+          "Quality unavailable. Try again.";
+      }
+    };
+    mount($(".stage"), m, true, $("#ar"));
   }
   function route() {
+    const ticket = ++visit;
+    releaseStudio?.();
+    releaseStudio = null;
     observer?.disconnect();
-    drawer();
     current = location.hash.slice(1) || "home";
+    const [kind, requested] = current.split("/");
+    if (kind === "studio" || kind === "compare") current = kind;
+    document.body.classList.toggle("inStudio", current === "studio");
+    document.body.classList.remove("studioNav");
+    drawer();
     const m = models.find((m) => address(m) === current),
       info = items.find((i) => i[0] === current);
     category = current.startsWith("models/")
@@ -319,6 +375,21 @@ function boot({ version, models, categories }) {
         };
       }
       cards();
+    } else if (current === "saved") store.saved();
+    else if (current === "compare") store.compare(requested);
+    else if (current === "studio") {
+      page.innerHTML = '<p role="status">Opening Sandbox…</p>';
+      import("./studio.js")
+        .then(({ studio }) => {
+          if (ticket === visit)
+            releaseStudio = studio(page, models, requested, read, save);
+        })
+        .catch((err) => {
+          console.error(err);
+          if (ticket === visit)
+            page.innerHTML =
+              '<p>Sandbox requires WebGL 2. Try a supported browser or <a class="link" href="#library">browse models</a>.</p>';
+        });
     } else if (m) detail(m);
     else
       page.innerHTML = info

@@ -1,0 +1,410 @@
+{
+  "f35-visual": {
+    "detail": {
+      "file": "variants/detail/f35-visual.glb",
+      "sizeBytes": 947940,
+      "triangles": 14594,
+      "meshCount": 15,
+      "materialCount": 11,
+      "textureCount": 6,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "42c71356a15ce3159809efdf533c5d425acc5ddeaa7f785b3cd252b7fc247adf"
+    },
+    "lite": {
+      "file": "variants/lite/f35-visual.glb",
+      "sizeBytes": 263412,
+      "triangles": 8720,
+      "meshCount": 15,
+      "materialCount": 11,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "f3bc26f85b80600774d7d93de451ad54b31b6c44757a2c5699e0c083435f0206"
+    }
+  },
+  "atlas-ocean-gallery": {
+    "detail": {
+      "file": "variants/detail/atlas-ocean-gallery.glb",
+      "sizeBytes": 10139008,
+      "triangles": 59170,
+      "meshCount": 20,
+      "materialCount": 20,
+      "textureCount": 12,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "d81b2f5e755013f8e8dfc15e865534de59d73a7614456a5ce4f0e951a5b1320b"
+    },
+    "lite": {
+      "file": "variants/lite/atlas-ocean-gallery.glb",
+      "sizeBytes": 1527004,
+      "triangles": 36432,
+      "meshCount": 20,
+      "materialCount": 20,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "bb21dfd4a0b88de9e9c9e34936456d4eb895f9adccfa84b79c757e4fa3a6523e"
+    }
+  },
+  "summit": {
+    "detail": {
+      "file": "variants/detail/summit.glb",
+      "sizeBytes": 3442892,
+      "triangles": 66744,
+      "meshCount": 18,
+      "materialCount": 18,
+      "textureCount": 13,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "4abfde0b65e3f4e96fef187f4c68eb933ffa108c1ce9039d3fb4eb2e957ecc82"
+    },
+    "lite": {
+      "file": "variants/lite/summit.glb",
+      "sizeBytes": 470648,
+      "triangles": 13153,
+      "meshCount": 18,
+      "materialCount": 18,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "b82d09779a5b9f4db3e4c493d99b3785c85d00a1e8fcffe66b6426faee6b9329"
+    }
+  },
+  "dune": {
+    "detail": {
+      "file": "variants/detail/dune.glb",
+      "sizeBytes": 2887248,
+      "triangles": 52764,
+      "meshCount": 13,
+      "materialCount": 13,
+      "textureCount": 7,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "9b38143629900ebf1fb4560b0bbecbaace3558db7549eba35ae418727b3f96f6"
+    },
+    "lite": {
+      "file": "variants/lite/dune.glb",
+      "sizeBytes": 504796,
+      "triangles": 13632,
+      "meshCount": 13,
+      "materialCount": 13,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "086804bdc72e6871957db5702f822eecbda5168bc30388ebc72c1aa69c4a3d9e"
+    }
+  },
+  "mule": {
+    "detail": {
+      "file": "variants/detail/mule.glb",
+      "sizeBytes": 3624952,
+      "triangles": 66564,
+      "meshCount": 36,
+      "materialCount": 16,
+      "textureCount": 9,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "6364f268120556b84fba16145fe8e4b9733050414111ea417b2d256232e0fc78"
+    },
+    "lite": {
+      "file": "variants/lite/mule.glb",
+      "sizeBytes": 404388,
+      "triangles": 11404,
+      "meshCount": 36,
+      "materialCount": 16,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "dc16c6fa2b89899be01b32100c76d7a280fddc440d936016176dad46fe2ba8d0"
+    }
+  },
+  "bastion": {
+    "detail": {
+      "file": "variants/detail/bastion.glb",
+      "sizeBytes": 3914588,
+      "triangles": 78919,
+      "meshCount": 42,
+      "materialCount": 15,
+      "textureCount": 8,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "c4c70df866897f48c3269436e6de031609a0d50e8c2937154927651756c84d4a"
+    },
+    "lite": {
+      "file": "variants/lite/bastion.glb",
+      "sizeBytes": 491456,
+      "triangles": 12899,
+      "meshCount": 42,
+      "materialCount": 15,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "b3ca1d89c60c63f519fccea28a94ffe42830d0f74b6943ad2b6488611acefc27"
+    }
+  },
+  "kheibar": {
+    "detail": {
+      "file": "variants/detail/kheibar.glb",
+      "sizeBytes": 1823932,
+      "triangles": 35832,
+      "meshCount": 9,
+      "materialCount": 9,
+      "textureCount": 4,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "878611e3f4cbae75254f73e976d025fa86d82402241dd435f041d5ea698b677c"
+    },
+    "lite": {
+      "file": "variants/lite/kheibar.glb",
+      "sizeBytes": 236208,
+      "triangles": 9744,
+      "meshCount": 9,
+      "materialCount": 9,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "f5e116e70c9ad6e2f66035c06224bcbaa89edda093578c56beaa59366b25a0e4"
+    }
+  },
+  "vector": {
+    "detail": {
+      "file": "variants/detail/vector.glb",
+      "sizeBytes": 3135992,
+      "triangles": 61640,
+      "meshCount": 19,
+      "materialCount": 19,
+      "textureCount": 12,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "fb4b7fd1cb1d776c9474a0e807f8ad1b354a69b8d27b525cc11716bb2fd7f6dd"
+    },
+    "lite": {
+      "file": "variants/lite/vector.glb",
+      "sizeBytes": 443284,
+      "triangles": 13673,
+      "meshCount": 19,
+      "materialCount": 19,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "936ceb25274f54dd86a19dacb5d7d2ed54b89392e66f2f890ba5449ebae67f68"
+    }
+  },
+  "haven": {
+    "detail": {
+      "file": "variants/detail/haven.glb",
+      "sizeBytes": 4524652,
+      "triangles": 81255,
+      "meshCount": 20,
+      "materialCount": 20,
+      "textureCount": 14,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "c2b9048abf7d9fd2283d424ea6ef0a31ab39a321b4618194d69d86af6c61db38"
+    },
+    "lite": {
+      "file": "variants/lite/haven.glb",
+      "sizeBytes": 352952,
+      "triangles": 10759,
+      "meshCount": 20,
+      "materialCount": 20,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "c4a84ac92b70767fdacc80b0dd6fb4237d35c2e857ddba8732e2d4c2b72805ec"
+    }
+  },
+  "hauler": {
+    "detail": {
+      "file": "variants/detail/hauler.glb",
+      "sizeBytes": 2360932,
+      "triangles": 43936,
+      "meshCount": 11,
+      "materialCount": 11,
+      "textureCount": 8,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "8ac3e0eadab0590194243e28769dfe864d97fc636c19fc895527b0e1b8e5456c"
+    },
+    "lite": {
+      "file": "variants/lite/hauler.glb",
+      "sizeBytes": 350516,
+      "triangles": 10160,
+      "meshCount": 11,
+      "materialCount": 11,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "46f3085dd0c429266a33508ec5c3ab3687acbfb6e1dd1deabeebaa2fbd8ce230"
+    }
+  },
+  "forge": {
+    "detail": {
+      "file": "variants/detail/forge.glb",
+      "sizeBytes": 2316652,
+      "triangles": 43546,
+      "meshCount": 44,
+      "materialCount": 17,
+      "textureCount": 9,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "1822729ae6a5c9fc75164711f2ee92487f30a67543a3f52af262c2be3e0b9b52"
+    },
+    "lite": {
+      "file": "variants/lite/forge.glb",
+      "sizeBytes": 407312,
+      "triangles": 11092,
+      "meshCount": 44,
+      "materialCount": 17,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "7877ad449aeab4c052513f2082f0fb3afe29c9be228bfc04afeffc0e090cce1a"
+    }
+  },
+  "echo": {
+    "detail": {
+      "file": "variants/detail/echo.glb",
+      "sizeBytes": 4255136,
+      "triangles": 84576,
+      "meshCount": 42,
+      "materialCount": 15,
+      "textureCount": 8,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "72fb44ad1eb0b5aa820bd78454209af880beb1f498f038ce1f1a72b8199557e2"
+    },
+    "lite": {
+      "file": "variants/lite/echo.glb",
+      "sizeBytes": 499352,
+      "triangles": 13646,
+      "meshCount": 42,
+      "materialCount": 15,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "0601b8d1f5455273549b3bec491e53f798b397f04eac28b150371e56c48f4306"
+    }
+  },
+  "reef": {
+    "detail": {
+      "file": "variants/detail/reef.glb",
+      "sizeBytes": 2398772,
+      "triangles": 43336,
+      "meshCount": 14,
+      "materialCount": 14,
+      "textureCount": 9,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "d8d40ea7f15500147c1230138d15c464d8d11e73d64671cfbe3cf84b7aa71791"
+    },
+    "lite": {
+      "file": "variants/lite/reef.glb",
+      "sizeBytes": 186472,
+      "triangles": 5982,
+      "meshCount": 14,
+      "materialCount": 14,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "1b49aa133854effde32a14de09a109edcab5b699f52fa79311dd722fae8b5a81"
+    }
+  },
+  "abyss": {
+    "detail": {
+      "file": "variants/detail/abyss.glb",
+      "sizeBytes": 1357296,
+      "triangles": 21572,
+      "meshCount": 10,
+      "materialCount": 10,
+      "textureCount": 8,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "87798c039f163d9cdb51b910c0873db36d1882e3cedad5ece88227fcc9c942ab"
+    },
+    "lite": {
+      "file": "variants/lite/abyss.glb",
+      "sizeBytes": 130828,
+      "triangles": 4374,
+      "meshCount": 10,
+      "materialCount": 10,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "e1f8636719d73b1029746da0a818c0e6734e0fa9fd9a07b7d8d847784272d9ad"
+    }
+  },
+  "atlas": {
+    "detail": {
+      "file": "variants/detail/atlas.glb",
+      "sizeBytes": 2385820,
+      "triangles": 42420,
+      "meshCount": 30,
+      "materialCount": 14,
+      "textureCount": 6,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "c891d42bb9a18e6b1979e93f5d199e454aacb65622c0fc6551e907fac7cf5ce6"
+    },
+    "lite": {
+      "file": "variants/lite/atlas.glb",
+      "sizeBytes": 329656,
+      "triangles": 12307,
+      "meshCount": 30,
+      "materialCount": 14,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "da6ce7d2ab49bff92e573177cd7b155d2ffd15705ae7873760d247dc8b4e4da2"
+    }
+  },
+  "swift": {
+    "detail": {
+      "file": "variants/detail/swift.glb",
+      "sizeBytes": 1044992,
+      "triangles": 16420,
+      "meshCount": 18,
+      "materialCount": 15,
+      "textureCount": 8,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "157f7235bb8d1ca576ecc4f1091c3c822715f86f1eeacf026e9ff01f8ae15495"
+    },
+    "lite": {
+      "file": "variants/lite/swift.glb",
+      "sizeBytes": 133272,
+      "triangles": 4952,
+      "meshCount": 18,
+      "materialCount": 15,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "b5fed1f2d4823f7c131d6c290c52c61c05394afb1a1fadb3051eca4626d2513d"
+    }
+  },
+  "osprey": {
+    "detail": {
+      "file": "variants/detail/osprey.glb",
+      "sizeBytes": 1622588,
+      "triangles": 29714,
+      "meshCount": 24,
+      "materialCount": 15,
+      "textureCount": 7,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "sha256": "90fe32c8c46db74e3ab492060186eccc23cfc5f03f432928e6bba9f13f3d2e13"
+    },
+    "lite": {
+      "file": "variants/lite/osprey.glb",
+      "sizeBytes": 208332,
+      "triangles": 7258,
+      "meshCount": 24,
+      "materialCount": 15,
+      "textureCount": 0,
+      "uvMapped": false,
+      "uvCoverage": "none",
+      "sha256": "5978130fceb3ec7aacadb6c5b93fff95e4752eb73fdccb153f512d72446b0776"
+    }
+  }
+}

@@ -1,0 +1,767 @@
+import * as T from "./vendor/studio.min.js";
+import { environment, times } from "./environment.js";
+import { icon } from "./icons.js";
+import { download } from "./collection.js";
+const carrier = "atlas-ocean-gallery";
+const options = (items) => items.map((x) => `<option>${x}</option>`).join("");
+const range = (key, label, min, max, step) =>
+  `<label>${label}<input type="range" id="${key}" min="${min}" max="${max}" step="${step}"><output></output></label>`;
+const button = (id, key, title) =>
+  `<button id="${id}" title="${title}" aria-label="${title}">${icon(key)}</button>`;
+const modes = ["Ocean", "Apron", "Cutout"],
+  weather = ["Clear", "Rain", "Fog", "Storm"];
+const presets = {
+  "Carrier group": [
+    [carrier, 1, -2.14, 0, 0, 0],
+    ["f35-visual", 0.88, -2.14, 6, 8, 3],
+    ["reef", 0.66, -0.95, -10, 0, 10],
+  ],
+  "Air station": [
+    ["vector", 1.55, -0.3, -3, 0, -4],
+    ["osprey", 1.08, -0.67, 7, 0, 7],
+    ["mule", 0.58, -0.26, -7, 0, 9],
+  ],
+  "Freight yard": [
+    ["hauler", 1.85, 0.18, -1, 0, -6],
+    ["forge", 0.85, -0.7, 4, 0, 5],
+    ["mule", 0.66, -0.36, -7, 0, 6],
+  ],
+};
+function dispose(obj) {
+  const resources = new Set();
+  obj.traverse((n) => {
+    if (n.geometry) resources.add(n.geometry);
+    if (n.material) {
+      resources.add(n.material);
+      for (const v of Object.values(n.material))
+        if (v?.isTexture) resources.add(v);
+    }
+  });
+  for (const a of resources) a.dispose();
+}
+function camo() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#afb295";
+  ctx.fillRect(0, 0, 256, 256);
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 61; i++) {
+    const x = rand() * 256,
+      y = rand() * 256,
+      r = rand() * 30 + 7;
+    ctx.fillStyle = ["#505542", "#858964", "#393e38", "#9a906d"][i % 4];
+    for (const a of [-256, 0, 256])
+      for (const b of [-256, 0, 256]) {
+        ctx.beginPath();
+        ctx.ellipse(x + a, y + b, 1.28 * r, 0.67 * r, i * 0.79, 0, Math.PI * 2);
+        ctx.fill();
+      }
+  }
+  const tex = new T.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = T.RepeatWrapping;
+  tex.colorSpace = T.SRGBColorSpace;
+  return tex;
+}
+export function studio(page, models, requested, read, save) {
+  const byId = (id) => models.find((m) => m.id === id);
+  const one = byId(requested);
+  page.innerHTML = `<div class="workline"><h1>Sandbox</h1><div class="row">
+ <button class="btn" id="keep">Save</button><button class="btn" id="restore">Restore</button>
+ <select aria-label="PNG dimensions" id="qualityOut"><option value="1920">HD</option><option value="3840">4K</option></select>
+ <button class="btn primary" id="capture">${icon("download")} PNG</button></div></div>
+ <div class="work"><div id="world">
+ <div class="tools">${button("studioPlay", "pause", "Pause animation")}${button("homeView", "history", "Reset camera")}${button("expandView", "expand", "Expand view")}</div>
+ <div id="hud" role="status">Building scene…</div></div>
+ <div class="inspector">
+ <div class="tabs">${["Scene", "Object", "Library"].map((s) => `<button data-tab="${s}">${s}</button>`).join("")}</div>
+ <section data-pane="Scene"><label>Preset<select id="preset">${options(Object.keys(presets))}<option>Empty scene</option><option hidden>Custom</option></select></label>
+ <h3>Environment</h3>
+ <label>Surface<select id="surface">${options(modes)}</select></label>
+ <label>Light<select id="time">${options(times)}</select></label>
+ <label>Weather<select id="weather">${options(weather)}</select></label>
+ <h3>Objects <span id="count"></span></h3><div id="objects"></div>
+ <button class="btn wide" id="more">${icon("plus")} Add model</button>
+ </section>
+ <section data-pane="Object"><div id="inspected"><b id="title"></b>
+ <h3>Transform</h3>${range("x", "X", -56, 56, 0.1)}${range("z", "Z", -56, 56, 0.1)}${range("y", "Height", -6, 30, 0.1)}${range("yaw", "Turn", -180, 180, 1)}${range("scale", "Size", 0.1, 3, 0.01)}
+ <h3>Finish</h3><label>Paint<input id="paint" type="color"></label>
+ <label>Pattern<select id="finish">${options(["Original", "Solid", "Camo"])}</select></label>
+ <label>Motion<select id="anim"></select></label>
+ <h3>Marking</h3>
+ <label>Symbol<select id="symbol">${options(["Number", "Checkered", "Signal flag"])}</select></label>
+ <label>Digits<input id="number" type="text" maxlength="3" size="4" inputmode="numeric" value="07"></label>
+ <div class="row"><button class="btn" id="stamp">Place marking</button><button class="btn" id="erase">Clear</button></div>
+ <div class="row"><button class="btn" id="clone">Duplicate</button><button id="remove" class="btn">Delete</button></div></div>
+ <p id="nothing">Add or select a model first.</p></section>
+ <section data-pane="Library"><label><input type="search" id="filterModels" placeholder="Find a model…" aria-label="Find a model"></label>
+ <div id="choices">${models.map((m) => `<button draggable="true" data-add="${m.id}">${icon("plus")}${m.name}</button>`).join("")}</div></section>
+ </div></div><p class="help">Drag a model to move it. Drag empty space to orbit. Pinch or scroll to zoom. Sizes are artistic. Cutout exports a transparent background.</p>`;
+  const $ = (q) => page.querySelector(q),
+    world = $("#world"),
+    canvas = document.createElement("canvas");
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+  });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  world.prepend(canvas);
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(43, 1, 0.15, 650),
+    controls = new T.OrbitControls(camera, canvas);
+  controls.maxPolarAngle = 1.53;
+  controls.maxDistance = 135;
+  controls.minDistance = 2;
+  controls.enableDamping = false;
+  const env = environment(scene),
+    loader = new T.GLTFLoader();
+  let dead = false,
+    generation = 0,
+    pending = 0,
+    active = null,
+    items = [],
+    moving = !matchMedia("(prefers-reduced-motion:reduce)").matches,
+    elapsed = 0,
+    last = 0,
+    frame,
+    drag,
+    dirty = true,
+    timer,
+    exporting = false;
+  const mark = () => {
+    dirty = true;
+  };
+  const view = { time: "Golden hour", weather: "Clear", terrain: "Ocean" };
+  function notice(msg, hold = false) {
+    clearTimeout(timer);
+    $("#hud").textContent = msg;
+    if (!hold)
+      timer = setTimeout(() => {
+        if (!dead) status();
+      }, 2900);
+  }
+  function status() {
+    notice(
+      pending
+        ? "Loading " + pending + "…"
+        : view.terrain +
+            "   /   " +
+            view.time +
+            "   /   " +
+            items.length +
+            " models",
+      true,
+    );
+  }
+  function reset() {
+    const k =
+      Math.max(1, 1.49 / camera.aspect) * (view.terrain === "Apron" ? 0.63 : 1);
+    controls.target.set(0, 3, 0);
+    camera.position.set(
+      0,
+      3 + (view.terrain === "Apron" ? 17 : 10) * k,
+      43 * k,
+    );
+    controls.update();
+    mark();
+  }
+  function resize() {
+    if (dead || exporting) return;
+    const w = world.clientWidth,
+      h = world.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.55));
+    renderer.setSize(w, h, false);
+    mark();
+  }
+  const observer = new ResizeObserver(resize);
+  observer.observe(world);
+  resize();
+  reset();
+  controls.addEventListener("change", mark);
+  function tab(key) {
+    page
+      .querySelectorAll("[data-tab]")
+      .forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === key));
+    page
+      .querySelectorAll("[data-pane]")
+      .forEach((b) => (b.hidden = b.dataset.pane !== key));
+  }
+  page
+    .querySelectorAll("[data-tab]")
+    .forEach((b) => (b.onclick = () => tab(b.dataset.tab)));
+  function sync(item) {
+    const { group, scale, yaw, x, y, z } = item;
+    group.position.set(x, y, z);
+    group.rotation.y = yaw;
+    group.scale.setScalar(scale);
+    group.children[0].position.y =
+      view.terrain === "Ocean" && item.id === carrier ? 0 : item.floor;
+    mark();
+  }
+  function paint(item) {
+    for (const { material, original, base, detail } of item.skins) {
+      material.color.copy(original);
+      material.map = base;
+      if (item.finish === "Solid") material.color.set(item.paint);
+      if (item.finish === "Camo" && detail) {
+        material.map = item.texture ??= camo();
+        material.color.set(0xffffff);
+      }
+      material.needsUpdate = true;
+    }
+    mark();
+  }
+  const fields = ["x", "y", "z", "scale", "yaw"];
+  function inspect() {
+    $("#nothing").hidden = !!active;
+    $("#inspected").hidden = !active;
+    if (!active) return;
+    $("#title").textContent = byId(active.id).name;
+    for (const k of fields) {
+      const el = $("#" + k);
+      el.value = k === "yaw" ? (active.yaw * 180) / Math.PI : active[k];
+      el.nextElementSibling.value = el.value + (k === "yaw" ? "°" : "");
+    }
+    $("#anim").innerHTML = options([
+      "Still",
+      "Turntable",
+      "Hover",
+      ...(active.parts.length ? ["Mechanical"] : []),
+    ]);
+    for (const k of ["paint", "finish", "anim"]) $("#" + k).value = active[k];
+  }
+  for (const k of [...fields, "paint", "finish", "anim"]) {
+    $("#" + k).oninput = (e) => {
+      if (!active) return;
+      const value = e.target.value;
+      if (fields.includes(k)) {
+        active[k] = +value * (k === "yaw" ? Math.PI / 180 : 1);
+        e.target.nextElementSibling.value = value + (k === "yaw" ? "°" : "");
+        sync(active);
+      } else {
+        active[k] = value;
+        if (k === "paint") $("#finish").value = active.finish = "Solid";
+        paint(active);
+        if (k === "anim" && value !== "Still") play(true);
+      }
+      $("#preset").value = "Custom";
+    };
+  }
+  let stamping = false;
+  function arm(on) {
+    stamping = on;
+    $("#stamp").textContent = on ? "Cancel placement" : "Place marking";
+    canvas.style.cursor = on ? "crosshair" : "";
+    if (on) {
+      notice("Tap a flat surface on the selected model", true);
+      world.scrollIntoView({ block: "center" });
+    } else status();
+  }
+  function redraw(a) {
+    if (a.badge) {
+      a.badge.removeFromParent();
+      dispose(a.badge);
+      a.badge = null;
+    }
+    mark();
+    if (!a.label) return;
+    const { number, flag, matrix } = a.label;
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 128;
+    const ctx = c.getContext("2d");
+    if (flag === "Number") {
+      ctx.font = "900 116px sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = "#122033";
+      ctx.fillStyle = "white";
+      ctx.strokeText(number, 128, 107, 240);
+      ctx.fillText(number, 128, 107, 240);
+    } else if (flag === "Checkered") {
+      for (let i = 0; i < 32; i++) {
+        ctx.fillStyle = (i + Math.floor(i / 8)) % 2 ? "#151927" : "white";
+        ctx.fillRect((i % 8) * 32, Math.floor(i / 8) * 32, 32, 32);
+      }
+    } else {
+      ctx.fillStyle = "#122d62";
+      ctx.fillRect(0, 0, 256, 128);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 48, 256, 32);
+      ctx.fillRect(112, 0, 32, 128);
+    }
+    const map = new T.CanvasTexture(c);
+    map.colorSpace = T.SRGBColorSpace;
+    a.badge = new T.Mesh(
+      new T.PlaneGeometry(a.size * 0.092, a.size * 0.046),
+      new T.MeshBasicMaterial({
+        map,
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+      }),
+    );
+    a.pivot.add(a.badge);
+    a.badge.matrix
+      .fromArray(matrix)
+      .decompose(a.badge.position, a.badge.quaternion, a.badge.scale);
+  }
+  $("#stamp").onclick = () => arm(!stamping);
+  $("#erase").onclick = () => {
+    arm(false);
+    active.label = null;
+    redraw(active);
+  };
+  function stamp(found) {
+    const normal = found.face.normal
+      .clone()
+      .transformDirection(found.object.matrixWorld);
+    const helper = new T.Group();
+    helper.position
+      .copy(found.point)
+      .addScaledVector(normal, active.size * active.scale * 0.0006);
+    helper.lookAt(helper.position.clone().add(normal));
+    helper.scale.setScalar(active.scale);
+    helper.updateMatrix();
+    active.label = {
+      number: $("#number").value.replace(/\D/g, "").slice(0, 3) || "01",
+      flag: $("#symbol").value,
+      matrix: active.pivot.matrixWorld
+        .clone()
+        .invert()
+        .multiply(helper.matrix)
+        .toArray(),
+    };
+    redraw(active);
+    arm(false);
+  }
+  function select(item, open = false) {
+    if (stamping) arm(false);
+    active = item;
+    inspect();
+    $("#count").textContent = items.length;
+    $("#objects").innerHTML = items
+      .map(
+        (a, i) =>
+          `<button aria-pressed="${a === active}" data-index="${i}">${icon("box")}${byId(a.id).name}${icon("chevron")}</button>`,
+      )
+      .join("");
+    $("#objects")
+      .querySelectorAll("button")
+      .forEach(
+        (b) => (b.onclick = () => select(items[Number(b.dataset.index)], true)),
+      );
+    if (open) tab("Object");
+    status();
+  }
+  function snapshot({ id, x, y, z, yaw, scale, finish, paint, anim, label }) {
+    return { id, x, y, z, yaw, scale, finish, paint, anim, label };
+  }
+  function discard(a) {
+    scene.remove(a.group);
+    dispose(a.group);
+    a.texture?.dispose();
+    mark();
+  }
+  async function add(state, open = true) {
+    const token = generation,
+      m = byId(state.id);
+    if (!m) return;
+    if (items.length + pending >= 16)
+      return notice("Scene limit reached · 16 models");
+    pending++;
+    status();
+    let failed = false;
+    try {
+      const { scene: asset } = await loader.loadAsync(
+        "variants/detail/" + m.id + ".glb",
+      );
+      if (dead || token !== generation) {
+        dispose(asset);
+        return;
+      }
+      const group = new T.Group(),
+        pivot = new T.Group(),
+        skins = [],
+        parts = [];
+      const bounds = new T.Box3().setFromObject(asset),
+        center = bounds.getCenter(new T.Vector3()),
+        dim = bounds.getSize(new T.Vector3());
+      const size =
+        m.id === carrier
+          ? 34
+          : { reef: 11, abyss: 19, "f35-visual": 10, osprey: 11, atlas: 16 }[
+              m.id
+            ] || 12;
+      const unit = size / Math.max(dim.x, dim.y, dim.z);
+      asset.position.set(-center.x * unit, 0, -center.z * unit);
+      asset.scale.setScalar(unit);
+      pivot.add(asset);
+      group.add(pivot);
+      asset.traverse((n) => {
+        if (!n.isMesh) return;
+        n.castShadow = n.receiveShadow = true;
+        const material = n.material;
+        if (
+          (material.map && material.name !== "Worn_nonskid") ||
+          /grey|slate|canvas|dune|lichen|cloud|forest|lacquer|moss/i.test(
+            material.name,
+          )
+        ) {
+          if (!skins.some((s) => s.material === material))
+            skins.push({
+              material,
+              original: material.color.clone(),
+              base: material.map,
+              detail: !!n.geometry.attributes.uv,
+            });
+        }
+        if (/^(rotorZ|wheelY|propX|tailY)/.test(n.name)) parts.push(n);
+      });
+      const a = {
+        group,
+        pivot,
+        skins,
+        parts,
+        size,
+        floor: -bounds.min.y * unit,
+        scale: 1,
+        x: 0,
+        y: 0,
+        z: 0,
+        yaw: 0,
+        paint: "#70879a",
+        finish: "Original",
+        anim: parts.length ? "Mechanical" : "Still",
+        ...state,
+      };
+      items.push(a);
+      scene.add(group);
+      sync(a);
+      paint(a);
+      redraw(a);
+      select(a, open);
+    } catch (e) {
+      failed = true;
+      console.error(e);
+    } finally {
+      if (!dead && generation === token) {
+        pending--;
+        if (failed) notice("Could not load " + m.name + ". Try again.");
+        else status();
+      }
+    }
+  }
+  function newItem(id, p) {
+    $("#preset").value = "Custom";
+    add({
+      id,
+      x: p?.x ?? (items.length % 3) * 6 - 4,
+      z: p?.z ?? Math.floor(items.length / 3) * 5,
+      y: 0,
+      yaw: id === carrier ? -2.14 : -0.45,
+    });
+  }
+  $("#filterModels").oninput = (e) =>
+    $("#choices")
+      .querySelectorAll("button")
+      .forEach(
+        (b) =>
+          (b.hidden = !b.textContent
+            .toLowerCase()
+            .includes(e.target.value.toLowerCase())),
+      );
+  $("#choices")
+    .querySelectorAll("button")
+    .forEach((b) => {
+      b.onclick = () => newItem(b.dataset.add);
+      b.ondragstart = (e) =>
+        e.dataTransfer.setData("text/plain", b.dataset.add);
+    });
+  $("#more").onclick = () => tab("Library");
+  $("#clone").onclick = () => {
+    if (active) newItemCopy(active);
+  };
+  function newItemCopy(a) {
+    $("#preset").value = "Custom";
+    add({ ...snapshot(a), x: Math.min(56, a.x + 3), z: Math.min(56, a.z + 3) });
+  }
+  $("#remove").onclick = () => {
+    if (active) {
+      discard(active);
+      items.splice(items.indexOf(active), 1);
+      select(items.at(-1));
+      $("#preset").value = "Custom";
+      tab("Scene");
+    }
+  };
+  function apply() {
+    env.set(view);
+    items.forEach(sync);
+    status();
+    mark();
+    $("#time").value = view.time;
+    $("#surface").value = view.terrain;
+    $("#weather").value = view.weather;
+  }
+  for (const [id, k] of [
+    ["surface", "terrain"],
+    ["time", "time"],
+    ["weather", "weather"],
+  ])
+    $("#" + id).onchange = (e) => {
+      view[k] = e.target.value;
+      apply();
+    };
+  function clear() {
+    generation++;
+    pending = 0;
+    items.forEach(discard);
+    items = [];
+    select(null);
+    tab("Scene");
+  }
+  function preset(key) {
+    clear();
+    $("#preset").value = key;
+    view.terrain = key === "Carrier group" ? "Ocean" : "Apron";
+    view.time = key === "Carrier group" ? "Golden hour" : "Daylight";
+    view.weather = "Clear";
+    apply();
+    reset();
+    for (const [id, scale, yaw, x, y, z] of presets[key] || [])
+      add({ id, scale, yaw, x, y, z }, false);
+  }
+  $("#preset").onchange = (e) => preset(e.target.value);
+  $("#keep").onclick = () => {
+    if (pending) return notice("Finish loading first");
+    const json = JSON.stringify({
+      view,
+      items: items.map(snapshot),
+      pos: camera.position.toArray(),
+      target: controls.target.toArray(),
+    });
+    save("scene", json);
+    notice(
+      read("scene") === json ? "Saved on this device" : "Storage unavailable",
+    );
+  };
+  $("#restore").onclick = () => {
+    try {
+      const data = JSON.parse(read("scene"));
+      if (!data) return notice("Save a scene first");
+      if (
+        !times.includes(data.view.time) ||
+        !modes.includes(data.view.terrain) ||
+        !weather.includes(data.view.weather) ||
+        !Array.isArray(data.items)
+      )
+        throw Error();
+      const coords = (v, l) =>
+        Array.isArray(v) && v.length === l && v.every(Number.isFinite);
+      if (
+        !coords(data.pos, 3) ||
+        !coords(data.target, 3) ||
+        data.items.length > 16 ||
+        data.items.some(
+          (i) =>
+            !byId(i.id) ||
+            fields.some((k) => !Number.isFinite(i[k])) ||
+            i.scale <= 0 ||
+            i.scale > 3 ||
+            (i.label &&
+              (!coords(i.label.matrix, 16) ||
+                typeof i.label.number !== "string")),
+        )
+      )
+        throw Error();
+      clear();
+      Object.assign(view, data.view);
+      apply();
+      $("#preset").value = "Custom";
+      camera.position.fromArray(data.pos);
+      controls.target.fromArray(data.target);
+      controls.update();
+      data.items.forEach((i) => add(snapshot(i), false));
+    } catch {
+      notice("Could not read saved scene");
+    }
+  };
+  const ray = new T.Raycaster(),
+    plane = new T.Plane(new T.Vector3(0, 1, 0));
+  function aim(e) {
+    const r = canvas.getBoundingClientRect();
+    ray.setFromCamera(
+      new T.Vector2(
+        ((e.clientX - r.left) * 2) / r.width - 1,
+        1 - ((e.clientY - r.top) * 2) / r.height,
+      ),
+      camera,
+    );
+  }
+  function hit(h) {
+    plane.constant = -h;
+    return ray.ray.intersectPlane(plane, new T.Vector3());
+  }
+  world.ondragover = (e) => e.preventDefault();
+  world.ondrop = (e) => {
+    e.preventDefault();
+    aim(e);
+    newItem(e.dataTransfer.getData("text/plain"), hit(0));
+  };
+  canvas.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.button !== 0 || !e.isPrimary || drag) return;
+      aim(e);
+      const found = ray.intersectObjects(items.map((i) => i.group))[0];
+      if (!found) return;
+      let obj = found.object;
+      while (obj.parent !== scene) obj = obj.parent;
+      const item = items.find((a) => a.group === obj),
+        start = hit(item.y);
+      if (!start) return;
+      if (stamping) {
+        if (item === active) stamp(found);
+        return;
+      }
+      drag = { item, start, id: e.pointerId, x: item.x, z: item.z };
+      controls.enabled = false;
+      canvas.setPointerCapture(e.pointerId);
+      select(item, true);
+    },
+    true,
+  );
+  canvas.onpointermove = (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const { item, start, x, z } = drag;
+    aim(e);
+    const end = hit(item.y);
+    if (!end) return;
+    item.x = Math.max(-56, Math.min(56, x + end.x - start.x));
+    item.z = Math.max(-56, Math.min(56, z + end.z - start.z));
+    sync(item);
+    inspect();
+    $("#preset").value = "Custom";
+  };
+  canvas.onpointerup =
+    canvas.onpointercancel =
+    canvas.onlostpointercapture =
+      (e) => {
+        if (drag?.id === e.pointerId) {
+          drag = null;
+          controls.enabled = true;
+        }
+      };
+  function play(on) {
+    moving = on;
+    const btn = $("#studioPlay");
+    btn.innerHTML = icon(on ? "pause" : "play");
+    btn.title = on ? "Pause animation" : "Play animation";
+    btn.setAttribute("aria-label", btn.title);
+  }
+  $("#studioPlay").onclick = () => play(!moving);
+  $("#homeView").onclick = reset;
+  $("#expandView").onclick = () =>
+    world.classList.toggle("bigView") && $("#expandView").focus();
+  const escape = (e) => {
+    if (e.key === "Escape") world.classList.remove("bigView");
+  };
+  document.addEventListener("keydown", escape);
+  function draw() {
+    env.tick(
+      elapsed,
+      items.find((a) => a.id === carrier),
+    );
+    for (const a of items) {
+      a.pivot.rotation.y = a.anim === "Turntable" ? elapsed * 0.46 : 0;
+      a.pivot.position.y =
+        (view.terrain === "Ocean" && a.id === carrier ? 0 : a.floor) +
+        (a.anim === "Hover" ? Math.sin(elapsed * 1.8) * 0.41 : 0);
+      for (const part of a.parts) {
+        const angle = a.anim === "Mechanical" ? elapsed : 0;
+        if (part.name.startsWith("rotor")) part.rotation.y = angle * 8;
+        else if (part.name.startsWith("prop")) part.rotation.x = angle * 11;
+        else
+          part.rotation.z = angle * (part.name.startsWith("wheel") ? -1.6 : 10);
+      }
+    }
+    renderer.render(scene, camera);
+  }
+  function tick(now) {
+    if (dead) return;
+    frame = requestAnimationFrame(tick);
+    if (
+      exporting ||
+      document.hidden ||
+      (!dirty && (!moving || now - last < 32))
+    )
+      return;
+    if (moving) elapsed += Math.min((now - last) / 1000, 0.08);
+    last = now;
+    dirty = false;
+    draw();
+  }
+  $("#capture").onclick = () => {
+    if (pending || exporting) return notice("Please wait for the scene");
+    exporting = true;
+    const width = Number($("#qualityOut").value);
+    try {
+      renderer.setPixelRatio(1);
+      renderer.setSize(width, (width * 9) / 16, false);
+      camera.aspect = 16 / 9;
+      camera.updateProjectionMatrix();
+      draw();
+      canvas.toBlob((blob) => {
+        if (blob) download(blob, "AtlasForge-" + width + ".png");
+        if (!dead) notice(blob ? "PNG exported" : "Try HD instead");
+      });
+    } catch {
+      notice("Try HD instead");
+    } finally {
+      exporting = false;
+      resize();
+    }
+  };
+  play(moving);
+  frame = requestAnimationFrame(tick);
+  if (one) {
+    clear();
+    view.terrain = ["naval", "submarines", "patrol-vessels"].includes(
+      one.category,
+    )
+      ? "Ocean"
+      : "Apron";
+    view.time = "Daylight";
+    apply();
+    reset();
+    $("#preset").value = "Custom";
+    add({
+      id: one.id,
+      yaw: one.id === carrier ? -2.14 : one.id === "f35-visual" ? -2.2 : -0.53,
+      scale: one.id === carrier ? 1 : 1.52,
+    });
+  } else preset("Carrier group");
+  return () => {
+    dead = true;
+    generation++;
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    observer.disconnect();
+    controls.dispose();
+    document.removeEventListener("keydown", escape);
+    items.forEach(discard);
+    dispose(scene);
+    renderer.dispose();
+    renderer.forceContextLoss();
+  };
+}

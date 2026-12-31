@@ -38,7 +38,7 @@ export const example = (m) =>
 
 const base = 'https://atlasforge-3d.codebox-lab.workers.dev/'
 const model = getModel('${m.id}')
-const url = getModelUrl(model.id, base)
+const url = ${m.file.startsWith("variants/") ? "new URL('" + m.file + "', base).href" : "getModelUrl(model.id, base)"}
 
 // Pass the URL to your GLB loader
 console.log(url, model.license)`,
