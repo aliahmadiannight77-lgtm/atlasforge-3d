@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "Tracked series",
+          "Ten original tanks with interactive driving and turret controls in Sandbox.",
+        ],
+        [
+          "0.1.6",
           "USS Abraham Lincoln",
           "The naval collection now features the CVN-72 exterior study. The previous SDK archive still links to Meridian 07.",
         ],

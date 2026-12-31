@@ -376,3 +376,54 @@
 .inspector button {
   overflow-wrap: anywhere;
 }
+#drive {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+  bottom: 16px;
+  right: 16px;
+  padding: 6px;
+  border-radius: 18px;
+  background: #13253ed9;
+  border: 1px solid #ffffff50;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+#drive button {
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  background: #ffffff12;
+  color: white;
+  font-size: 24px;
+  width: 52px;
+  height: 48px;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#drive button.pressed {
+  background: #2864eb;
+}
+#tankPanel {
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+#tankPanel h3 {
+  margin-top: 12px;
+}
+#driveHelp {
+  font-size: 12px;
+}
+@media (max-width: 960px) {
+  #drive {
+    bottom: 10px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  #drive:not([hidden]) + #hud {
+    bottom: 82px;
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+}

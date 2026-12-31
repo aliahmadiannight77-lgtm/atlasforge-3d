@@ -1,3 +1,4 @@
+import { advance, driver } from "./tracked.js";
 import * as T from "./vendor/studio.min.js";
 import { environment, times } from "./environment.js";
 import { icon } from "./icons.js";
@@ -8,7 +9,7 @@ const range = (key, label, min, max, step) =>
   `<label>${label}<input type="range" id="${key}" min="${min}" max="${max}" step="${step}"><output></output></label>`;
 const button = (id, key, title) =>
   `<button id="${id}" title="${title}" aria-label="${title}">${icon(key)}</button>`;
-const modes = ["Ocean", "Apron", "Cutout"],
+const modes = ["Ocean", "Apron", "Desert", "Cutout"],
   weather = ["Clear", "Rain", "Fog", "Storm"];
 const presets = {
   "Carrier group": [
@@ -68,16 +69,29 @@ export function studio(page, models, requested, read, save) {
   const byId = (id) => models.find((m) => m.id === id);
   const one = byId(requested);
   const surfaceFor = (model) =>
-    ["naval", "submarines", "patrol-vessels"].includes(model.category)
-      ? "Ocean"
-      : "Apron";
-  page.innerHTML = `<div class="workline"><div class="studioHeading"><h1>3D Sandbox</h1>
+    model.tracked
+      ? "Desert"
+      : ["naval", "submarines", "patrol-vessels"].includes(model.category)
+        ? "Ocean"
+        : "Apron";
+  page.innerHTML = `<div class="workline"><div class="studioHeading"><h1>${one?.tracked ? "Tank simulator" : "3D Sandbox"}</h1>
  <a class="link" id="exitStudio" href="${one ? "#asset/" + one.id : "#library"}">${icon("chevron")}${one ? "Back to model" : "Back to library"}</a></div><div class="row">
  <button class="btn" id="keep">Save</button><button class="btn" id="restore">Restore</button>
  <select aria-label="PNG dimensions" id="qualityOut"><option value="1920">HD</option><option value="3840">4K</option></select>
  <button class="btn primary" id="capture">${icon("download")} PNG</button></div></div>
  <div class="work"><div id="world">
  <div class="tools">${button("studioPlay", "pause", "Pause animation")}${button("homeView", "history", "Reset camera")}${button("expandView", "expand", "Expand view")}</div>
+ <div id="drive" hidden>${[
+   ["a", "Turn left", "←"],
+   ["w", "Forward", "↑"],
+   ["s", "Reverse", "↓"],
+   ["d", "Turn right", "→"],
+ ]
+   .map(
+     ([k, title, glyph]) =>
+       `<button data-drive="${k}" aria-label="${title}" title="${title} · ${k.toUpperCase()}">${glyph}</button>`,
+   )
+   .join("")}</div>
  <div id="hud" role="status">Building scene…</div></div>
  <div class="inspector">
  <div class="tabs">${["Scene", "Object", "Library"].map((s) => `<button data-tab="${s}">${s === "Library" ? "Add model" : s}</button>`).join("")}</div>
@@ -86,10 +100,20 @@ export function studio(page, models, requested, read, save) {
  <label>Surface<select id="surface">${options(modes)}</select></label>
  <label>Light<select id="time">${options(times)}</select></label>
  <label>Weather<select id="weather">${options(weather)}</select></label>
+ <label>Rendering<select id="renderMode"><option>Balanced</option><option>Performance</option><option>High</option></select></label>
+ <label>Playback<select id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
  <h3>Objects <span id="count"></span></h3><div id="objects"></div>
  <button class="btn wide" id="more">${icon("plus")} Add model</button>
  </section>
  <section data-pane="Object"><div id="inspected"><b id="title"></b>
+ <div id="tankPanel" hidden>
+ <h3>Driving</h3><label>Tank<select id="vehicle">${models
+   .filter((m) => m.tracked)
+   .map((m) => `<option value="${m.id}">${m.name}</option>`)
+   .join("")}</select></label>
+ <label>Camera<select id="tracking">${options(["Follow", "Free"])}</select></label>
+ ${range("turretAngle", "Turret", -180, 180, 1)}
+ <p class="help" id="driveHelp">Hold W / S to drive and A / D to turn, or hold the arrows on screen.</p></div>
  <h3>Transform</h3>${range("x", "X", -56, 56, 0.1)}${range("z", "Z", -56, 56, 0.1)}${range("y", "Height", -6, 30, 0.1)}${range("yaw", "Turn", -180, 180, 1)}${range("scale", "Size", 0.1, 3, 0.01)}
  <h3>Finish</h3><label>Paint<input id="paint" type="color"></label>
  <label>Pattern<select id="finish">${options(["Original", "Solid", "Camo"])}</select></label>
@@ -138,6 +162,7 @@ export function studio(page, models, requested, read, save) {
     dirty = true,
     timer,
     exporting = false;
+  const drive = driver(page, () => active, play);
   const mark = () => {
     dirty = true;
   };
@@ -164,6 +189,21 @@ export function studio(page, models, requested, read, save) {
     );
   }
   function reset() {
+    if (active?.turret) {
+      const d = active.size * active.scale * Math.max(1, 1.4 / camera.aspect);
+      const cx = active.centerOffset * active.scale;
+      controls.target.set(
+        active.x + Math.cos(active.yaw) * cx,
+        active.y + active.scale * 2.14,
+        active.z - Math.sin(active.yaw) * cx,
+      );
+      camera.position.copy(controls.target);
+      camera.position.y += d * 0.225;
+      camera.position.z += d * 1.18;
+      controls.update();
+      mark();
+      return;
+    }
     const k =
       Math.max(1, 1.49 / camera.aspect) * (view.terrain === "Apron" ? 0.63 : 1);
     controls.target.set(0, 3, 0);
@@ -181,10 +221,19 @@ export function studio(page, models, requested, read, save) {
       h = world.clientHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.55));
+    const mode = $("#renderMode").value;
+    renderer.shadowMap.enabled = mode !== "Performance";
+    renderer.setPixelRatio(
+      mode === "Performance"
+        ? Math.min(devicePixelRatio, 0.85)
+        : mode === "High"
+          ? Math.min(2, Math.max(1.35, devicePixelRatio))
+          : Math.min(devicePixelRatio, 1.45),
+    );
     renderer.setSize(w, h, false);
     mark();
   }
+  $("#renderMode").onchange = resize;
   const observer = new ResizeObserver(resize);
   observer.observe(world);
   resize();
@@ -227,7 +276,19 @@ export function studio(page, models, requested, read, save) {
   function inspect() {
     $("#nothing").hidden = !!active;
     $("#inspected").hidden = !active;
+    $("#tankPanel").hidden = !active?.turret;
+    $("#drive").hidden =
+      !active?.turret || !["Desert", "Apron"].includes(view.terrain);
     if (!active) return;
+    if (active.turret) {
+      $("#vehicle").value = active.id;
+      $("#tracking").value = active.tracking;
+      $("#turretAngle").value = active.turretAngle;
+      $("#turretAngle").nextElementSibling.value = active.turretAngle + "°";
+      $("#driveHelp").textContent = $("#drive").hidden
+        ? "Select Desert or Apron to drive."
+        : "Hold W / S to drive and A / D to turn, or hold the arrows on screen.";
+    }
     $("#title").textContent = byId(active.id).name;
     for (const k of fields) {
       const el = $("#" + k);
@@ -259,6 +320,22 @@ export function studio(page, models, requested, read, save) {
       $("#preset").value = "Custom";
     };
   }
+  $("#turretAngle").oninput = (e) => {
+    active.turretAngle = +e.target.value;
+    e.target.nextElementSibling.value = e.target.value + "°";
+    mark();
+  };
+  $("#tracking").onchange = (e) => {
+    active.tracking = e.target.value;
+    if (active.tracking === "Follow") reset();
+  };
+  $("#vehicle").onchange = async (e) => {
+    const old = active;
+    if (!old || old.id === e.target.value) return;
+    const state = { ...snapshot(old), id: e.target.value, label: null };
+    const replacement = await add(state, true, old);
+    if (!replacement) inspect();
+  };
   let stamping = false;
   function arm(on) {
     stamping = on;
@@ -351,7 +428,9 @@ export function studio(page, models, requested, read, save) {
   }
   function select(item, open = false) {
     if (stamping) arm(false);
+    if (active !== item) drive.stop();
     active = item;
+    mark();
     inspect();
     $("#count").textContent = items.length;
     $("#objects").innerHTML = items
@@ -368,8 +447,34 @@ export function studio(page, models, requested, read, save) {
     if (open) tab("Object");
     status();
   }
-  function snapshot({ id, x, y, z, yaw, scale, finish, paint, anim, label }) {
-    return { id, x, y, z, yaw, scale, finish, paint, anim, label };
+  function snapshot({
+    id,
+    x,
+    y,
+    z,
+    yaw,
+    scale,
+    finish,
+    paint,
+    anim,
+    label,
+    turretAngle = 0,
+    tracking = "Follow",
+  }) {
+    return {
+      id,
+      x,
+      y,
+      z,
+      yaw,
+      scale,
+      finish,
+      paint,
+      anim,
+      label,
+      turretAngle,
+      tracking,
+    };
   }
   function discard(a) {
     scene.remove(a.group);
@@ -377,11 +482,11 @@ export function studio(page, models, requested, read, save) {
     a.texture?.dispose();
     mark();
   }
-  async function add(state, open = true) {
+  async function add(state, open = true, replace = null) {
     const token = generation,
       m = byId(state.id);
     if (!m) return;
-    if (items.length + pending >= 16)
+    if (!replace && items.length + pending >= 16)
       return notice("Scene limit reached · 16 models");
     pending++;
     status();
@@ -408,7 +513,7 @@ export function studio(page, models, requested, read, save) {
               m.id
             ] || 12;
       const unit = size / Math.max(dim.x, dim.y, dim.z);
-      asset.position.set(-center.x * unit, 0, -center.z * unit);
+      asset.position.set(m.tracked ? 0 : -center.x * unit, 0, -center.z * unit);
       asset.scale.setScalar(unit);
       pivot.add(asset);
       group.add(pivot);
@@ -449,12 +554,33 @@ export function studio(page, models, requested, read, save) {
         anim: parts.length ? "Mechanical" : "Still",
         ...state,
       };
+      if (m.tracked) {
+        a.turret = asset.getObjectByName("Turret");
+        a.wheels = asset.children.filter((n) => n.name.startsWith("RoadWheel"));
+        a.trackWidth = ["ember", "vesper"].includes(m.id) ? 1.41 : 1.61;
+        a.groundLength = Math.max(...a.wheels.map((w) => w.position.x)) - 0.34;
+        a.centerOffset = center.x * unit;
+        a.speed = 0;
+        a.unit = unit;
+        a.turretAngle ??= 0;
+        a.tracking ??= "Follow";
+      }
+      if (replace) {
+        if (!items.includes(replace)) {
+          dispose(group);
+          return;
+        }
+        items.splice(items.indexOf(replace), 1);
+        discard(replace);
+      }
       items.push(a);
       scene.add(group);
       sync(a);
       paint(a);
       redraw(a);
       select(a, open);
+      if (open && a.turret) reset();
+      return a;
     } catch (e) {
       failed = true;
       console.error(e);
@@ -518,6 +644,8 @@ export function studio(page, models, requested, read, save) {
   };
   function apply() {
     env.set(view);
+    drive.stop();
+    inspect();
     items.forEach(sync);
     status();
     mark();
@@ -536,6 +664,7 @@ export function studio(page, models, requested, read, save) {
       apply();
     };
   function clear() {
+    env.tracks.reset();
     generation++;
     pending = 0;
     items.forEach(discard);
@@ -558,6 +687,7 @@ export function studio(page, models, requested, read, save) {
   $("#keep").onclick = () => {
     if (pending) return notice("Finish loading first");
     const json = JSON.stringify({
+      rate: $("#rate").value,
       view,
       items: items.map(snapshot),
       pos: camera.position.toArray(),
@@ -598,6 +728,8 @@ export function studio(page, models, requested, read, save) {
       )
         throw Error();
       clear();
+      $("#rate").value = data.rate || "1";
+      if (!$("#rate").value) $("#rate").value = "1";
       Object.assign(view, data.view);
       apply();
       $("#preset").value = "Custom";
@@ -676,7 +808,9 @@ export function studio(page, models, requested, read, save) {
         }
       };
   function play(on) {
+    if (!on) drive.stop();
     moving = on;
+    mark();
     const btn = $("#studioPlay");
     btn.innerHTML = icon(on ? "pause" : "play");
     btn.title = on ? "Pause animation" : "Play animation";
@@ -687,15 +821,50 @@ export function studio(page, models, requested, read, save) {
   $("#expandView").onclick = () =>
     world.classList.toggle("bigView") && $("#expandView").focus();
   const escape = (e) => {
-    if (e.key === "Escape") world.classList.remove("bigView");
+    if (e.key === "Escape" && !e.defaultPrevented)
+      world.classList.remove("bigView");
   };
   document.addEventListener("keydown", escape);
+  function updateDrive(dt) {
+    const a = active;
+    if (
+      !a?.turret ||
+      drag ||
+      $("#drive").hidden ||
+      (!a.speed && !drive.keys.size)
+    )
+      return;
+    const x = a.x,
+      z = a.z;
+    const distance = advance(a, drive.keys, dt);
+    env.tracks.lay(a, distance);
+    a.anim = "Still";
+    $("#anim").value = "Still";
+    for (const wheel of a.wheels)
+      wheel.rotation.z -=
+        distance /
+        (a.unit * a.scale * Math.max(0.25, wheel.position.y - 0.105));
+    if (a.tracking === "Follow") {
+      camera.position.x += a.x - x;
+      camera.position.z += a.z - z;
+      controls.target.x += a.x - x;
+      controls.target.z += a.z - z;
+    }
+    sync(a);
+    for (const k of ["x", "z", "yaw"]) {
+      const el = $("#" + k);
+      el.value = k === "yaw" ? (a.yaw * 180) / Math.PI : a[k];
+      el.nextElementSibling.value = el.value + (k === "yaw" ? "°" : "");
+    }
+  }
   function draw() {
     env.tick(
       elapsed,
       items.find((a) => a.id === carrier),
+      active,
     );
     for (const a of items) {
+      if (a.turret) a.turret.rotation.y = (a.turretAngle * Math.PI) / 180;
       a.pivot.rotation.y = a.anim === "Turntable" ? elapsed * 0.46 : 0;
       a.pivot.position.y =
         (view.terrain === "Ocean" && a.id === carrier ? 0 : a.floor) +
@@ -714,12 +883,28 @@ export function studio(page, models, requested, read, save) {
     if (dead) return;
     frame = requestAnimationFrame(tick);
     if (
+      !dirty &&
+      !drive.keys.size &&
+      !active?.speed &&
+      view.terrain !== "Ocean" &&
+      !["Rain", "Storm"].includes(view.weather) &&
+      !items.some((a) => a.anim !== "Still")
+    ) {
+      last = now;
+      return;
+    }
+    if (
       exporting ||
       document.hidden ||
-      (!dirty && (!moving || now - last < 32))
+      (!dirty &&
+        (!moving || now - last < (drive.keys.size || active?.speed ? 15 : 32)))
     )
       return;
-    if (moving) elapsed += Math.min((now - last) / 1000, 0.08);
+    if (moving) {
+      const dt = Math.min((now - last) / 1000, 0.1);
+      elapsed += dt * Number($("#rate").value);
+      updateDrive(dt * Number($("#rate").value));
+    }
     last = now;
     dirty = false;
     draw();
@@ -757,7 +942,7 @@ export function studio(page, models, requested, read, save) {
     add({
       id: one.id,
       yaw: one.id === carrier ? -2.14 : one.id === "f35-visual" ? -2.2 : -0.53,
-      scale: one.id === carrier ? 1 : 1.52,
+      scale: one.id === carrier || one.tracked ? 1 : 1.52,
     });
   } else preset("Carrier group");
   return () => {
@@ -766,6 +951,7 @@ export function studio(page, models, requested, read, save) {
     cancelAnimationFrame(frame);
     clearTimeout(timer);
     observer.disconnect();
+    drive.dispose();
     controls.dispose();
     document.removeEventListener("keydown", escape);
     items.forEach(discard);

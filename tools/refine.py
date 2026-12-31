@@ -84,6 +84,8 @@ def split(o, mask, origin, key):
 
 
 for entry in json.loads((root / "catalog.json").read_text())["models"]:
+    if entry.get("tracked"):
+        continue  # Rebuild with tools/armor.py instead.
     name = entry["id"]
     if ids and name not in ids:
         continue

@@ -33,3 +33,14 @@ Variants are adaptations of the corresponding artwork in dist/catalog.json under
 ## Navigation smoke test
 
 With the local server running on port 8822 and Playwright available to Node, run `node tools/test-routes.cjs`. Set CHROMIUM to a system executable if needed. SHOTS_DIR optionally points to an existing directory for screenshots. The test checks white previews, category filtering, lazy scene loading, placing a model and returning to the registry on desktop and a narrow touch layout.
+
+## Tracked series preview
+
+Open `#studio/arden` or use Simulation → Tank simulator. Ten designs share the same game-space movement model. To try a different vehicle, choose Tank in the Object tab. Replacing the selected vehicle keeps its location and viewing settings and removes its marking.
+
+- Hold W or S to move. Hold A or D to turn. On phones use the four on-screen arrow buttons, including two at once. Drag empty space to orbit. Follow translates the camera with the vehicle, Free lets it move out of view. Reset reframes the selected vehicle.
+- The turret slider rotates the upper assembly independently. Scene → Playback changes animation speed. Performance reduces pixel density and disables shadows. High increases pixel density. Rendering settings are local to the current session.
+- Driving works on Desert and Apron. The central area is level and driving is bounded to ±56 scene units on each axis. Distant dunes are decorative. Wheels turn with translation. A bounded buffer stores recent sand impressions. Tire marks, velocity and wheel phase reset on restore. Other objects do not block travel. There is no physical suspension, continuous belt articulation, weapons simulation or combat.
+- Motion uses bounded substeps at most 1/120 second long. The 100 ms frame cap limits jumps after stalls. Playground time can lag wall time on very slow renderers.
+- The ten GLBs have independent Turret and RoadWheel nodes. Each design ships with original, lightweight and detailed geometry. Rebuild using Blender 4.3.2 with `blender -b -t 2 --python-exit-code 1 -P tools/armor.py`, then `python tools/armor-index.py`, then the deduplication, metadata and verification commands above. Repack the SDK from sdk/ when the catalog changes.
+- Run `node tools/test-motion.mjs` with Node 24 and `node tools/test-pickers.cjs` plus `node tools/test-armor.cjs` with the same setup as the navigation test. The latter emulates touch in Chromium.

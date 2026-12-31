@@ -10,24 +10,26 @@ function supportsGL() {
 export function mount(stage, m, interactive, ar) {
   const viewer = stage.parentElement;
   // Match each model’s forward axis in both renderers.
-  const pose = {
-    "atlas-ocean-gallery": [128, 69],
-    kheibar: [11, 84],
-    bastion: [32, 72],
-    mule: [32, 70],
-    dune: [33, 69],
-    summit: [16, 57],
-    vector: [22, 62],
-    haven: [22, 62],
-    hauler: [24, 71],
-    forge: [28, 73],
-    echo: [28, 73],
-    reef: [34, 68],
-    abyss: [21, 70],
-    atlas: [42, 68],
-    swift: [51, 65],
-    osprey: [26, 72],
-  }[m.id];
+  const pose = m.tracked
+    ? [34, 71]
+    : {
+        "atlas-ocean-gallery": [128, 69],
+        kheibar: [11, 84],
+        bastion: [32, 72],
+        mule: [32, 70],
+        dune: [33, 69],
+        summit: [16, 57],
+        vector: [22, 62],
+        haven: [22, 62],
+        hauler: [24, 71],
+        forge: [28, 73],
+        echo: [28, 73],
+        reef: [34, 68],
+        abyss: [21, 70],
+        atlas: [42, 68],
+        swift: [51, 65],
+        osprey: [26, 72],
+      }[m.id];
   const status = (s) => {
     if (interactive) viewer.querySelector("[role=status]").textContent = s;
   };

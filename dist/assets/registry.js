@@ -1,3 +1,5 @@
+import { installPickers } from "./picker.js";
+installPickers();
 import { haptics, collection } from "./collection.js";
 import { icon } from "./icons.js";
 import { mount } from "./viewport.js";
@@ -132,7 +134,15 @@ function boot({ version, models, categories }) {
     ["compare", "Compare", "compare"],
     library,
   ];
-  const workspace = [["studio", "3D Sandbox", "studio"]];
+  const workspace = [
+    ["studio", "3D Sandbox", "studio"],
+    [
+      "studio/arden",
+      "Tank simulator",
+      "shield",
+      models.filter((m) => m.tracked).length,
+    ],
+  ];
   const groups = categories.map((c) => [
     "models/" + c.id,
     c.name,
@@ -212,6 +222,11 @@ function boot({ version, models, categories }) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       $("#search").click();
+    }
+    if (e.key === "Escape" && dialog.open) {
+      e.preventDefault();
+      dialog.close();
+      return;
     }
     if (e.key === "Escape" && !$("#shade").hidden) $("#close").click();
     if (e.target !== input) return;
@@ -338,15 +353,23 @@ function boot({ version, models, categories }) {
     category = current.startsWith("models/")
       ? group(current.slice(7))?.id
       : null;
+    const tankMode =
+      current === "studio" &&
+      models.some((model) => model.id === requested && model.tracked);
     const home = current === "home",
       lib = current === "library" || category,
-      title = m?.name || info?.[1] || "Page unavailable";
+      title = tankMode
+        ? "Tank simulator"
+        : m?.name || info?.[1] || "Page unavailable";
     $("#hero").hidden = !home;
     document.title = title + " · AtlasForge 3D";
     $("#crumb").innerHTML =
       `<a href="#home">Registry</a>${icon("chevron")}${m ? `<a href="#models/${m.category}">${group(m.category).name}</a>${icon("chevron")}` : ""}<strong>${title}</strong>`;
     all("#links a").forEach((a) => {
-      if (a.hash.slice(1) === (m ? "models/" + m.category : current))
+      if (
+        a.hash.slice(1) ===
+        (m ? "models/" + m.category : tankMode ? "studio/arden" : current)
+      )
         a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
