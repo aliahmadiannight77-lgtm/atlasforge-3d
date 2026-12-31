@@ -1,6 +1,6 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.1.5 lists 17 preview artworks and 17 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.1.5.tgz` and run `npm install ./atlasforge-3d-0.1.5.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.1.6 lists 17 preview artworks and 17 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.1.6.tgz` and run `npm install ./atlasforge-3d-0.1.6.tgz`.
 
 ## Registry website
 The web interface provides a documentation sidebar, direct versioned Worker tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
@@ -28,3 +28,6 @@ Summit, Dune, Mule, Bastion and Kheibar add a static GLB to each of the five rem
 
 ## Studio 09 (SDK 0.1.5)
 Ten new static GLBs cover helicopters, uncrewed aircraft, airlift, submarines, patrol vessels, mobile radar, engineering vehicles, rail logistics, field medicine and airfield structures. The artwork uses material colors and is available under CC BY 4.0. Earlier files and IDs are unchanged.
+
+## USS Abraham Lincoln (SDK 0.1.6)
+The naval ID `atlas-ocean-gallery` now points to a CVN-72 exterior study (v0.3.0) with two embedded textures and partial UV coverage. Earlier packages retain their original asset URLs.

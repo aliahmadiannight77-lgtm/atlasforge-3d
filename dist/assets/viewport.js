@@ -11,6 +11,7 @@ export function mount(stage, m, interactive) {
   const viewer = stage.parentElement;
   // Match each model’s forward axis in both renderers.
   const pose = {
+    "atlas-ocean-gallery": [128, 69],
     kheibar: [11, 84],
     bastion: [32, 72],
     mule: [32, 70],

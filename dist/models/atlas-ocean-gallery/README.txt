@@ -10,3 +10,10 @@ Fictional aircraft carrier with a flared bow, island bridge, deck elevators, ser
 AtlasForge 3D · Modified from Atlas Ocean Gallery and Kestrel 07. CC BY 4.0. Credit the artist and indicate changes.
 https://creativecommons.org/licenses/by/4.0/
 SHA-256 53ab74d6de59ee03150b1373b979404fb0212956e62f013f8eba029cbab57077
+
+USS Abraham Lincoln (CVN-72) · 0.3.0 · Lincoln-0.3.0.glb
+CVN-72 (آبراهام لینکلن) aircraft carrier. A static exterior study with a weathered flight deck, island marked 72 and 24 parked aircraft. Replaces Meridian 07.
+Artistic proportions, no simulation. The ocean and wake are separate render scenery.
+Artwork by AtlasForge 3D. Credit AtlasForge 3D, link to CC BY 4.0 and indicate changes. No official affiliation or endorsement.
+https://creativecommons.org/licenses/by/4.0/
+SHA-256 930ec485de6ae9a020ede85e1b5d0943a3386231420e76d7b67bfb89f52cd963

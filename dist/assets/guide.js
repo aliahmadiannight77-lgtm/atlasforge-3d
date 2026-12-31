@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "USS Abraham Lincoln",
+          "The naval collection now features the CVN-72 exterior study. The previous SDK archive still links to Meridian 07.",
+        ],
+        [
+          "0.1.5",
           "Studio 09",
           "Ten new collections bring the catalog to 17 models. Explore Osprey, Swift, Atlas, Abyss, Reef, Echo, Forge, Hauler, Haven and Vector.",
         ],
