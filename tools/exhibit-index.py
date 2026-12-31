@@ -17,9 +17,9 @@ for c in catalog["categories"]:
         c.update(name="Missile displays", description="Decorative exterior studies.")
 ship = next(m for m in models if m["id"] == "atlas-ocean-gallery")
 ship.update(
-    file="models/atlas-ocean-gallery/Lincoln-0.4.0.glb",
-    version="0.4.0",
-    description="CVN-72 (آبراهام لینکلن) · enlarged carrier artwork with six Kestrel 07 R3 aircraft, four propellers and twin rudders. Inspect the stern below the waterline.",
+    file="models/atlas-ocean-gallery/Lincoln-0.5.0.glb",
+    version="0.5.0",
+    description="CVN-72 (آبراهام لینکلن) · enlarged carrier artwork with 24 Kestrel 07 R3 aircraft in the original deck arrangement, four propellers and twin rudders. Inspect the stern below the waterline.",
 )
 for category, rows in json.loads(Path("tools/exhibits.json").read_text()).items():
     for id, title, *_ in rows:

@@ -19,8 +19,15 @@ for m in json.loads((root / "catalog.json").read_text())["models"]:
             for p in g["meshes"][n["mesh"]]["primitives"]
         ]
         triangles = sum(g["accessors"][p["indices"]]["count"] // 3 for p in ps)
-        assert 0 < triangles < 250000 and all(
-            "uri" not in x for x in g["buffers"] + g.get("images", [])
+        unique = sum(
+            g["accessors"][p["indices"]]["count"] // 3
+            for mesh in g["meshes"]
+            for p in mesh["primitives"]
+        )
+        assert (
+            0 < unique < 250000
+            and triangles < 800000
+            and all("uri" not in x for x in g["buffers"] + g.get("images", []))
         )
         uvs = sum("TEXCOORD_0" in p["attributes"] for p in ps)
         variants[mode] = dict(

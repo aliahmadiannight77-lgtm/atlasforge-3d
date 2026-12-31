@@ -600,18 +600,41 @@ for y in [-16.61, -19.14]:
         for k in range(5):
             box(deep, x, y - 0.613 + 0.31 * k, 23.27, 1.096, 0.105, 0.103)
 # Chocks and wheels are separate scenery. All aircraft use the published GLB.
-parking = [(13, -57), (13, -43), (14, 6), (14, 20), (-16, -22), (-16, -8)]
-for x, y in parking:
-    for dx, dy in [(0, 2.4), (-1.04, -0.96), (1.04, -0.96)]:
-        cyl(light, x + dx, y + dy, 10.177, 0.059, 0.67, 10)
-        rod(
-            rubber,
-            (x + dx - 0.09, y + dy, 9.918),
-            (x + dx + 0.09, y + dy, 9.918),
-            0.223,
-            14,
-        )
-        box(yellow, x + dx, y + dy + 0.24, 9.753, 0.4, 0.139, 0.108)
+# Original Lincoln 0.3 deck coordinates (x, y, heading in degrees).
+parking = [
+    (11, -76, 66),
+    (12, -70, 66),
+    (14, -64, 66),
+    (15, -58, 66),
+    (15, -52, 66),
+    (15, -46, 66),
+    (16, -39, 66),
+    (16, -32, 66),
+    (15, 1, 79),
+    (15, 7, 79),
+    (15, 13, 79),
+    (15, 19, 79),
+    (15, 25, 79),
+    (13, 31, 65),
+    (12, 37, 65),
+    (10, 43, 60),
+    (-16, -43, -84),
+    (-17, -27, -70),
+    (-17.8, -21, -70),
+    (-18, -15, -70),
+    (-18, -9, -70),
+    (-19, -3, -70),
+    (-12, -77, -87),
+    (-12, -71, -87),
+]
+jet_scale = 0.78
+for x, y, angle in parking:
+    push((x, y, 9.684), (0, 0, radians(angle)))
+    for dx, dy in [(0, 1.62), (-0.62, -0.61), (0.62, -0.61)]:
+        cyl(light, dx, dy, 0.492, 0.038, 0.665, 10)
+        rod(rubber, (dx - 0.063, dy, 0.151), (dx + 0.063, dy, 0.151), 0.151, 14)
+        box(yellow, dx, dy + 0.172, 0.042, 0.245, 0.093, 0.084)
+    pop()
 for x, y in [
     (7, -21),
     (7, -17),
@@ -850,15 +873,17 @@ def combine(hull, target):
         node["scale"] = [1.6] * 3
         if "translation" in node:
             node["translation"] = [v * 1.6 for v in node["translation"]]
-    for k, (x, y) in enumerate(parking):
+    for k, (x, y, angle) in enumerate(parking):
+        half_angle = radians(angle) / 2
         for part in j["nodes"]:
             g["scenes"][0]["nodes"].append(len(g["nodes"]))
             g["nodes"].append(
                 dict(
                     mesh=part["mesh"] + offsets["meshes"],
                     name=f"Kestrel_{k+1}_{part['name']}",
-                    translation=[1.6 * x, 1.6 * 11.06, -1.6 * y],
-                    scale=[1.92] * 3,
+                    translation=[1.6 * x, 1.6 * 10.639, -1.6 * y],
+                    rotation=[0, sin(half_angle), 0, cos(half_angle)],
+                    scale=[1.6 * jet_scale] * 3,
                 )
             )
     data += body
@@ -887,7 +912,7 @@ with tempfile.TemporaryDirectory() as tmp:
         )
         combine(hull, Path("dist") / target)
 
-    save("models/atlas-ocean-gallery/Lincoln-0.4.0.glb")
+    save("models/atlas-ocean-gallery/Lincoln-0.5.0.glb")
     for o in scene.objects:
         if len(o.data.polygons) > 600 and o.name not in [
             "Chalk",

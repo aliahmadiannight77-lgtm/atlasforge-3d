@@ -26,25 +26,25 @@
   "atlas-ocean-gallery": {
     "detail": {
       "file": "variants/detail/atlas-ocean-gallery.glb",
-      "sizeBytes": 10386796,
-      "triangles": 234982,
+      "sizeBytes": 10711928,
+      "triangles": 771706,
       "meshCount": 40,
       "materialCount": 40,
       "textureCount": 5,
       "uvMapped": false,
       "uvCoverage": "partial",
-      "sha256": "b47c3a5529042135226f1df480623dc6e2ae14b9c34c551624902d9727b58be5"
+      "sha256": "9340d3983a5a91c97e1d661c4f39becc9a50520a87395e65c0f954d66945fb95"
     },
     "lite": {
       "file": "variants/lite/atlas-ocean-gallery.glb",
-      "sizeBytes": 3521200,
-      "triangles": 211916,
+      "sizeBytes": 3706920,
+      "triangles": 744976,
       "meshCount": 40,
       "materialCount": 40,
       "textureCount": 3,
       "uvMapped": false,
       "uvCoverage": "partial",
-      "sha256": "2253605b00c3016a5d303b466132cc47949b3315e6a0fd2fdf57973defc3e3b6"
+      "sha256": "dfc804c106b8f42cc8d41bde2a764b4d57a613a6ba21c88520fcb26d70f36953"
     }
   },
   "summit": {

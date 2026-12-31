@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "Lincoln flight deck",
+          "Lincoln 0.5.0 restores all 24 parking positions with the original Kestrel 07 R3 artwork.",
+        ],
+        [
+          "0.2.0",
           "World builder",
           "Paint terrain, explore nine new aircraft and 39 display props, and inspect the new Lincoln with six Kestrel R3 aircraft and animated propellers. Tanks now have touch turret controls and arcade fire.",
         ],

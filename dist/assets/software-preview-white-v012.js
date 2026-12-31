@@ -38,7 +38,12 @@ export async function createSoftwarePreview(url, stage, onStatus, valid, pose) {
     );
   }
   // Catalog geometry consists of flat static nodes. Reuse accessors for deck aircraft.
-  if (g.nodes.some((n) => n.matrix || n.rotation || n.children?.length))
+  if (
+    g.nodes.some(
+      (n) =>
+        n.matrix || n.rotation?.[0] || n.rotation?.[2] || n.children?.length,
+    )
+  )
     throw Error("Unsupported hierarchy");
   const cache = new Map();
   function access(id) {
@@ -53,32 +58,44 @@ export async function createSoftwarePreview(url, stage, onStatus, valid, pose) {
     if (n.mesh == null) continue;
     for (const p of g.meshes[n.mesh].primitives) {
       if (p.mode !== undefined && p.mode !== 4) continue;
-      const pos = access(p.attributes.POSITION).map((v) =>
-          v.map((x, k) => x * (n.scale?.[k] ?? 1) + (n.translation?.[k] ?? 0)),
-        ),
-        idx = p.indices != null ? access(p.indices) : pos.map((_, i) => i);
+      const vertices = access(p.attributes.POSITION);
+      const idx =
+        p.indices != null ? access(p.indices) : vertices.map((_, i) => i);
+      count += idx.length / 3;
+      if (count > 800000 || idx.some((i) => i >= vertices.length))
+        throw Error("Invalid mesh or software viewer limit");
+      // Static deck instances rotate about glTF's Y axis. Keep transformed
+      // coordinates packed and share one projection scratch buffer.
+      const [, qy, , qw] = n.rotation ?? [0, 0, 0, 1];
+      const c = 1 - 2 * qy * qy,
+        s = 2 * qy * qw;
+      const [sx, sy, sz] = n.scale ?? [1, 1, 1],
+        [tx, ty, tz] = n.translation ?? [0, 0, 0];
+      const pos = new Float32Array(vertices.length * 3);
+      for (let i = 0; i < vertices.length; i++) {
+        const v = vertices[i],
+          x = v[0] * sx,
+          z = v[2] * sz;
+        pos[3 * i] = c * x + s * z + tx;
+        pos[3 * i + 1] = v[1] * sy + ty;
+        pos[3 * i + 2] = c * z - s * x + tz;
+        for (let k = 0; k < 3; k++) {
+          lo[k] = Math.min(lo[k], pos[3 * i + k]);
+          hi[k] = Math.max(hi[k], pos[3 * i + k]);
+        }
+      }
       const material = g.materials?.[p.material]?.pbrMetallicRoughness
         ?.baseColorFactor || [0.5, 0.5, 0.5, 1];
       const color = material
         .slice(0, 3)
         .map((v) => Math.round(255 * Math.pow(Math.max(0, v), 1 / 2.2)));
-      for (const v of pos)
-        for (let k = 0; k < 3; k++) {
-          lo[k] = Math.min(lo[k], v[k]);
-          hi[k] = Math.max(hi[k], v[k]);
-        }
-      count += idx.length / 3;
-      if (count > 250000 || idx.some((i) => i >= pos.length))
-        throw Error("Invalid mesh or software viewer limit");
-      batches.push({
-        pos,
-        idx,
-        color,
-        projected: new Float32Array(pos.length * 3),
-      });
+      batches.push({ pos, idx, color });
     }
   }
   if (!count || !valid()) throw Error("No triangles");
+  const P = new Float32Array(
+    batches.reduce((size, b) => Math.max(size, b.pos.length), 0),
+  );
   const center = lo.map((v, i) => (v + hi[i]) / 2),
     radius = Math.max(...hi.map((v, i) => v - lo[i])) / 2 || 1;
   const canvas = document.createElement("canvas");
@@ -150,12 +167,13 @@ export async function createSoftwarePreview(url, stage, onStatus, valid, pose) {
       sy = Math.sin(yaw),
       cp = Math.cos(pitch),
       sp = Math.sin(pitch);
-    const scale = (Math.min(w * 0.45, h * (pose ? 0.435 : 0.55)) * zoom) / radius;
-    for (const { pos, idx, color, projected: P } of batches) {
-      for (let i = 0; i < pos.length; i++) {
-        const x = pos[i][0] - center[0],
-          y = pos[i][1] - center[1],
-          z = pos[i][2] - center[2];
+    const scale =
+      (Math.min(w * 0.45, h * (pose ? 0.435 : 0.55)) * zoom) / radius;
+    for (const { pos, idx, color } of batches) {
+      for (let i = 0; i < pos.length / 3; i++) {
+        const x = pos[i * 3] - center[0],
+          y = pos[i * 3 + 1] - center[1],
+          z = pos[i * 3 + 2] - center[2];
         const forward = z * cy - x * sy;
         P[i * 3] = w / 2 + (x * cy + z * sy) * scale;
         P[i * 3 + 1] = h / 2 - (y * cp - forward * sp) * scale;

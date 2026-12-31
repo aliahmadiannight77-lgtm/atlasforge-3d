@@ -1,6 +1,6 @@
 """Registry and flight deck regressions. Run in the repository root."""
 
-import hashlib
+import hashlib, math, ast
 import json
 from pathlib import Path
 import struct
@@ -34,18 +34,35 @@ assert (
 )
 key = "atlas-ocean-gallery"
 variants = json.loads((dist / "variants/index.json").read_bytes())[key]
+parking = next(
+    ast.literal_eval(node.value)
+    for node in ast.parse(Path("tools/flightdeck.py").read_text()).body
+    if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "parking"
+)
+assert len(set(parking)) == len(parking) == 24
+assert sum(x > 0 for x, y, angle in parking) == 16
 for model in [by_id[key], *variants.values()]:
     ship, payload = glb(model["file"])
     assert payload.endswith(binary)
     deck = ship["nodes"]
     assert len([n for n in deck if n["name"].startswith("Screw")]) == 4
     indices = []
-    for i in range(1, 7):
+    assert len([n for n in deck if n["name"].startswith("Kestrel_")]) == 24 * len(
+        jet["nodes"]
+    )
+    for i, (x, y, heading) in enumerate(parking, 1):
         group = [n for n in deck if n["name"].startswith(f"Kestrel_{i}_")]
         assert len(group) == len(jet["nodes"])
+        for part in group:
+            assert part["translation"] == [1.6 * x, 1.6 * 10.639, -1.6 * y]
+            assert part["scale"] == [1.6 * 0.78] * 3
+            assert math.isclose(
+                math.degrees(2 * math.atan2(part["rotation"][1], part["rotation"][3])),
+                heading,
+            )
         indices.append([n["mesh"] for n in group])
     assert all(ids == indices[0] for ids in indices)
-    assert model["triangles"] < 250000
+    assert 24 * by_id["f35-visual"]["triangles"] < model["triangles"] < 800000
 print(
     f"{len(models)} original hashes, 48 new exhibits and all 3 carrier variants passed"
 )

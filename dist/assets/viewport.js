@@ -172,7 +172,7 @@ export function mount(stage, m, interactive, ar) {
               mv.jumpCameraToGoal();
             }
             angles.querySelector("#deck").onclick = () =>
-              closeup("22.4m 17.7m -20.8m", "134deg 65deg 57m");
+              closeup("20m 17m -20.8m", "-118deg 67deg 58m");
             angles.querySelector("#stern").onclick = () =>
               closeup("0m -6m 133m", "2deg 109deg 50m");
           }
