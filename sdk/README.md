@@ -1,11 +1,11 @@
-# AtlasForge 3D SDK v0.2.5
+# AtlasForge 3D SDK v0.2.6
 
-A lightweight index of original, visual-only game assets. The catalog includes 120 artworks across 18 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
+A lightweight index of original, visual-only game assets. The catalog includes 221 artworks across 18 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
 
 Install from the direct package archive:
 
 ```bash
-npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.2.5.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.2.6.tgz
 ```
 
 ```js
@@ -40,3 +40,11 @@ For Godot, import the GLB as a scene, enable animation import, and use the gener
 ## Facilities collection expansion (SDK 0.2.5)
 
 35 original fictional modern architectural exteriors are available as textured GLB art: 29 civilian buildings and six military-themed service buildings with decorative exterior appearances only. The collection now includes 36 assets. Approximate dimensions are artistic scene-meter bounds, not construction specifications. All new art is CC BY 4.0. Each GLB contains the painted exterior, UV-mapped texture materials and scene-meter dimensions. Import as a static 3D scene in a game engine; no internal building systems or combat behavior are supplied.
+
+## Uncrewed aircraft artwork expansion (SDK 0.2.6)
+
+99 original, fictional and unarmed static aerial artworks: nine decorative families of eleven sculptural variants. The Uncrewed Aircraft collection now has 102 assets. Art uses arbitrary studio proportions; no exact real aircraft replicas, weapon systems, flight physics or operational instructions are included. Two additional generic, stylized long-wing and delta silhouette display artworks are included, not faithful replicas. All new artwork is CC BY 4.0.
+
+### Artwork finish update
+
+101 new decorative aerial artworks are material-remastered (512 px base color and independent roughness maps), with unchanged static visual geometry.

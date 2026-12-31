@@ -1,6 +1,6 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.5 lists 120 preview artworks and 18 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.5.tgz` and run `npm install ./atlasforge-3d-0.2.5.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.6 lists 221 preview artworks and 18 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.6.tgz` and run `npm install ./atlasforge-3d-0.2.6.tgz`.
 
 ## Registry website
 The web interface provides a documentation sidebar, direct versioned Worker tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
@@ -55,3 +55,11 @@ For Godot, import the GLB as a scene, enable animation import, and use the gener
 ## Facilities collection expansion (SDK 0.2.5)
 
 35 original fictional modern architectural exteriors are available as textured GLB art: 29 civilian buildings and six military-themed service buildings with decorative exterior appearances only. The collection now includes 36 assets. Approximate dimensions are artistic scene-meter bounds, not construction specifications. All new art is CC BY 4.0. Each GLB contains the painted exterior, UV-mapped texture materials and scene-meter dimensions. Import as a static 3D scene in a game engine; no internal building systems or combat behavior are supplied.
+
+## Uncrewed aircraft artwork expansion (SDK 0.2.6)
+
+99 original, fictional and unarmed static aerial artworks: nine decorative families of eleven sculptural variants. The Uncrewed Aircraft collection now has 102 assets. Art uses arbitrary studio proportions; no exact real aircraft replicas, weapon systems, flight physics or operational instructions are included. Two additional generic, stylized long-wing and delta silhouette display artworks are included, not faithful replicas. All new artwork is CC BY 4.0.
+
+### Artwork finish update
+
+The 101 new decorative aerial assets now use 512 px base-color textures with subtle pigment variation and a separate varnish roughness map; their static visual geometry is unchanged.
