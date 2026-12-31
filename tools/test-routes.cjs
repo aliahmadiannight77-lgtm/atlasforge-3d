@@ -60,11 +60,11 @@ const base = "http://127.0.0.1:8822/#",
     await p.selectOption("#category", "models/aircraft");
     await p.waitForURL("**/#models/aircraft");
     await white();
-    assert.equal(await p.locator("a.preview").count(), 1);
+    assert.equal(await p.locator("a.preview").count(), 10);
     await p.selectOption("#category", "library");
     await p.waitForURL("**/#library");
     await white();
-    assert.equal(await p.locator("a.preview").count(), 27);
+    assert.equal(await p.locator("a.preview").count(), 75);
     console.log("category OK");
     await p.click('a.preview[data-id="f35-visual"]');
     await p.waitForSelector("#quality");

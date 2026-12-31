@@ -136,6 +136,7 @@ function boot({ version, models, categories }) {
   ];
   const workspace = [
     ["studio", "3D Sandbox", "studio"],
+    ["studio/world", "World builder", "radar"],
     [
       "studio/arden",
       "Tank simulator",
@@ -254,6 +255,10 @@ function boot({ version, models, categories }) {
           query,
         ),
     );
+    if (current === "home")
+      list = categories
+        .map((c) => list.find((m) => m.category === c.id))
+        .filter(Boolean);
     if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
     else if (sort === "size") list.sort((a, b) => a.sizeBytes - b.sizeBytes);
     else list.reverse();
@@ -266,7 +271,7 @@ function boot({ version, models, categories }) {
           (
             m,
           ) => `<article><a class="preview" href="#${address(m)}" data-id="${m.id}" aria-label="Inspect ${m.name}"><div class="stage" inert></div><span class="tag">${icon(types[m.category])}${group(m.category).name}</span>${icon("expand")}</a>
- <div class="caption"><div><a href="#${address(m)}">${m.name}</a><small>GLB <em>·</em> ${mb(m)} <em>·</em> ${m.license}</small></div>${store.heart(m)}<a class="btn" download href="${m.file}" aria-label="Download ${m.name}">${icon("download")}</a></div></article>`,
+ <div class="caption"><div><a href="#${address(m)}">${m.name}</a>${current === "home" ? `<small><a class="link" href="#models/${m.category}">See collection · ${count(m.category)}</a></small>` : `<small>GLB <em>·</em> ${mb(m)} <em>·</em> ${m.license}</small>`}</div>${store.heart(m)}<a class="btn" download href="${m.file}" aria-label="Download ${m.name}">${icon("download")}</a></div></article>`,
         )
         .join("") ||
       `<div class="empty"><h2>${query ? "No matching models" : "No releases in this collection"}</h2><button class="btn" id="clear">Show all models</button></div>`;
@@ -279,8 +284,13 @@ function boot({ version, models, categories }) {
     observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          observer.unobserve(e.target);
+          if (!e.isIntersecting) {
+            const stage = e.target.firstElementChild;
+            if (stage.hasChildNodes())
+              stage.replaceWith(stage.cloneNode(false));
+            return;
+          }
+          if (e.target.firstElementChild.hasChildNodes()) return;
           mount(
             e.target.firstElementChild,
             models.find((m) => m.id === e.target.dataset.id),
@@ -306,7 +316,7 @@ function boot({ version, models, categories }) {
     };
     page.innerHTML = `<div class="heading"><h1>${m.name}</h1><a class="btn primary" href="${m.file}" download>${icon("download")} Download GLB</a></div>
  <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}<a class="btn" href="#studio/${m.id}">${icon("studio")} Open in Sandbox</a><a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
- <div class="inspect"><section class="viewer"><div class="stage"></div><div class="bar"><span role="status">Loading…</span><div class="row">
+ <div class="inspect"><section class="viewer"><div class="stage"></div>${m.id === "atlas-ocean-gallery" ? '<div id="angles" hidden><button class="btn" id="deck">Flight deck</button><button class="btn" id="stern">Propellers</button></div>' : ""}<div class="bar"><span role="status">Loading…</span><div class="row">
  ${button("minus", "Zoom out", 'data-control="out"')}${button("plus", "Zoom in", 'data-control="in"')}${button("history", "Reset view", 'data-control="reset"')}${button("expand", "Fullscreen", 'data-control="full"')}</div></div></section>
  <div class="panel"><div class="heading"><h2>Asset details</h2><small>Preview v${m.version}</small></div><p>${m.description}</p><dl>${Object.entries(
    facts,
@@ -316,7 +326,8 @@ function boot({ version, models, categories }) {
  <a class="link" href="${m.licenseUrl}">${m.license} ↗</a><p>${m.attribution}</p>
  <div class="heading"><b>SHA-256</b>${button("copy", "Copy checksum", 'data-copy="hash"')}</div><code id="hash">${m.sha256}</code></div></div>${install(version)}${example(m)}`;
     const quality = $("#quality");
-    if (m.id === "f35-visual") quality.querySelector('[value="detail"]').remove();
+    if (m.id === "f35-visual")
+      quality.querySelector('[value="detail"]').remove();
     quality.value = mode;
     quality.onchange = async () => {
       const next = quality.value;
@@ -359,9 +370,12 @@ function boot({ version, models, categories }) {
       models.some((model) => model.id === requested && model.tracked);
     const home = current === "home",
       lib = current === "library" || category,
-      title = tankMode
-        ? "Tank simulator"
-        : m?.name || info?.[1] || "Page unavailable";
+      title =
+        current === "studio" && requested === "world"
+          ? "World builder"
+          : tankMode
+            ? "Tank simulator"
+            : m?.name || info?.[1] || "Page unavailable";
     $("#hero").hidden = !home;
     document.title = title + " · AtlasForge 3D";
     $("#crumb").innerHTML =
@@ -369,14 +383,20 @@ function boot({ version, models, categories }) {
     all("#links a").forEach((a) => {
       if (
         a.hash.slice(1) ===
-        (m ? "models/" + m.category : tankMode ? "studio/arden" : current)
+        (m
+          ? "models/" + m.category
+          : current === "studio" && requested === "world"
+            ? "studio/world"
+            : tankMode
+              ? "studio/arden"
+              : current)
       )
         a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
     if (home || lib) {
       if (home) query = "";
-      page.innerHTML = `<div class="heading"><${home ? "h2" : "h1"}>${home ? "Published models" : title} <span id="total" aria-live="polite"></span></${home ? "h2" : "h1"}>
+      page.innerHTML = `<div class="heading"><${home ? "h2" : "h1"}>${home ? "Featured collections" : title} <span id="total" aria-live="polite"></span></${home ? "h2" : "h1"}>
  ${home ? `<a class="link" href="#library">View all ${icon("arrow")}</a>` : ""}</div>
  ${
    lib

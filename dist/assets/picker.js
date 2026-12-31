@@ -51,6 +51,26 @@ export function installPickers() {
       if (opt.hidden) continue;
       const b = document.createElement("button");
       b.type = "button";
+      const swatch = {
+        Sea: "#247692",
+        Ocean: "#247692",
+        World: "#28ac85",
+        Meadow: "#739154",
+        Dunes: "#dcb376",
+        Apron: "#949990",
+        Runway: "#414851",
+        Road: "#68695e",
+        Ridge: "#81786a",
+        Desert: "#e0ae6b",
+        Daylight: "#73c2fa",
+        "Golden hour": "#f5a447",
+        Night: "#233870",
+        Rain: "#5d87ad",
+        Storm: "#474b61",
+        Fog: "#bec5c9",
+        Clear: "#58b8e3",
+      }[opt.label];
+      if (swatch) b.style.setProperty("--swatch", swatch);
       b.disabled = opt.disabled;
       b.setAttribute("aria-pressed", opt.selected);
       const span = document.createElement("span");

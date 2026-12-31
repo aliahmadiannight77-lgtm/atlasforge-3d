@@ -10,26 +10,29 @@ function supportsGL() {
 export function mount(stage, m, interactive, ar) {
   const viewer = stage.parentElement;
   // Match each model’s forward axis in both renderers.
-  const pose = m.tracked
-    ? [34, 71]
-    : {
-        "atlas-ocean-gallery": [128, 69],
-        kheibar: [11, 84],
-        bastion: [32, 72],
-        mule: [32, 70],
-        dune: [33, 69],
-        summit: [16, 57],
-        vector: [22, 62],
-        haven: [22, 62],
-        hauler: [24, 71],
-        forge: [28, 73],
-        echo: [28, 73],
-        reef: [34, 68],
-        abyss: [21, 70],
-        atlas: [42, 68],
-        swift: [51, 65],
-        osprey: [26, 72],
-      }[m.id];
+  const pose =
+    m.exhibit && m.category === "aircraft"
+      ? [-151, 54]
+      : m.tracked
+        ? [34, 71]
+        : {
+            "atlas-ocean-gallery": [128, 69],
+            kheibar: [11, 84],
+            bastion: [32, 72],
+            mule: [32, 70],
+            dune: [33, 69],
+            summit: [16, 57],
+            vector: [22, 62],
+            haven: [22, 62],
+            hauler: [24, 71],
+            forge: [28, 73],
+            echo: [28, 73],
+            reef: [34, 68],
+            abyss: [21, 70],
+            atlas: [42, 68],
+            swift: [51, 65],
+            osprey: [26, 72],
+          }[m.id];
   const status = (s) => {
     if (interactive) viewer.querySelector("[role=status]").textContent = s;
   };
@@ -116,11 +119,16 @@ export function mount(stage, m, interactive, ar) {
       await import("./vendor/model-viewer.min.js");
       if (!valid()) return;
       const mv = document.createElement("model-viewer");
-      const orbit = pose
-        ? `${pose[0]}deg ${pose[1]}deg 100%`
-        : m.category === "naval"
-          ? "56deg 68deg 101%"
-          : "-134deg 62deg 91%";
+      const orbit =
+        m.id === "atlas-ocean-gallery"
+          ? "128deg 69deg 88%"
+          : m.category === "display-props" && m.exhibit
+            ? "-105deg 68deg 84%"
+            : pose
+              ? `${pose[0]}deg ${pose[1]}deg 100%`
+              : m.category === "naval"
+                ? "56deg 68deg 101%"
+                : "-134deg 62deg 91%";
       if (ar) {
         mv.setAttribute("ar", "");
         mv.setAttribute("ar-modes", "webxr scene-viewer quick-look");
@@ -153,6 +161,21 @@ export function mount(stage, m, interactive, ar) {
           if (!valid() || !mv.isConnected) return;
           ready();
           if (ar) ar.hidden = !mv.canActivateAR;
+          const angles = viewer.querySelector("#angles");
+          if (angles) {
+            angles.hidden = false;
+            mv.minCameraOrbit = "auto auto 3%";
+            function closeup(target, orbit) {
+              mv.cameraTarget = target;
+              mv.cameraOrbit = orbit;
+              mv.fieldOfView = "35deg";
+              mv.jumpCameraToGoal();
+            }
+            angles.querySelector("#deck").onclick = () =>
+              closeup("22.4m 17.7m -20.8m", "134deg 65deg 57m");
+            angles.querySelector("#stern").onclick = () =>
+              closeup("0m -6m 133m", "2deg 109deg 50m");
+          }
           status("Drag to rotate · Pinch or scroll to zoom");
           controls((i) => {
             if (i === 2) {

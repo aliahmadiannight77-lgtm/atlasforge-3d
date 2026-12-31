@@ -84,7 +84,7 @@ def split(o, mask, origin, key):
 
 
 for entry in json.loads((root / "catalog.json").read_text())["models"]:
-    if entry.get("tracked"):
+    if entry.get("tracked") or entry.get("exhibit") or entry["id"]=="atlas-ocean-gallery":
         continue  # Rebuild with tools/armor.py instead.
     name = entry["id"]
     if ids and name not in ids:

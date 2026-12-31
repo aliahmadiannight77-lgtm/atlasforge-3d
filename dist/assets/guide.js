@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "World builder",
+          "Paint terrain, explore nine new aircraft and 39 display props, and inspect the new Lincoln with six Kestrel R3 aircraft and animated propellers. Tanks now have touch turret controls and arcade fire.",
+        ],
+        [
+          "0.1.8",
           "Kestrel 07 R3",
           "The fighter now uses the R3 artwork in the library and Sandbox. The SDK keeps the f35-visual ID. Earlier packages retain their original downloads.",
         ],

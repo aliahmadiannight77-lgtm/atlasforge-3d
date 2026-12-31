@@ -276,7 +276,7 @@ void main(){
  float foam=exp(-abs(x-min(.23*l,.067)-.036*max(l-.85,0.))*58.)*smoothstep(0.,.09,l);
  foam+=smoothstep(.9,1.06,l)*exp(-x*7.);
  col=mix(col,vec3(.74,.89,.96),clamp(foam*(1.-smoothstep(.9,2.5,l))*h*1.51,0.,.91));
- gl_FragColor=vec4(mix(col,sky(vec3(d.x,0.,d.z)),smoothstep(73.,285.,r)),1.);` +
+ gl_FragColor=vec4(mix(col,sky(vec3(d.x,0.,d.z)),smoothstep(125.,370.,r)),1.);` +
   end;
 export function environment(scene) {
   const u = {};
@@ -299,7 +299,7 @@ export function environment(scene) {
     scene.add(m);
     return m;
   }
-  const sky = mesh(new T.SphereGeometry(440, 32, 16), atmosphere);
+  const sky = mesh(new T.SphereGeometry(850, 32, 16), atmosphere);
   const sea = mesh(new T.PlaneGeometry(780, 780, 200, 200), ocean, {
     SURFACE: 1,
   });
@@ -358,7 +358,7 @@ export function environment(scene) {
     fill.intensity = night ? 0.46 : 1.95;
     sun.position.set(45, 59, 32);
     sky.visible = terrain !== "Cutout";
-    sea.visible = terrain === "Ocean";
+    sea.visible = terrain === "Ocean"||terrain==="World";
     ground.visible = terrain === "Apron";
     if (terrain === "Desert" && !desert) {
       desert = dunes();
