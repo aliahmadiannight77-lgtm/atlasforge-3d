@@ -134,16 +134,7 @@ function boot({ version, models, categories }) {
     ["compare", "Compare", "compare"],
     library,
   ];
-  const workspace = [
-    ["studio", "3D Sandbox", "studio"],
-    ["studio/world", "World builder", "radar"],
-    [
-      "studio/arden",
-      "Tank simulator",
-      "shield",
-      models.filter((m) => m.tracked).length,
-    ],
-  ];
+  const workspace = [["studio", "Open world", "studio"]];
   const groups = categories.map((c) => [
     "models/" + c.id,
     c.name,
@@ -315,7 +306,7 @@ function boot({ version, models, categories }) {
         m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
     };
     page.innerHTML = `<div class="heading"><h1>${m.name}</h1><a class="btn primary" href="${m.file}" download>${icon("download")} Download GLB</a></div>
- <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}<a class="btn" href="#studio/${m.id}">${icon("studio")} Open in Sandbox</a><a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
+ <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}<a class="btn" href="#studio/${m.id}">${icon("studio")} Test in world</a><a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
  <div class="inspect"><section class="viewer"><div class="stage"></div>${m.id === "atlas-ocean-gallery" ? '<div id="angles" hidden><button class="btn" id="deck">Flight deck</button><button class="btn" id="stern">Propellers</button></div>' : ""}<div class="bar"><span role="status">Loading…</span><div class="row">
  ${button("minus", "Zoom out", 'data-control="out"')}${button("plus", "Zoom in", 'data-control="in"')}${button("history", "Reset view", 'data-control="reset"')}${button("expand", "Fullscreen", 'data-control="full"')}</div></div></section>
  <div class="panel"><div class="heading"><h2>Asset details</h2><small>Preview v${m.version}</small></div><p>${m.description}</p><dl>${Object.entries(
@@ -365,32 +356,15 @@ function boot({ version, models, categories }) {
     category = current.startsWith("models/")
       ? group(current.slice(7))?.id
       : null;
-    const tankMode =
-      current === "studio" &&
-      models.some((model) => model.id === requested && model.tracked);
     const home = current === "home",
       lib = current === "library" || category,
-      title =
-        current === "studio" && requested === "world"
-          ? "World builder"
-          : tankMode
-            ? "Tank simulator"
-            : m?.name || info?.[1] || "Page unavailable";
+      title = m?.name || info?.[1] || "Page unavailable";
     $("#hero").hidden = !home;
     document.title = title + " · AtlasForge 3D";
     $("#crumb").innerHTML =
       `<a href="#home">Registry</a>${icon("chevron")}${m ? `<a href="#models/${m.category}">${group(m.category).name}</a>${icon("chevron")}` : ""}<strong>${title}</strong>`;
     all("#links a").forEach((a) => {
-      if (
-        a.hash.slice(1) ===
-        (m
-          ? "models/" + m.category
-          : current === "studio" && requested === "world"
-            ? "studio/world"
-            : tankMode
-              ? "studio/arden"
-              : current)
-      )
+      if (a.hash.slice(1) === (m ? "models/" + m.category : current))
         a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });

@@ -85,14 +85,17 @@ const base = "http://127.0.0.1:8822/#",
     await p.click("#menu");
     await p.click('#links a[href="#studio"]');
     await p.waitForFunction(
-      () => document.querySelectorAll("#objects button").length === 3,
+      () => document.querySelectorAll("#objects button").length === 9,
     );
     await shots("PhoneStudio");
-    await p.selectOption("#preset", "Empty scene");
+    assert.equal(await p.locator("#links a[href^='#studio']").count(), 1);
     await p.click('[data-tab="Library"]');
     await p.click('[data-add="reef"]');
     await p.waitForSelector('#title:text("Reef 09")');
-    assert.equal(await p.inputValue("#surface"), "Ocean");
+    assert.equal(
+      await p.locator(".studioHeading h1").textContent(),
+      "Open world",
+    );
     console.log("added vessel");
     await p.click("#exitStudio");
     await white();

@@ -41,7 +41,7 @@ const base = "http://127.0.0.1:8822/#",
       "loaded",
       await p.evaluate(() => [
         document.querySelector("#drive").hidden,
-        document.querySelector("#surface").value,
+        document.querySelector(".studioHeading h1").textContent,
         document.querySelector("#title").textContent,
       ]),
     );
@@ -63,7 +63,7 @@ const base = "http://127.0.0.1:8822/#",
       s.blur();
     });
     await p.keyboard.down("w");
-    await p.waitForFunction(() => +document.querySelector("#x").value > 4);
+    await p.waitForFunction(() => +document.querySelector("#x").value > 85);
     await p.keyboard.up("w");
     await p.click("#studioPlay");
     await p.click("#keep");

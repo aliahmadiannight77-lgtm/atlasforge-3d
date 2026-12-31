@@ -1,38 +1,4 @@
 import * as T from "./vendor/studio.min.js";
-function concrete() {
-  const c = document.createElement("canvas");
-  c.width = c.height = 1024;
-  const g = c.getContext("2d"),
-    pixels = g.createImageData(1024, 1024);
-  let seed = 712;
-  for (let i = 0; i < 1024 * 1024; i++) {
-    const x = i % 1024,
-      y = i >> 10;
-    const v =
-      126 +
-      ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 31 +
-      3 * Math.cos(y * 0.052) +
-      2 * Math.sin(x * 0.17) -
-      (x % 128 < 2 || y % 128 < 2 ? 29 : 0);
-    pixels.data[4 * i] = v;
-    pixels.data[4 * i + 1] = v + 3;
-    pixels.data[4 * i + 2] = v + 7;
-    pixels.data[4 * i + 3] = 255;
-  }
-  g.putImageData(pixels, 0, 0);
-  g.fillStyle = "#dca436";
-  for (const x of [54, 68, 950, 964]) g.fillRect(x, 0, 5, 1024);
-  for (let y = 0; y < 1024; y += 128) {
-    g.fillStyle = "#e5e4dc";
-    g.fillRect(4, y, 8, 63);
-    g.fillRect(1012, y, 8, 63);
-  }
-  const texture = new T.CanvasTexture(c);
-  texture.wrapS = texture.wrapT = T.RepeatWrapping;
-  texture.repeat.set(17, 17);
-  texture.colorSpace = T.SRGBColorSpace;
-  return texture;
-}
 // A bounded ring of paired impressions in one draw call, reset with the scene.
 function tireMarks(scene) {
   const geo = new T.BufferGeometry(),
@@ -60,7 +26,7 @@ function tireMarks(scene) {
     geo.setDrawRange(0, 0);
   }
   reset();
-  function lay(a, d) {
+  function lay(a, d, height) {
     if (!mesh.visible || a.y > 0.04 || a.y < -0.04) return;
     const u = a.scale * a.unit;
     a.travel = (a.travel || 0) + Math.abs(d);
@@ -87,7 +53,7 @@ function tireMarks(scene) {
           coords.setXYZ(
             index++,
             a.x + c * x + s * z,
-            0.009,
+            height(a.x + c * x + s * z, a.z - s * x + c * z) + 0.039,
             a.z - s * x + c * z,
           );
         }
@@ -99,70 +65,6 @@ function tireMarks(scene) {
     geo.setDrawRange(0, total * 12);
   }
   return { mesh, lay, reset };
-}
-function dunes() {
-  const geo = new T.PlaneGeometry(540, 540, 190, 190);
-  geo.rotateX(-Math.PI / 2);
-  const a = geo.attributes.position;
-  for (let j = 0; j < a.count; j++) {
-    const x = a.getX(j),
-      z = a.getZ(j),
-      r = Math.max(Math.abs(x), Math.abs(z));
-    const fade = Math.min(1, Math.max(0, (r - 62) / 54));
-    const ridge = Math.abs(
-      Math.cos(x * 0.056 + z * 0.084 + Math.sin(z * 0.11) * 0.49),
-    );
-    a.setY(
-      j,
-      fade *
-        (9 +
-          Math.cos(x * 0.062) * 4 +
-          Math.sin(z * 0.079) * 3 +
-          ridge * 6 +
-          Math.sin(x * 0.7 + z * 0.36) * 0.51),
-    );
-  }
-  geo.computeVertexNormals();
-  const c = document.createElement("canvas");
-  c.width = c.height = 512;
-  const g = c.getContext("2d"),
-    im = g.createImageData(512, 512);
-  let n = 148;
-  for (let j = 0; j < 512 * 512; j++) {
-    const x = j % 512,
-      y = j >> 9;
-    const f =
-      3 *
-        Math.sin(
-          x * 0.196 +
-            Math.sin(y * 0.0368) * 4 +
-            Math.sin((x + y) * 0.061) * 1.3,
-        ) +
-      4 * Math.sin(0.0368 * x + 0.02454 * y) +
-      5 * Math.cos(x * 0.01227 + Math.sin(y * 0.0368)) +
-      ((n = (n * 16807) % 2147483647) / 2147483647 - 0.5) * 43;
-    im.data[4 * j] = 186 + f;
-    im.data[4 * j + 1] = 151 + f;
-    im.data[4 * j + 2] = 110 + f;
-    im.data[4 * j + 3] = 255;
-  }
-  g.putImageData(im, 0, 0);
-  const tex = new T.CanvasTexture(c);
-  tex.colorSpace = T.SRGBColorSpace;
-  tex.wrapS = tex.wrapT = T.RepeatWrapping;
-  tex.repeat.set(40, 40);
-  tex.anisotropy = 4;
-  const mesh = new T.Mesh(
-    geo,
-    new T.MeshStandardMaterial({
-      map: tex,
-      roughness: 1,
-      bumpMap: tex,
-      bumpScale: 0.085,
-    }),
-  );
-  mesh.receiveShadow = true;
-  return mesh;
 }
 const palettes = {
   "Golden hour": [
@@ -276,7 +178,7 @@ void main(){
  float foam=exp(-abs(x-min(.23*l,.067)-.036*max(l-.85,0.))*58.)*smoothstep(0.,.09,l);
  foam+=smoothstep(.9,1.06,l)*exp(-x*7.);
  col=mix(col,vec3(.74,.89,.96),clamp(foam*(1.-smoothstep(.9,2.5,l))*h*1.51,0.,.91));
- gl_FragColor=vec4(mix(col,sky(vec3(d.x,0.,d.z)),smoothstep(125.,370.,r)),1.);` +
+ gl_FragColor=vec4(mix(col,sky(vec3(d.x,0.,d.z)),smoothstep(250.,1380.,r)),1.);` +
   end;
 export function environment(scene) {
   const u = {};
@@ -299,17 +201,11 @@ export function environment(scene) {
     scene.add(m);
     return m;
   }
-  const sky = mesh(new T.SphereGeometry(850, 32, 16), atmosphere);
-  const sea = mesh(new T.PlaneGeometry(780, 780, 200, 200), ocean, {
+  const sky = mesh(new T.SphereGeometry(3900, 32, 16), atmosphere);
+  const sea = mesh(new T.PlaneGeometry(4600, 4600, 200, 200), ocean, {
     SURFACE: 1,
   });
   sea.rotation.x = -Math.PI / 2;
-  const ground = new T.Mesh(
-    new T.PlaneGeometry(700, 700),
-    new T.MeshStandardMaterial({ map: concrete(), roughness: 0.95 }),
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
   const rainGeo = new T.BufferGeometry(),
     points = [];
   for (let j = 0; j < 2200; j++) {
@@ -341,10 +237,10 @@ export function environment(scene) {
   const resolution = innerWidth > 960 ? 2048 : 1024;
   sun.shadow.mapSize.set(resolution, resolution);
   sun.shadow.normalBias = 0.023;
-  scene.add(ground, rain, sun, sun.target, fill);
+  scene.add(rain, sun, sun.target, fill);
   const tracks = tireMarks(scene);
-  let desert;
-  function set({ time, weather, terrain }) {
+
+  function set({ time, weather }) {
     const p = palettes[time];
     colors.forEach((key, i) => u[key].value.set(p[i]));
     u.sun.value.set(-0.245, p[6], -0.96).normalize();
@@ -352,38 +248,30 @@ export function environment(scene) {
       storm = weather === "Storm";
     u.mist.value = weather === "Fog" ? 1 : storm ? 0.4 : 0;
     u.storm.value = storm ? 1 : 0;
-    rain.visible = terrain !== "Cutout" && (storm || weather === "Rain");
+    rain.visible = storm || weather === "Rain";
     sun.color.set(p[5]);
     sun.intensity = night ? 0.68 : storm ? 0.85 : 2.76;
     fill.intensity = night ? 0.46 : 1.95;
     sun.position.set(45, 59, 32);
-    sky.visible = terrain !== "Cutout";
-    sea.visible = terrain === "Ocean"||terrain==="World";
-    ground.visible = terrain === "Apron";
-    if (terrain === "Desert" && !desert) {
-      desert = dunes();
-      scene.add(desert);
-    }
-    tracks.mesh.visible = terrain === "Desert";
-    if (desert) desert.visible = terrain === "Desert";
-    if (terrain === "Desert") {
-      sun.position.set(31, 35, 22);
-      sun.intensity *= 1.1;
-    }
-    scene.fog = sky.visible
-      ? new T.FogExp2(
-          storm ? 0x8fa6b7 : p[2],
-          u.mist.value * 0.016 + (terrain === "Desert" ? 0.0085 : 0.0025),
-        )
-      : null;
+    scene.fog = new T.FogExp2(
+      storm ? 0x8fa6b7 : p[2],
+      u.mist.value * 0.016 + 0.00128,
+    );
   }
-  function tick(t, vessel, subject) {
-    const focus = subject?.turret && desert?.visible;
-    const x = focus ? subject.x : 0,
-      z = focus ? subject.z : 0;
-    if (desert?.visible) sun.position.set(31 + x, 35, 22 + z);
-    sun.target.position.set(x, 0, z);
-    const size = focus ? Math.max(17, subject.scale * 12) : 44;
+  function tick(t, vessel, subject, camera, target) {
+    sky.position.copy(camera.position);
+    rain.position.set(
+      camera.position.x,
+      camera.position.y - 10,
+      camera.position.z,
+    );
+    const { x, y, z } = target;
+    sun.position.set(x + 45, y + 59, z + 32);
+    sun.target.position.copy(target);
+    const size = Math.max(
+      22,
+      Math.min(126, camera.position.distanceTo(target) * 0.68),
+    );
     if (sun.shadow.camera.right !== size) {
       Object.assign(sun.shadow.camera, {
         left: -size,

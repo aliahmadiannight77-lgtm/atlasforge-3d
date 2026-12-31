@@ -36,6 +36,8 @@ const { chromium } = require("playwright"),
     await p.waitForSelector("#turretAngle");
     await p.selectOption("#renderMode", "Performance", { force: true });
     console.log("loaded");
+    await p.click("#shotSound");
+    assert.equal(await p.getAttribute("#shotSound", "aria-pressed"), "true");
     await p.keyboard.down("q");
     await p.waitForFunction(
       () => +document.querySelector("#turretAngle").value > 12,

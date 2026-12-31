@@ -1,3 +1,4 @@
+import { relief, region, stops } from "./region.js";
 import * as T from "./vendor/studio.min.js";
 const names = ["Sea", "Meadow", "Dunes", "Apron", "Runway", "Road", "Ridge"];
 const colors = [
@@ -24,7 +25,7 @@ const initial = () =>
     if ((x > 12 && z < 7) || (z < 2 && x > 8)) return 6;
     return z > 10 || x > 11 ? 2 : 1;
   });
-export const mapPanel = `<section data-pane="Map" hidden><h3>Terrain editor · 16 × 16</h3><label>Tool<select id="brush"><option value="-1">Move camera</option>${names.map((n, i) => '<option value="' + i + '">' + n + "</option>").join("")}</select></label>
+export const mapPanel = `<section data-pane="Map" hidden><h3>Atlas Bay · 3,456 × 3,456</h3><div class="stops">${stops.map(([name], i) => '<button data-stop="' + i + '">' + name + "</button>").join("")}</div><label>Start at<select id="startAt"><option value="">Current tank</option><option value="84,32">Runway road</option><option value="332,-288">Old city</option><option value="332,96">Fort Cedar</option><option value="648,576">South camp</option><option value="-18,-288">Port road</option></select></label><button class="btn wide" id="driveTank">Drive tank →</button><h3>Central field · 16 × 16</h3><label>Tool<select id="brush"><option value="-1">Move camera</option>${names.map((n, i) => '<option value="' + i + '">' + n + "</option>").join("")}</select></label>
 <canvas id="chart" width="512" height="512" tabindex="0" aria-label="World tiles. Arrow keys move the cursor, Enter applies the tool."></canvas>
 <p id="location" aria-live="polite"></p><div class="row"><button id="undoTile" class="btn" disabled>Undo paint</button><button id="resetTiles" class="btn">Reset terrain</button></div><p class="help">Choose a surface and draw on the map. Move camera selects where new models appear. Save stores the terrain and models together.</p></section>`;
 export function createWorld(scene, $, change, jump) {
@@ -57,23 +58,44 @@ export function createWorld(scene, $, change, jump) {
     );
   };
   const height = (x, z) => {
-    if (x >= half || z >= half || x < -half || z < -half) return 0;
+    if (Math.max(Math.abs(x), Math.abs(z)) >= half) return relief(x, z);
+    const edge = half - Math.max(Math.abs(x), Math.abs(z));
+    if (edge < 5) return relief(x, z);
     const v = tiles[index(x, z)];
     if (v >= 3 && v <= 5) return 0.68;
     const water = coast(x, z);
     if (water < 0.41) return 0;
     if (water < 0.61) return 0.06 + 3.1 * (water - 0.41);
+    if (v === 6) {
+      const dx = (x + half) % step,
+        dz = (z + half) % step;
+      const isRidge = (a, b) =>
+        a >= -half &&
+        b >= -half &&
+        a < half &&
+        b < half &&
+        tiles[index(a, b)] === 6;
+      const fade = Math.min(
+        1,
+        isRidge(x - step, z) ? 1 : dx / 12,
+        isRidge(x + step, z) ? 1 : (24 - dx) / 12,
+        isRidge(x, z - step) ? 1 : dz / 12,
+        isRidge(x, z + step) ? 1 : (24 - dz) / 12,
+      );
+      return (
+        0.68 +
+        fade *
+          (8 +
+            3 * Math.sin(0.096 * x + 0.18 * z) +
+            3 * Math.cos(0.16 * z - 0.08 * x) +
+            1.4 * Math.cos(x * 0.52 + z * 0.37))
+      );
+    }
     const rim =
       Math.sin((Math.PI * (x + half)) / step) ** 2 *
       Math.sin((Math.PI * (z + half)) / step) ** 2;
     return (
-      0.68 +
-      (v === 6
-        ? rim *
-          (11 + 5 * Math.sin(x * 0.31 + z * 0.24) + 4 * Math.cos(z * 0.46))
-        : v === 2
-          ? rim * (1.9 + 1.25 * Math.sin(x * 0.54 + z * 0.31))
-          : 0)
+      0.68 + (v === 2 ? rim * (1.9 + 1.25 * Math.sin(x * 0.54 + z * 0.31)) : 0)
     );
   };
   function chart() {
@@ -244,6 +266,12 @@ export function createWorld(scene, $, change, jump) {
     land.material.map.needsUpdate = true;
     chart();
   }
+  const blocks = [];
+  let animate;
+  stops.forEach(([name, x, z, d], i) => {
+    const b = $('[data-stop="' + i + '"]');
+    b.onclick = () => jump(x, z, d, i);
+  });
   function remember() {
     history.push(tiles.slice());
     if (history.length > 36) history.shift();
@@ -306,6 +334,12 @@ export function createWorld(scene, $, change, jump) {
   };
   return {
     height,
+    drivable: (x, z) =>
+      height(x, z) > 0.3 &&
+      !blocks.some(
+        ([a, b, w, d]) => Math.abs(x - a) < w && Math.abs(z - b) < d,
+      ),
+    tick: (t) => animate?.(t),
     snapshot: () => tiles,
     restore(data) {
       if (
@@ -322,6 +356,7 @@ export function createWorld(scene, $, change, jump) {
     show(on) {
       if (on && !land) rebuild();
       if (land) land.visible = on;
+      animate ??= region(scene, blocks);
     },
   };
 }

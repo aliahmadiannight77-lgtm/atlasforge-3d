@@ -27,7 +27,7 @@ const base = "http://127.0.0.1:8822/#";
     await p.locator('.picker button:has-text("Ember")').click();
     await p.waitForSelector('#title:text("Ember")');
     await p.keyboard.down("w");
-    await p.waitForFunction(() => +document.querySelector("#x").value > 0.02);
+    await p.waitForFunction(() => +document.querySelector("#x").value > 84.02);
     await p.keyboard.up("w");
     console.log("post pick keyboard OK");
     await p.goto(base + "asset/ember");

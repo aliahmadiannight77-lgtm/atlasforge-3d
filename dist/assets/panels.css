@@ -342,3 +342,36 @@ dialog.picker[open] {
       box-shadow 0.16s;
   }
 }
+.stops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.stops button {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  min-height: 44px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+.stops button:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #269b91;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.stops button:nth-child(2n):before {
+  background: #4279ea;
+}
+.stops button:hover,
+.stops button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: var(--blue);
+}
