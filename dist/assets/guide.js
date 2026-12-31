@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "Studio 09",
+          "Ten new collections bring the catalog to 17 models. Explore Osprey, Swift, Atlas, Abyss, Reef, Echo, Forge, Hauler, Haven and Vector.",
+        ],
+        [
+          "0.1.4",
           "Studio 08",
           "Added Summit, Dune, Mule, Bastion and Kheibar. All seven collections now include a downloadable GLB.",
         ],

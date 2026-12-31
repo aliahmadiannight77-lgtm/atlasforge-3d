@@ -1,4 +1,12 @@
 const glyphs = {
+  rotor: '<path d="M4 5h14m-7 0v5M2 9l2 5h4m1-4h6a6 6 0 0 1 6 6H10a3 3 0 0 1-1-6Zm3 6v3m5-3v3m-8 0h12"/>',
+  drone: '<path d="M8 8l8 8m0-8-8 8"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/>',
+  sub: '<rect x="4" y="10" width="18" height="8" rx="4"/><path d="M2 11v6m0-3h2m5-4V7h5v3m-2-3V4h3m-4 10h1m4 0h1"/>',
+  radar: '<circle cx="12" cy="12" r="9"/><path d="M12 12 20 4m-3 8a5 5 0 1 1-5-5"/>',
+  crane: '<path d="M4 21h8M6 21V7l4-4v18M3 7h18v3H3zM18 10v5a2 2 0 1 1-2 2M10 3l11 4"/>',
+  rail: '<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14m-7-8v8m-4 4h1m6 0h1M8 18l-3 4m11-4 3 4"/>',
+  medical: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M9 5V2h6v3m-3 5v6m-3-3h6"/>',
+  hangar: '<path d="M2 20V9q10-12 20 0v11H2Zm4 0V10h12v10m-12-6h12"/>',
   panel: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
   pause: '<path d="M9 6v12m6-12v12"/>',

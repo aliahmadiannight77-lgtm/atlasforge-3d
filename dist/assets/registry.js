@@ -67,6 +67,16 @@ $("#close").onclick = $("#shade").onclick = () => {
   $("#menu").focus();
 };
 const types = {
+  "airfield-structures": "hangar",
+  "field-medicine": "medical",
+  "rail-logistics": "rail",
+  "engineering-vehicles": "crane",
+  "mobile-radar": "radar",
+  "patrol-vessels": "ship",
+  "submarines": "sub",
+  "airlift": "plane",
+  "uncrewed-aircraft": "drone",
+  "helicopters": "rotor",
   aircraft: "plane",
   naval: "ship",
   armor: "shield",
