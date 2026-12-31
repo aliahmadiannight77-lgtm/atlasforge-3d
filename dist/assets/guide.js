@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "Kestrel 07 R3",
+          "The fighter now uses the R3 artwork in the library and Sandbox. The SDK keeps the f35-visual ID. Earlier packages retain their original downloads.",
+        ],
+        [
+          "0.1.7",
           "Tracked series",
           "Ten original tanks with interactive driving and turret controls in Sandbox.",
         ],

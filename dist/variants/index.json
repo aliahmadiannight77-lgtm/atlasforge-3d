@@ -2,25 +2,25 @@
   "f35-visual": {
     "detail": {
       "file": "variants/detail/f35-visual.glb",
-      "sizeBytes": 947940,
-      "triangles": 14594,
-      "meshCount": 15,
-      "materialCount": 11,
-      "textureCount": 6,
-      "uvMapped": false,
-      "uvCoverage": "partial",
-      "sha256": "42c71356a15ce3159809efdf533c5d425acc5ddeaa7f785b3cd252b7fc247adf"
+      "sizeBytes": 1502980,
+      "triangles": 29518,
+      "meshCount": 17,
+      "materialCount": 17,
+      "textureCount": 3,
+      "uvMapped": true,
+      "uvCoverage": "full",
+      "sha256": "6feac595f840a8cbb40d49c41c24acd6eb5f3ed5d36475b384d221d636167e09"
     },
     "lite": {
       "file": "variants/lite/f35-visual.glb",
-      "sizeBytes": 263412,
-      "triangles": 8720,
-      "meshCount": 15,
-      "materialCount": 11,
+      "sizeBytes": 690928,
+      "triangles": 17622,
+      "meshCount": 17,
+      "materialCount": 17,
       "textureCount": 0,
-      "uvMapped": false,
-      "uvCoverage": "partial",
-      "sha256": "f3bc26f85b80600774d7d93de451ad54b31b6c44757a2c5699e0c083435f0206"
+      "uvMapped": true,
+      "uvCoverage": "full",
+      "sha256": "bd952333602b3cd46f832c7704cb04064936a88e01437350ee066ddad74847b2"
     }
   },
   "atlas-ocean-gallery": {

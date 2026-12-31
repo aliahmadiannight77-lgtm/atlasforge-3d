@@ -9,7 +9,7 @@ def compact(d):
 
 
 catalog = json.loads(Path("sdk/catalog.json").read_text())
-catalog["version"] = "0.1.7"
+catalog["version"] = json.loads(Path("sdk/package.json").read_text())["version"]
 models = catalog["models"]
 for c in catalog["categories"]:
     if c["id"] == "armor":

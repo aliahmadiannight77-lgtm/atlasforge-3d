@@ -316,6 +316,7 @@ function boot({ version, models, categories }) {
  <a class="link" href="${m.licenseUrl}">${m.license} ↗</a><p>${m.attribution}</p>
  <div class="heading"><b>SHA-256</b>${button("copy", "Copy checksum", 'data-copy="hash"')}</div><code id="hash">${m.sha256}</code></div></div>${install(version)}${example(m)}`;
     const quality = $("#quality");
+    if (m.id === "f35-visual") quality.querySelector('[value="detail"]').remove();
     quality.value = mode;
     quality.onchange = async () => {
       const next = quality.value;

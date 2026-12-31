@@ -184,6 +184,7 @@ for entry in json.loads((root / "catalog.json").read_text())["models"]:
             "Markings",
             "Chalk",
             "Gold smoke",
+            "Canopy",
             "Glass",
             "Tinted glazing",
         ]:
@@ -218,7 +219,11 @@ for entry in json.loads((root / "catalog.json").read_text())["models"]:
 
     save("lite")
     # Reload textured hulls for lossless paint preservation
-    if name in ["atlas-ocean-gallery", "f35-visual"]:
+    if name == "f35-visual":
+        # The approved R3 is already the full-detail mesh used by the Sandbox.
+        (root / "variants/detail/f35-visual.glb").write_bytes((root / entry["file"]).read_bytes())
+        continue
+    if name == "atlas-ocean-gallery":
         b.ops.wm.read_factory_settings(use_empty=True)
         b.ops.import_scene.gltf(filepath=str(root / entry["file"]))
         scene = b.context.scene
@@ -244,6 +249,7 @@ for entry in json.loads((root / "catalog.json").read_text())["models"]:
             "Tread",
             "Glass",
             "Gold smoke",
+            "Canopy",
             "Tinted glazing",
             "Safety",
             "White",
