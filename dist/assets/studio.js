@@ -76,6 +76,7 @@ export function studio(page, models, requested, read, save) {
         : "Apron";
   page.innerHTML = `<div class="workline"><div class="studioHeading"><h1>${one?.tracked ? "Tank simulator" : "3D Sandbox"}</h1>
  <a class="link" id="exitStudio" href="${one ? "#asset/" + one.id : "#library"}">${icon("chevron")}${one ? "Back to model" : "Back to library"}</a></div><div class="row">
+ <a class="btn" href="#showroom${one ? "/" + one.id : ""}">${icon("eye")} Showroom</a>
  <button class="btn" id="keep">Save</button><button class="btn" id="restore">Restore</button>
  <select aria-label="PNG dimensions" id="qualityOut"><option value="1920">HD</option><option value="3840">4K</option></select>
  <button class="btn primary" id="capture">${icon("download")} PNG</button></div></div>

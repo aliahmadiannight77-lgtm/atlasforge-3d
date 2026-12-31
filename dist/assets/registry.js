@@ -136,6 +136,7 @@ function boot({ version, models, categories }) {
   ];
   const workspace = [
     ["studio", "3D Sandbox", "studio"],
+    ["showroom", "Model showroom", "eye", models.length],
     [
       "studio/arden",
       "Tank simulator",
@@ -345,8 +346,8 @@ function boot({ version, models, categories }) {
     observer?.disconnect();
     current = location.hash.slice(1) || "home";
     const [kind, requested] = current.split("/");
-    if (kind === "studio" || kind === "compare") current = kind;
-    document.body.classList.toggle("inStudio", current === "studio");
+    if (kind === "studio" || kind === "compare" || kind === "showroom") current = kind;
+    document.body.classList.toggle("inStudio", current === "studio" || current === "showroom");
     document.body.classList.remove("studioNav");
     drawer();
     const m = models.find((m) => address(m) === current),
@@ -402,7 +403,19 @@ function boot({ version, models, categories }) {
       cards();
     } else if (current === "saved") store.saved();
     else if (current === "compare") store.compare(requested);
-    else if (current === "studio") {
+    else if (current === "showroom") {
+      page.innerHTML = '<p role="status">Opening showroom…</p>';
+      import("./showroom.js")
+        .then(({ showroom }) => {
+          if (ticket === visit)
+            releaseStudio = showroom(page, models, categories, requested);
+        })
+        .catch((err) => {
+          console.error(err);
+          if (ticket === visit)
+            page.innerHTML = '<p>Showroom could not open. <a class="link" href="#library">Browse the registry instead.</a></p>';
+        });
+    } else if (current === "studio") {
       page.innerHTML = '<p role="status">Opening Sandbox…</p>';
       import("./studio.js")
         .then(({ studio }) => {
