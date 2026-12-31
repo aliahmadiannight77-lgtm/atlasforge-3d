@@ -1,11 +1,11 @@
-# AtlasForge 3D SDK v0.2.3
+# AtlasForge 3D SDK v0.2.4
 
-A lightweight index of original, visual-only game assets. The catalog includes 76 artworks across 18 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
+A lightweight index of original, visual-only game assets. The catalog includes 85 artworks across 18 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
 
 Install from the direct package archive:
 
 ```bash
-npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.2.3.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.2.4.tgz
 ```
 
 ```js
@@ -26,3 +26,13 @@ The SDK package is an index, not the binary assets. The GLB is downloaded separa
 ## Soldiers collection
 
 Sentinel Operator is an artistic adaptation of the CC0 Mint Special Forces Soldier mesh, with a humanoid visual rig and 11 independent cosmetic animations. See [Motion library](https://atlasforge-3d.codebox-lab.workers.dev/characters/sentinel/). Source credit: https://mint.gg/free-3d-models/special-forces-soldier. No weapon control, targeting or combat mechanics.
+
+## Airlift collection expansion (SDK 0.2.4)
+
+Nine new original fictional freight aircraft are available as animated GLB exterior artwork. The Airlift collection now contains ten assets including the unchanged Atlas 09. The nine new models use a common meter-scale convention and have embedded UV paint and roughness textures. Dimensions are approximate artwork bounds, not specifications of real aircraft. All new artworks are CC BY 4.0.
+
+### Airlift motion clips
+
+The new assets contain named glTF node animations for painted cargo and access doors, a display beacon, and cosmetic propeller and wheel movement on models which include those parts. No flight physics, collision, drivetrain, functional or operational systems are included. Import the GLB directly into your game engine.
+
+For Godot, import the GLB as a scene, enable animation import, and use the generated AnimationPlayer. Set looping for PropellerSpin, WheelRoll, CargoDoorCycle, AccessDoorCycle, BeaconPulse and Showcase as desired. Open/Close clips are one-shot. The visual group names and available clip names are recorded per model in the catalog. No Godot-specific runtime is bundled.

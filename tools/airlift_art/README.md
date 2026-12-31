@@ -1,0 +1,1 @@
+Original fictional Airlift artwork. Reproduce surfaces with python paint_textures.py (Pillow + NumPy), then run Blender in background with ../create_airlift.py. Values are artistic scene dimensions only, not real aircraft specifications.

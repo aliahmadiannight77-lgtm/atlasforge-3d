@@ -303,11 +303,12 @@ function boot({ version, models, categories }) {
       Meshes: m.meshCount,
       Materials: m.materialCount,
       Textures: m.textureCount,
+      ...(m.visualDimensionsMeters ? { "Art length (approx.)": m.visualDimensionsMeters.length + " m", "Art width (approx.)": m.visualDimensionsMeters.span + " m", "Art height (approx.)": m.visualDimensionsMeters.height + " m" } : {}),
       "UV mapped":
         m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
     };
     page.innerHTML = `<div class="heading"><h1>${m.name}</h1><a class="btn primary" href="${m.file}" download>${icon("download")} Download GLB</a></div>
- <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}${m.category === "soldiers" ? (m.animationPage ? `<a class="btn" href="${m.animationPage}">${icon("play")} Motion library</a><a class="btn" href="${m.animationFile}" download>${icon("download")} Animated GLB</a>` : "") : `<a class="btn" href="#studio/${m.id}">${icon("studio")} Test in world</a>`}<a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
+ <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}${m.animationPage ? (m.animationPage ? `<a class="btn" href="${m.animationPage}">${icon("play")} Motion library</a><a class="btn" href="${m.animationFile}" download>${icon("download")} Animated GLB</a>` : "") : m.staticExhibit || m.category === "soldiers" ? "" : `<a class="btn" href="#studio/${m.id}">${icon("studio")} Test in world</a>`}<a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
  <div class="inspect"><section class="viewer"><div class="stage"></div>${m.id === "atlas-ocean-gallery" ? '<div id="angles" hidden><button class="btn" id="deck">Flight deck</button><button class="btn" id="stern">Propellers</button></div>' : ""}<div class="bar"><span role="status">Loading…</span><div class="row">
  ${button("minus", "Zoom out", 'data-control="out"')}${button("plus", "Zoom in", 'data-control="in"')}${button("history", "Reset view", 'data-control="reset"')}${button("expand", "Fullscreen", 'data-control="full"')}</div></div></section>
  <div class="panel"><div class="heading"><h2>Asset details</h2><small>Preview v${m.version}</small></div><p>${m.description}</p><dl>${Object.entries(
@@ -320,6 +321,10 @@ function boot({ version, models, categories }) {
     const quality = $("#quality");
     if (m.id === "f35-visual")
       quality.querySelector('[value="detail"]').remove();
+    if (m.staticExhibit) {
+      quality.querySelectorAll("option:not([value=original])").forEach(option => option.remove());
+      quality.disabled = true;
+    }
     quality.value = mode;
     quality.onchange = async () => {
       const next = quality.value;
@@ -333,7 +338,11 @@ function boot({ version, models, categories }) {
         all("pre[data-language]").forEach(highlight);
         $("#quality").focus({ preventScroll: true });
       } catch {
-        quality.value = mode;
+        if (m.staticExhibit) {
+      quality.querySelectorAll("option:not([value=original])").forEach(option => option.remove());
+      quality.disabled = true;
+    }
+    quality.value = mode;
         quality.disabled = false;
         quality.parentElement.querySelector("#qualityMsg").textContent =
           "Quality unavailable. Try again.";
@@ -372,7 +381,7 @@ function boot({ version, models, categories }) {
     if (home || lib) {
       if (home) query = "";
       page.innerHTML = `<div class="heading"><${home ? "h2" : "h1"}>${home ? "Featured collections" : title} <span id="total" aria-live="polite"></span></${home ? "h2" : "h1"}>
- ${home ? `<a class="link" href="#library">View all ${icon("arrow")}</a>` : ""}</div>
+ ${home ? `<a class="link" href="#library">View all ${icon("arrow")}</a>` : category === "airlift" ? `<a class="btn" href="airlift/">Scale comparison</a>` : ""}</div>
  ${
    lib
      ? `<div class="filters"><label>${icon("search")}<input type="search" id="find" aria-label="Search models" placeholder="Search models…"></label><select id="category" aria-label="Collection">${[library, ...groups].map(([path, name]) => `<option value="${path}">${name}</option>`).join("")}</select>

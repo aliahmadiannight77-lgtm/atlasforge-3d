@@ -1,6 +1,6 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.3 lists 76 preview artworks and 18 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.3.tgz` and run `npm install ./atlasforge-3d-0.2.3.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.4 lists 85 preview artworks and 18 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.4.tgz` and run `npm install ./atlasforge-3d-0.2.4.tgz`.
 
 ## Registry website
 The web interface provides a documentation sidebar, direct versioned Worker tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
@@ -41,3 +41,13 @@ The naval ID `atlas-ocean-gallery` now points to a CVN-72 exterior study (v0.3.0
 ## Soldiers collection
 
 Sentinel Operator is an artistic adaptation of the CC0 Mint Special Forces Soldier mesh, with a humanoid visual rig and 11 independent cosmetic animations. See [Motion library](https://atlasforge-3d.codebox-lab.workers.dev/characters/sentinel/). Source credit: https://mint.gg/free-3d-models/special-forces-soldier. No weapon control, targeting or combat mechanics.
+
+## Airlift collection expansion (SDK 0.2.4)
+
+Nine new original fictional freight aircraft are available as animated GLB exterior artwork. The Airlift collection now contains ten assets including the unchanged Atlas 09. The nine new models use a common meter-scale convention and have embedded UV paint and roughness textures. Dimensions are approximate artwork bounds, not specifications of real aircraft. All new artworks are CC BY 4.0.
+
+### Airlift motion clips
+
+The new assets contain named glTF node animations for painted cargo and access doors, a display beacon, and cosmetic propeller and wheel movement on models which include those parts. No flight physics, collision, drivetrain, functional or operational systems are included. Import the GLB directly into your game engine.
+
+For Godot, import the GLB as a scene, enable animation import, and use the generated AnimationPlayer. Set looping for PropellerSpin, WheelRoll, CargoDoorCycle, AccessDoorCycle, BeaconPulse and Showcase as desired. Open/Close clips are one-shot. The visual group names and available clip names are recorded per model in the catalog. No Godot-specific runtime is bundled.
