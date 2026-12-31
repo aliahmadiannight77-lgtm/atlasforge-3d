@@ -1,11 +1,11 @@
-# AtlasForge 3D SDK v0.1.3
+# AtlasForge 3D SDK v0.1.4
 
-A lightweight index of original, visual-only game assets. The catalog includes two original exterior art previews, Kestrel 07 and Meridian 07, with verified mesh/material metadata and separate CC BY 4.0 art licenses.
+A lightweight index of original, visual-only game assets. The catalog includes seven static artworks across seven collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
 
 Install from the direct package archive:
 
 ```bash
-npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.1.3.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.1.4.tgz
 ```
 
 ```js

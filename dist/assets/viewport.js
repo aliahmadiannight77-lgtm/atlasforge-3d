@@ -9,6 +9,14 @@ function supportsGL() {
 }
 export function mount(stage, m, interactive) {
   const viewer = stage.parentElement;
+  // Match each Studio 08 model’s forward axis in both renderers.
+  const pose = {
+    kheibar: [11, 84],
+    bastion: [32, 72],
+    mule: [32, 70],
+    dune: [33, 69],
+    summit: [16, 57],
+  }[m.id];
   const status = (s) => {
     if (interactive) viewer.querySelector("[role=status]").textContent = s;
   };
@@ -61,7 +69,7 @@ export function mount(stage, m, interactive) {
         const { createSoftwarePreview } =
           await import("./software-preview-white-v012.js");
         if (!valid()) return;
-        const tools = await createSoftwarePreview(m.file, stage, status, valid);
+        const tools = await createSoftwarePreview(m.file, stage, status, valid, pose);
         if (valid()) {
           controls((i) => tools.children[i].click());
           ready();
@@ -89,8 +97,9 @@ export function mount(stage, m, interactive) {
       await import("./vendor/model-viewer.min.js");
       if (!valid()) return;
       const mv = document.createElement("model-viewer");
-      const orbit =
-        m.category === "naval" ? "56deg 68deg 101%" : "-134deg 62deg 91%";
+      const orbit = pose
+        ? `${pose[0]}deg ${pose[1]}deg 100%`
+        : m.category === "naval" ? "56deg 68deg 101%" : "-134deg 62deg 91%";
       mv.alt = m.name;
       mv.cameraOrbit = orbit;
       mv.interactionPrompt = "none";

@@ -1,7 +1,9 @@
 /* Basic software GLB art viewer for browsers without WebGL. Renders the actual triangle mesh,
  * not a placeholder; does not implement textures, animation, physics or full PBR.
  */
-export async function createSoftwarePreview(url, stage, onStatus, valid) {
+export async function createSoftwarePreview(url, stage, onStatus, valid, pose) {
+  const initialYaw = pose ? (-pose[0] * Math.PI) / 180 : 0.75;
+  const initialPitch = pose ? ((90 - pose[1]) * Math.PI) / 180 : 0.4;
   const r = await fetch(url);
   if (!r.ok) throw Error("GLB could not be downloaded");
   let b = await r.arrayBuffer();
@@ -110,8 +112,8 @@ export async function createSoftwarePreview(url, stage, onStatus, valid) {
       "Reset",
       "Reset view",
       () => {
-        yaw = 0.75;
-        pitch = 0.4;
+        yaw = initialYaw;
+        pitch = initialPitch;
         zoom = 1;
         draw();
       },
@@ -126,8 +128,8 @@ export async function createSoftwarePreview(url, stage, onStatus, valid) {
   }
   const c = canvas.getContext("2d", { alpha: false, willReadFrequently: true });
   if (!c) throw Error("Canvas unavailable");
-  let yaw = 0.75,
-    pitch = 0.4,
+  let yaw = initialYaw,
+    pitch = initialPitch,
     zoom = 1,
     drag = null,
     width = 1,
@@ -148,7 +150,7 @@ export async function createSoftwarePreview(url, stage, onStatus, valid) {
       sy = Math.sin(yaw),
       cp = Math.cos(pitch),
       sp = Math.sin(pitch);
-    const scale = (Math.min(w * 0.45, h * 0.55) * zoom) / radius;
+    const scale = (Math.min(w * 0.45, h * (pose ? 0.435 : 0.55)) * zoom) / radius;
     for (const { pos, idx, color, projected: P } of batches) {
       for (let i = 0; i < pos.length; i++) {
         const x = pos[i][0] - center[0],

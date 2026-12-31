@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "Studio 08",
+          "Added Summit, Dune, Mule, Bastion and Kheibar. All seven collections now include a downloadable GLB.",
+        ],
+        [
+          "0.1.3",
           "Studio 07",
           "Kestrel 07 and Meridian 07 replace the original previews under their existing IDs. Earlier archives retain their original files.",
         ],
