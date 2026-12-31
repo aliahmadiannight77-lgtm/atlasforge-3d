@@ -1,6 +1,6 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.4 lists 85 preview artworks and 18 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.4.tgz` and run `npm install ./atlasforge-3d-0.2.4.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.5 lists 120 preview artworks and 18 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.5.tgz` and run `npm install ./atlasforge-3d-0.2.5.tgz`.
 
 ## Registry website
 The web interface provides a documentation sidebar, direct versioned Worker tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
@@ -51,3 +51,7 @@ Nine new original fictional freight aircraft are available as animated GLB exter
 The new assets contain named glTF node animations for painted cargo and access doors, a display beacon, and cosmetic propeller and wheel movement on models which include those parts. No flight physics, collision, drivetrain, functional or operational systems are included. Import the GLB directly into your game engine.
 
 For Godot, import the GLB as a scene, enable animation import, and use the generated AnimationPlayer. Set looping for PropellerSpin, WheelRoll, CargoDoorCycle, AccessDoorCycle, BeaconPulse and Showcase as desired. Open/Close clips are one-shot. The visual group names and available clip names are recorded per model in the catalog. No Godot-specific runtime is bundled.
+
+## Facilities collection expansion (SDK 0.2.5)
+
+35 original fictional modern architectural exteriors are available as textured GLB art: 29 civilian buildings and six military-themed service buildings with decorative exterior appearances only. The collection now includes 36 assets. Approximate dimensions are artistic scene-meter bounds, not construction specifications. All new art is CC BY 4.0. Each GLB contains the painted exterior, UV-mapped texture materials and scene-meter dimensions. Import as a static 3D scene in a game engine; no internal building systems or combat behavior are supplied.

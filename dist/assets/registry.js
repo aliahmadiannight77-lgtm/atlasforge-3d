@@ -303,7 +303,7 @@ function boot({ version, models, categories }) {
       Meshes: m.meshCount,
       Materials: m.materialCount,
       Textures: m.textureCount,
-      ...(m.visualDimensionsMeters ? { "Art length (approx.)": m.visualDimensionsMeters.length + " m", "Art width (approx.)": m.visualDimensionsMeters.span + " m", "Art height (approx.)": m.visualDimensionsMeters.height + " m" } : {}),
+      ...(m.visualDimensionsMeters ? (m.visualDimensionsMeters.width != null ? { "Art width (approx.)": m.visualDimensionsMeters.width + " m", "Art depth (approx.)": m.visualDimensionsMeters.depth + " m", "Art height (approx.)": m.visualDimensionsMeters.height + " m" } : { "Art length (approx.)": m.visualDimensionsMeters.length + " m", "Art width (approx.)": m.visualDimensionsMeters.span + " m", "Art height (approx.)": m.visualDimensionsMeters.height + " m" }) : {}),
       "UV mapped":
         m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
     };

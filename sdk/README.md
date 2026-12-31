@@ -1,11 +1,11 @@
-# AtlasForge 3D SDK v0.2.4
+# AtlasForge 3D SDK v0.2.5
 
-A lightweight index of original, visual-only game assets. The catalog includes 85 artworks across 18 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
+A lightweight index of original, visual-only game assets. The catalog includes 120 artworks across 18 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
 
 Install from the direct package archive:
 
 ```bash
-npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.2.4.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.2.5.tgz
 ```
 
 ```js
@@ -36,3 +36,7 @@ Nine new original fictional freight aircraft are available as animated GLB exter
 The new assets contain named glTF node animations for painted cargo and access doors, a display beacon, and cosmetic propeller and wheel movement on models which include those parts. No flight physics, collision, drivetrain, functional or operational systems are included. Import the GLB directly into your game engine.
 
 For Godot, import the GLB as a scene, enable animation import, and use the generated AnimationPlayer. Set looping for PropellerSpin, WheelRoll, CargoDoorCycle, AccessDoorCycle, BeaconPulse and Showcase as desired. Open/Close clips are one-shot. The visual group names and available clip names are recorded per model in the catalog. No Godot-specific runtime is bundled.
+
+## Facilities collection expansion (SDK 0.2.5)
+
+35 original fictional modern architectural exteriors are available as textured GLB art: 29 civilian buildings and six military-themed service buildings with decorative exterior appearances only. The collection now includes 36 assets. Approximate dimensions are artistic scene-meter bounds, not construction specifications. All new art is CC BY 4.0. Each GLB contains the painted exterior, UV-mapped texture materials and scene-meter dimensions. Import as a static 3D scene in a game engine; no internal building systems or combat behavior are supplied.

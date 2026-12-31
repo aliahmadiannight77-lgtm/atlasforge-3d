@@ -1,0 +1,1 @@
+Original fictional modern architecture. Run python paint_architecture.py (Pillow + NumPy), then blender -b -P create_facilities.py. All scene dimensions are approximate artwork bounds, not engineering or construction plans.

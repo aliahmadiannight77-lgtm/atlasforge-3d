@@ -79,8 +79,18 @@ export function mount(stage, m, interactive, ar) {
     function ready() {
       stage.setAttribute("aria-busy", "false");
     }
+    function still() {
+      if (!valid() || !m.poster) return false;
+      const image = document.createElement("img");
+      image.src = m.poster;
+      image.alt = m.name + " actual 3D render";
+      image.style.cssText = "width:100%;height:100%;object-fit:contain;display:block";
+      stage.replaceChildren(image);ready();status("Static render · Download GLB for 3D");
+      return true;
+    }
     async function software() {
       if (!valid()) return;
+      if ((!interactive || m.triangles > 160000) && still()) return;
       try {
         const { createSoftwarePreview } =
           await import("./software-preview-white-v012.js");
@@ -98,6 +108,7 @@ export function mount(stage, m, interactive, ar) {
         }
       } catch {
         if (!valid()) return;
+        if (still()) return;
         ready();
         const msg = document.createElement("div");
         msg.textContent = interactive
@@ -149,6 +160,7 @@ export function mount(stage, m, interactive, ar) {
         });
       }
       mv.alt = m.name;
+      if (m.poster) mv.poster = m.poster;
       mv.cameraOrbit = orbit;
       mv.interactionPrompt = "none";
       mv.shadowIntensity = 0.65;
