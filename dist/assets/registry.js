@@ -88,6 +88,7 @@ $("#close").onclick = $("#shade").onclick = () => {
   $("#menu").focus();
 };
 const types = {
+  soldiers: "person",
   "airfield-structures": "hangar",
   "field-medicine": "medical",
   "rail-logistics": "rail",
@@ -306,7 +307,7 @@ function boot({ version, models, categories }) {
         m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
     };
     page.innerHTML = `<div class="heading"><h1>${m.name}</h1><a class="btn primary" href="${m.file}" download>${icon("download")} Download GLB</a></div>
- <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}<a class="btn" href="#studio/${m.id}">${icon("studio")} Test in world</a><a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
+ <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}${m.category === "soldiers" ? (m.animationPage ? `<a class="btn" href="${m.animationPage}">${icon("play")} Motion library</a><a class="btn" href="${m.animationFile}" download>${icon("download")} Animated GLB</a>` : "") : `<a class="btn" href="#studio/${m.id}">${icon("studio")} Test in world</a>`}<a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
  <div class="inspect"><section class="viewer"><div class="stage"></div>${m.id === "atlas-ocean-gallery" ? '<div id="angles" hidden><button class="btn" id="deck">Flight deck</button><button class="btn" id="stern">Propellers</button></div>' : ""}<div class="bar"><span role="status">Loading…</span><div class="row">
  ${button("minus", "Zoom out", 'data-control="out"')}${button("plus", "Zoom in", 'data-control="in"')}${button("history", "Reset view", 'data-control="reset"')}${button("expand", "Fullscreen", 'data-control="full"')}</div></div></section>
  <div class="panel"><div class="heading"><h2>Asset details</h2><small>Preview v${m.version}</small></div><p>${m.description}</p><dl>${Object.entries(

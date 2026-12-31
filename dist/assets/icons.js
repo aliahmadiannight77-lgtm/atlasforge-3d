@@ -1,4 +1,5 @@
 const glyphs = {
+  person: '<circle cx="12" cy="5" r="3"/><path d="M5 22v-6a7 7 0 0 1 14 0v6M9 22v-5m6 5v-5"/>',
   heart: '<path d="M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5Z"/>',
   compare: '<path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5"/>',
   studio: '<path d="M12 2 2 8l10 6 10-6zM2 12l10 6 10-6M2 16l10 6 10-6"/>',
