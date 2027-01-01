@@ -1,3 +1,4 @@
+import { modelIdLabel, modelIdBadge } from "./model-identifiers.js";
 import { icon } from "./icons.js";
 import { mount } from "./viewport.js";
 export function download(blob, name) {
@@ -65,7 +66,7 @@ export function collection(models, page, read, save) {
     models
       .map(
         (m) =>
-          `<option value="${m.id}" ${id === m.id ? "selected" : ""}>${m.name}</option>`,
+          `<option value="${m.id}" ${id === m.id ? "selected" : ""}>${modelIdLabel(m)} · ${m.name}</option>`,
       )
       .join("");
   function compare(id) {
@@ -128,7 +129,7 @@ export function collection(models, page, read, save) {
   });
   function saved() {
     const items = list();
-    page.innerHTML = `<div class="heading"><h1>My collection · ${items.length}</h1><div class="row"><a class="btn" href="#compare">Compare</a><button class="btn primary" id="bundle" ${items.length ? "" : "disabled"}>Download ZIP</button></div></div>${items.length ? "" : '<p>Choose the heart on a model to save it here on this device.</p><a class="link" href="#library">Browse models →</a>'}${items.map((m) => `<div class="savedItem"><a class="link" href="#asset/${m.id}">${m.name}</a><small>${(m.sizeBytes / 1e6).toFixed(2)} MB</small>${heart(m)}</div>`).join("")}`;
+    page.innerHTML = `<div class="heading"><h1>My collection · ${items.length}</h1><div class="row"><a class="btn" href="#compare">Compare</a><button class="btn primary" id="bundle" ${items.length ? "" : "disabled"}>Download ZIP</button></div></div>${items.length ? "" : '<p>Choose the heart on a model to save it here on this device.</p><a class="link" href="#library">Browse models →</a>'}${items.map((m) => `<div class="savedItem"><a class="link" href="#asset/${m.id}">${m.name} ${modelIdBadge(m)}</a><small>${(m.sizeBytes / 1e6).toFixed(2)} MB</small>${heart(m)}</div>`).join("")}`;
   }
   return { saved, compare, heart };
 }

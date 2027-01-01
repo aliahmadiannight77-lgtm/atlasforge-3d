@@ -1,3 +1,4 @@
+import { numericQuery, modelIdLabel, modelIdBadge } from "./model-identifiers.js";
 import { domains, parentOf, options } from "./domains.js";
 import { installPickers } from "./picker.js";
 installPickers();
@@ -191,6 +192,7 @@ function boot({ version, models, categories }) {
       m.name,
       types[m.category],
       m.id + " " + m.description + " " + m.category,
+      m.numericId,
     ]),
     ...items,
   ];
@@ -216,12 +218,13 @@ function boot({ version, models, categories }) {
     } else input.removeAttribute("aria-activedescendant");
   }
   input.oninput = () => {
-    rows = palette.filter((r) => matches(r.join(" "), input.value));
+    const n = numericQuery(input.value);
+    rows = palette.filter((r) => n === null ? matches(r.join(" "), input.value) : r[0].startsWith("asset/") && r[4] === n);
     $("#results").innerHTML =
       rows
         .map(
-          ([path, title, key], i) =>
-            `<a id="r${i}" role="option" tabindex="-1" href="#${path}">${icon(key)}${title} <small>${path.startsWith("asset/") ? "Model" : path.startsWith("models/") ? "Collection" : "Page"}</small></a>`,
+          ([path, title, key, extra, number], i) =>
+            `<a id="r${i}" role="option" tabindex="-1" href="#${path}">${icon(key)}${title} <small>${path.startsWith("asset/") ? "ID #" + number : path.startsWith("models/") ? "Collection" : "Page"}</small></a>`,
         )
         .join("") || "<p>No matches. Try another name.</p>";
     select(0);
@@ -263,15 +266,17 @@ function boot({ version, models, categories }) {
     current;
   function cards() {
     observer?.disconnect();
+    const n = numericQuery(query);
     let list = models.filter(
       (m) =>
         (!family || family.ids.includes(m.category)) &&
         (!category || m.category === category) &&
-        matches(
+        (n !== null ? m.numericId === n : matches(
           [
             m.name,
             m.description,
             m.id,
+            modelIdLabel(m),
             m.category,
             group(m.category).name,
             parentOf(m.category)?.name,
@@ -279,7 +284,7 @@ function boot({ version, models, categories }) {
             "GLB",
           ].join(" "),
           query,
-        ),
+        )),
     );
     if (current === "home")
       list = [
@@ -321,7 +326,7 @@ function boot({ version, models, categories }) {
           (
             m,
           ) => `<article><a class="preview" href="#${address(m)}" data-id="${m.id}" aria-label="Inspect ${m.name}"><div class="stage" inert></div><span class="tag">${icon(types[m.category])}${group(m.category).name}</span>${m.motion || m.fleet ? '<span class="animatedMark">' + icon("play") + " Motion</span>" : ""}${icon("expand")}</a>
- <div class="caption"><div><a href="#${address(m)}">${m.name}</a>${current === "home" ? `<small><a class="link" href="#models/${m.category}">See collection · ${count(m.category)}</a></small>` : `<small>GLB <em>·</em> ${mb(m)} <em>·</em> ${m.license}</small>`}</div>${store.heart(m)}<a class="btn" download href="${m.file}" aria-label="Download ${m.name}">${icon("download")}</a></div></article>`,
+ <div class="caption"><div><a href="#${address(m)}">${m.name}</a>${modelIdBadge(m)}${current === "home" ? `<small><a class="link" href="#models/${m.category}">See collection · ${count(m.category)}</a></small>` : `<small>GLB <em>·</em> ${mb(m)} <em>·</em> ${m.license}</small>`}</div>${store.heart(m)}<a class="btn" download href="${m.file}" aria-label="Download ${m.name}">${icon("download")}</a></div></article>`,
         )
         .join("") ||
       `<div class="empty"><h2>${query ? "No matching models" : "No releases in this collection"}</h2><button class="btn" id="clear">Show all models</button></div>`;
@@ -355,6 +360,7 @@ function boot({ version, models, categories }) {
   function detail(source, mode = "original") {
     const m = { ...source, ...variants?.[source.id]?.[mode] };
     const facts = {
+      "Model ID": modelIdLabel(source),
       Format: "GLB / glTF 2.0",
       Size: mb(m),
       Triangles: m.triangles.toLocaleString("en-US"),
@@ -377,7 +383,7 @@ function boot({ version, models, categories }) {
       "UV mapped":
         m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
     };
-    page.innerHTML = `<div class="heading"><h1>${m.name}</h1><a class="btn primary" href="${m.file}" download>${icon("download")} Download GLB</a></div>
+    page.innerHTML = `<div class="heading"><h1>${m.name} ${modelIdBadge(source)}</h1><a class="btn primary" href="${m.file}" download>${icon("download")} Download GLB</a></div>
  <div class="actionShelf"><select aria-label="Mesh quality" id="quality"><option value="original">Original</option><option value="detail">Detailed</option><option value="lite">Lightweight</option></select>${store.heart(m)}${m.animationPage ? (m.animationPage ? `<a class="btn" href="${m.animationPage}">${icon("play")} Motion library</a><a class="btn" href="${m.animationFile}" download>${icon("download")} Animated GLB</a>` : "") : m.staticExhibit || m.category === "soldiers" ? "" : `<a class="btn" href="#studio/${m.id}">${icon("studio")} Test in world</a>`}<a class="btn" href="#compare/${m.id}">Compare</a><button class="btn" id="ar" hidden>View in AR</button><span role="status" id="qualityMsg"></span></div>
  <div class="inspect"><section class="viewer"><div class="stage"></div>${m.category === "naval" ? '<div id="angles" hidden><button class="btn" id="deck">Flight deck</button><button class="btn" id="stern">Propellers</button><button class="btn" id="runway" aria-pressed="false">Dusk</button></div>' : ""}<div class="bar"><span role="status">Loading…</span><div class="row">
  ${button("minus", "Zoom out", 'data-control="out"')}${button("plus", "Zoom in", 'data-control="in"')}${button("history", "Reset view", 'data-control="reset"')}${button("expand", "Fullscreen", 'data-control="full"')}</div></div></section>
@@ -435,7 +441,7 @@ function boot({ version, models, categories }) {
     document.body.classList.toggle("inStudio", current === "studio");
     document.body.classList.remove("studioNav");
     drawer();
-    const m = models.find((m) => address(m) === current),
+    const m = models.find((m) => address(m) === current || (kind === "asset" && numericQuery(requested) === m.numericId)),
       info = items.find((i) => i[0] === current);
     category = current.startsWith("models/")
       ? group(current.slice(7))?.id
@@ -470,7 +476,7 @@ function boot({ version, models, categories }) {
  ${home ? `<a class="link" href="#library">View all ${icon("arrow")}</a>` : category === "airlift" ? `<a class="btn" href="airlift/">Scale comparison</a>` : ""}</div>
  ${
    lib
-     ? `${tabs(chips)}<div class="filters"><label>${icon("search")}<input type="search" id="find" aria-label="Search models" placeholder="Search models…"></label><select id="category" aria-label="Collection"><option value="library">All models</option>${options(categories, "models/")}</select>
+     ? `${tabs(chips)}<div class="filters"><label>${icon("search")}<input type="search" id="find" aria-label="Search models" placeholder="Search name or ID…"></label><select id="category" aria-label="Collection"><option value="library">All models</option>${options(categories, "models/")}</select>
  <select id="sort" aria-label="Sort models"><option value="recent">Newest first</option><option value="name">Name A–Z</option><option value="size">Smallest first</option></select><div class="switch">${["grid", "list"].map((k) => button(k, k + " view", `data-layout="${k}" aria-pressed="${layout === k}"`)).join("")}</div></div>`
      : ""
  }

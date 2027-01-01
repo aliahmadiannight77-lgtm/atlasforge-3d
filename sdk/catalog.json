@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "categories": [
     {
       "id": "aircraft",
@@ -135,7 +135,8 @@
       "sha256": "6feac595f840a8cbb40d49c41c24acd6eb5f3ed5d36475b384d221d636167e09",
       "uvMapped": true,
       "textureCount": 3,
-      "uvCoverage": "full"
+      "uvCoverage": "full",
+      "numericId": 1001
     },
     {
       "id": "atlas-ocean-gallery",
@@ -155,7 +156,8 @@
       "uvMapped": false,
       "textureCount": 5,
       "uvCoverage": "partial",
-      "fleet": true
+      "fleet": true,
+      "numericId": 1002
     },
     {
       "id": "summit",
@@ -174,7 +176,8 @@
       "sha256": "aafc16667e8cc916a4c2725fa9ec7fddf34fd1b3508a6082eb000420d6a3794a",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1003
     },
     {
       "id": "dune",
@@ -193,7 +196,8 @@
       "sha256": "6cfca3bb7d580bb9df574baafa48f60bd9dbe5b24ec2413ffba73072b2bbbb16",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1004
     },
     {
       "id": "mule",
@@ -212,7 +216,8 @@
       "sha256": "87dbeef44c6a2764bd6e645b96dc0182440ee48efa9d4a5e26c969f0981308d7",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1005
     },
     {
       "id": "bastion",
@@ -231,7 +236,8 @@
       "sha256": "eb4576cf02a71223245a034c140cc3d0c2c0a5a07109b8471648c69763df42da",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1006
     },
     {
       "id": "kheibar",
@@ -250,7 +256,8 @@
       "sha256": "6c3c8ad6ad23a1d566de37c9ca119d3b5d1849a2d0560bbee14d6a298f59eeb8",
       "uvMapped": true,
       "textureCount": 1,
-      "uvCoverage": "full"
+      "uvCoverage": "full",
+      "numericId": 1007
     },
     {
       "id": "vector",
@@ -269,7 +276,8 @@
       "sha256": "7df632cd812a3dddb94823a8aafa1f092e4d8b4f13b67bb13108dd0afee4e338",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1008
     },
     {
       "id": "haven",
@@ -288,7 +296,8 @@
       "sha256": "854bbe66cda323020fa1b216e78280bc403863b4e55d0400012262410060c163",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1009
     },
     {
       "id": "hauler",
@@ -307,7 +316,8 @@
       "sha256": "9d7ba9cc2dc2b5c72a31c3638dae4e78771f5af9fa3778c31a4be2c77a62c9ea",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1010
     },
     {
       "id": "forge",
@@ -326,7 +336,8 @@
       "sha256": "157ef156288e85685f25f84c54ce61dd1d4d5dbf62716b99c316d387159454b8",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1011
     },
     {
       "id": "echo",
@@ -345,7 +356,8 @@
       "sha256": "b350fa833e12f027c9af57610e84eec2dddf52495902ee984eda310f1551ebe1",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1012
     },
     {
       "id": "reef",
@@ -365,7 +377,8 @@
       "uvMapped": false,
       "textureCount": 0,
       "uvCoverage": "none",
-      "fleet": true
+      "fleet": true,
+      "numericId": 1013
     },
     {
       "id": "abyss",
@@ -385,7 +398,8 @@
       "uvMapped": false,
       "textureCount": 0,
       "uvCoverage": "none",
-      "fleet": true
+      "fleet": true,
+      "numericId": 1014
     },
     {
       "id": "atlas",
@@ -404,7 +418,8 @@
       "sha256": "31b16cf8c4168c83ccc17cd08fa92003006c5b9e6d3171b0ad78573e79ecb050",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1015
     },
     {
       "id": "swift",
@@ -423,7 +438,8 @@
       "sha256": "c6f87dfddf1853c1301fd43d0c1eb3dc7ad4a2a9e113a54de2003a00e7cb9d07",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1016
     },
     {
       "id": "osprey",
@@ -442,7 +458,8 @@
       "sha256": "4620d9e38c61093d60703af9d2d66288b74c26fbf1bfaa29efbb755402eaf030",
       "uvMapped": false,
       "textureCount": 0,
-      "uvCoverage": "none"
+      "uvCoverage": "none",
+      "numericId": 1017
     },
     {
       "id": "arden",
@@ -462,7 +479,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1212860,
-      "sha256": "380fd15caa4b6f766bcab1fea1e26eca8d89e3a9c130102d1a449c4608a7b877"
+      "sha256": "380fd15caa4b6f766bcab1fea1e26eca8d89e3a9c130102d1a449c4608a7b877",
+      "numericId": 1018
     },
     {
       "id": "boreal",
@@ -482,7 +500,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1193432,
-      "sha256": "bf50dffc7b78e6613b8b2ff6f9312a5420b5d47e97c97684167f26ebfa89ada1"
+      "sha256": "bf50dffc7b78e6613b8b2ff6f9312a5420b5d47e97c97684167f26ebfa89ada1",
+      "numericId": 1019
     },
     {
       "id": "sirocco",
@@ -502,7 +521,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1208612,
-      "sha256": "2fa1fa77367769466ddc15dc36740be274ca093cd0ce2d5af76df54573d8756c"
+      "sha256": "2fa1fa77367769466ddc15dc36740be274ca093cd0ce2d5af76df54573d8756c",
+      "numericId": 1020
     },
     {
       "id": "onyx",
@@ -522,7 +542,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1137400,
-      "sha256": "812a49df7f3af1c6371f5fbcd1785e9e813f8eb88f72980a06edc1e2a4fe0453"
+      "sha256": "812a49df7f3af1c6371f5fbcd1785e9e813f8eb88f72980a06edc1e2a4fe0453",
+      "numericId": 1021
     },
     {
       "id": "taiga",
@@ -542,7 +563,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1205568,
-      "sha256": "c2d7c0534ba7937f528e3fb5a4b66d16707a3e299f5e3709ea010b937e33bf72"
+      "sha256": "c2d7c0534ba7937f528e3fb5a4b66d16707a3e299f5e3709ea010b937e33bf72",
+      "numericId": 1022
     },
     {
       "id": "ember",
@@ -562,7 +584,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1065152,
-      "sha256": "ad74369bac83a5204cb25e33694074d4841eecd5830bd0f405ab377ec6ba3f49"
+      "sha256": "ad74369bac83a5204cb25e33694074d4841eecd5830bd0f405ab377ec6ba3f49",
+      "numericId": 1023
     },
     {
       "id": "fjord",
@@ -582,7 +605,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1216500,
-      "sha256": "4653cadf61d55a52693402b932c2b89d9797399e0751ed40e8755547448ca245"
+      "sha256": "4653cadf61d55a52693402b932c2b89d9797399e0751ed40e8755547448ca245",
+      "numericId": 1024
     },
     {
       "id": "citadel",
@@ -602,7 +626,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1358560,
-      "sha256": "257d68e21a39e1ea4d8cb724efc8707835cc35302d9ba87077aa8accad7f97d9"
+      "sha256": "257d68e21a39e1ea4d8cb724efc8707835cc35302d9ba87077aa8accad7f97d9",
+      "numericId": 1025
     },
     {
       "id": "vesper",
@@ -622,7 +647,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1126908,
-      "sha256": "712452699daed33620de5d6396b9a51ae071ab0b3ea19fa443f55ffdc573ef21"
+      "sha256": "712452699daed33620de5d6396b9a51ae071ab0b3ea19fa443f55ffdc573ef21",
+      "numericId": 1026
     },
     {
       "id": "solstice",
@@ -642,7 +668,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 1277856,
-      "sha256": "1c01aa776a1e2fba52ada458096bf403c844fcd41fa954822094944b8829cddd"
+      "sha256": "1c01aa776a1e2fba52ada458096bf403c844fcd41fa954822094944b8829cddd",
+      "numericId": 1027
     },
     {
       "id": "f14",
@@ -662,7 +689,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 948132,
-      "sha256": "a4335ee869b2b757e31ec1415477e5775215b8e3be99f45891cbce41011d0b6d"
+      "sha256": "a4335ee869b2b757e31ec1415477e5775215b8e3be99f45891cbce41011d0b6d",
+      "numericId": 1028
     },
     {
       "id": "f15",
@@ -682,7 +710,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 874724,
-      "sha256": "e5d22f16495b690e1b7e4b9057e89c323933598ff8c775a445b6ab00ab7231b8"
+      "sha256": "e5d22f16495b690e1b7e4b9057e89c323933598ff8c775a445b6ab00ab7231b8",
+      "numericId": 1029
     },
     {
       "id": "f16",
@@ -702,7 +731,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 739648,
-      "sha256": "8e1d9d210329611b8ab21dc9d32fae726956151929d6190474f3bf7f23d38c59"
+      "sha256": "8e1d9d210329611b8ab21dc9d32fae726956151929d6190474f3bf7f23d38c59",
+      "numericId": 1030
     },
     {
       "id": "fa18",
@@ -722,7 +752,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 911260,
-      "sha256": "87aaed3515a384f21d0c6ae1e1b20cd963b4d97a4f9ff98542d113ff8f762d37"
+      "sha256": "87aaed3515a384f21d0c6ae1e1b20cd963b4d97a4f9ff98542d113ff8f762d37",
+      "numericId": 1031
     },
     {
       "id": "f22",
@@ -742,7 +773,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 787480,
-      "sha256": "6f2a6f4cae747b2200383bb408094df3c22a2ab34c2575bec84c43ddb655f709"
+      "sha256": "6f2a6f4cae747b2200383bb408094df3c22a2ab34c2575bec84c43ddb655f709",
+      "numericId": 1032
     },
     {
       "id": "su27",
@@ -762,7 +794,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 918172,
-      "sha256": "e848dcf902d94d42b82d7f199ba513825e60abd842d4e9aad1554943e7c2e154"
+      "sha256": "e848dcf902d94d42b82d7f199ba513825e60abd842d4e9aad1554943e7c2e154",
+      "numericId": 1033
     },
     {
       "id": "mig29",
@@ -782,7 +815,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 886848,
-      "sha256": "e70b2b0a89c06e396ad934c7843b4590c70ebb4dc76332ed6038ef634bb8b38e"
+      "sha256": "e70b2b0a89c06e396ad934c7843b4590c70ebb4dc76332ed6038ef634bb8b38e",
+      "numericId": 1034
     },
     {
       "id": "rafale",
@@ -802,7 +836,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 916696,
-      "sha256": "39b329d053ce10da421127b2b9d95abeba32aa0b4c90a9650500a95c26068392"
+      "sha256": "39b329d053ce10da421127b2b9d95abeba32aa0b4c90a9650500a95c26068392",
+      "numericId": 1035
     },
     {
       "id": "typhoon",
@@ -822,7 +857,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 915724,
-      "sha256": "f85982d2f441247bfd1f76b79c182adbd76e196d26057f973ddb8d908b1f9a5b"
+      "sha256": "f85982d2f441247bfd1f76b79c182adbd76e196d26057f973ddb8d908b1f9a5b",
+      "numericId": 1036
     },
     {
       "id": "aim9",
@@ -842,7 +878,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 184816,
-      "sha256": "864a5127796f3f5638835d5a077a573a66cecfe92245672d986662f763336779"
+      "sha256": "864a5127796f3f5638835d5a077a573a66cecfe92245672d986662f763336779",
+      "numericId": 1037
     },
     {
       "id": "aim7",
@@ -862,7 +899,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 175288,
-      "sha256": "2b5fbdbdc65e794108c0fb5bdc9b16f5d23e0a14219092ab33d0795f831d202c"
+      "sha256": "2b5fbdbdc65e794108c0fb5bdc9b16f5d23e0a14219092ab33d0795f831d202c",
+      "numericId": 1038
     },
     {
       "id": "aim54",
@@ -882,7 +920,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 174672,
-      "sha256": "99ac33eb4af702eb1afcbf8036ae824549d1ac2c67c934b2a6f06cc2b6cbceb5"
+      "sha256": "99ac33eb4af702eb1afcbf8036ae824549d1ac2c67c934b2a6f06cc2b6cbceb5",
+      "numericId": 1039
     },
     {
       "id": "aim120",
@@ -902,7 +941,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 175244,
-      "sha256": "20501aaff04fc6b801946a19a6d0a3bdca484aaa87159a99c0c15ceff047a79b"
+      "sha256": "20501aaff04fc6b801946a19a6d0a3bdca484aaa87159a99c0c15ceff047a79b",
+      "numericId": 1040
     },
     {
       "id": "meteor",
@@ -922,7 +962,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 178488,
-      "sha256": "2187f54d80ac791057a19525042e6e8b8961ef123f284ec7c4580a1248585aa3"
+      "sha256": "2187f54d80ac791057a19525042e6e8b8961ef123f284ec7c4580a1248585aa3",
+      "numericId": 1041
     },
     {
       "id": "iris-t",
@@ -942,7 +983,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 180500,
-      "sha256": "2ee34b5be3a6ee4945d3d46cc16e79a276a5d505f2c8ad3841622b2a4bb15f70"
+      "sha256": "2ee34b5be3a6ee4945d3d46cc16e79a276a5d505f2c8ad3841622b2a4bb15f70",
+      "numericId": 1042
     },
     {
       "id": "mica",
@@ -962,7 +1004,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 174772,
-      "sha256": "595997d2056d9661e5671f46f2fa4aba77177a55f9acec2fb36cfd95eaf2a8c3"
+      "sha256": "595997d2056d9661e5671f46f2fa4aba77177a55f9acec2fb36cfd95eaf2a8c3",
+      "numericId": 1043
     },
     {
       "id": "asraam",
@@ -982,7 +1025,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 173284,
-      "sha256": "8891d1054aa1c07a4d9305d97db605c51e68004591789e61b476dc6f486f7fef"
+      "sha256": "8891d1054aa1c07a4d9305d97db605c51e68004591789e61b476dc6f486f7fef",
+      "numericId": 1044
     },
     {
       "id": "magic2",
@@ -1002,7 +1046,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 186160,
-      "sha256": "480b1917675f7ded0c1bf77fb275690bafdc113826a5bf3574864ea0c587b6b1"
+      "sha256": "480b1917675f7ded0c1bf77fb275690bafdc113826a5bf3574864ea0c587b6b1",
+      "numericId": 1045
     },
     {
       "id": "r27",
@@ -1022,7 +1067,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 180764,
-      "sha256": "4ecafbdce3c210b4ca0c06a6bfc875e8a5c52c14fc9b3ed0ffd7f7684452ccaa"
+      "sha256": "4ecafbdce3c210b4ca0c06a6bfc875e8a5c52c14fc9b3ed0ffd7f7684452ccaa",
+      "numericId": 1046
     },
     {
       "id": "r73",
@@ -1042,7 +1088,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 189344,
-      "sha256": "f6cc198c2ef1990e595e712bb1d73867118c596fc1ef7d99be8a2de9bc04e8e4"
+      "sha256": "f6cc198c2ef1990e595e712bb1d73867118c596fc1ef7d99be8a2de9bc04e8e4",
+      "numericId": 1047
     },
     {
       "id": "r77",
@@ -1062,7 +1109,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 199924,
-      "sha256": "711bea313f11287fcaac73d3ff53ea91c769d6714c7a497aee2d34f03090a499"
+      "sha256": "711bea313f11287fcaac73d3ff53ea91c769d6714c7a497aee2d34f03090a499",
+      "numericId": 1048
     },
     {
       "id": "pl10",
@@ -1082,7 +1130,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 184932,
-      "sha256": "ffc3f6a18e2b223af7d5dff42989d5610d7fc28dd3387653ef9e536661594b56"
+      "sha256": "ffc3f6a18e2b223af7d5dff42989d5610d7fc28dd3387653ef9e536661594b56",
+      "numericId": 1049
     },
     {
       "id": "pl12",
@@ -1102,7 +1151,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 175300,
-      "sha256": "0701d689d9007d9fb51391a30c4773b052e5640bfe6316d00244366a78fbaccc"
+      "sha256": "0701d689d9007d9fb51391a30c4773b052e5640bfe6316d00244366a78fbaccc",
+      "numericId": 1050
     },
     {
       "id": "python5",
@@ -1122,7 +1172,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 189876,
-      "sha256": "cc4d9d25d700a4eb632b9e1a7f1db17db183677b04f698d4b7daa858d9b14333"
+      "sha256": "cc4d9d25d700a4eb632b9e1a7f1db17db183677b04f698d4b7daa858d9b14333",
+      "numericId": 1051
     },
     {
       "id": "derby",
@@ -1142,7 +1193,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 175140,
-      "sha256": "209ecd2ee109579767e694ea3d853f9f0851a47aa7cea9ce700414397e6552c7"
+      "sha256": "209ecd2ee109579767e694ea3d853f9f0851a47aa7cea9ce700414397e6552c7",
+      "numericId": 1052
     },
     {
       "id": "agm65",
@@ -1162,7 +1214,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 178792,
-      "sha256": "33352bc54fecc2deacf9e1cb3f7ab65b7d7673d0a8312ea5d409f5b1b7d9816f"
+      "sha256": "33352bc54fecc2deacf9e1cb3f7ab65b7d7673d0a8312ea5d409f5b1b7d9816f",
+      "numericId": 1053
     },
     {
       "id": "agm88",
@@ -1182,7 +1235,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 172584,
-      "sha256": "00c58627acdacff47c9b8b7d84988253471c3dcd90eced5209cda39dbc199997"
+      "sha256": "00c58627acdacff47c9b8b7d84988253471c3dcd90eced5209cda39dbc199997",
+      "numericId": 1054
     },
     {
       "id": "agm84",
@@ -1202,7 +1256,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 178812,
-      "sha256": "93e0e94a57dd26290d7196ed03b583fff25420d62aade7f2bf552369c128cfc6"
+      "sha256": "93e0e94a57dd26290d7196ed03b583fff25420d62aade7f2bf552369c128cfc6",
+      "numericId": 1055
     },
     {
       "id": "exocet",
@@ -1222,7 +1277,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 180520,
-      "sha256": "3f60030e94f0fabeb61b55335f1f1cb60dddd67c6de5b5eda00e6297cad95a4d"
+      "sha256": "3f60030e94f0fabeb61b55335f1f1cb60dddd67c6de5b5eda00e6297cad95a4d",
+      "numericId": 1056
     },
     {
       "id": "tomahawk",
@@ -1242,7 +1298,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 176828,
-      "sha256": "30fccd558b26815d1dcb591c56eb2dda71695ccc5422eb67ddc78504e4b83d85"
+      "sha256": "30fccd558b26815d1dcb591c56eb2dda71695ccc5422eb67ddc78504e4b83d85",
+      "numericId": 1057
     },
     {
       "id": "stormshadow",
@@ -1262,7 +1319,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 174052,
-      "sha256": "8ca0e2169a39fea916e919d937e33b089f49ae30b8e6526abf09659d4d40b7ce"
+      "sha256": "8ca0e2169a39fea916e919d937e33b089f49ae30b8e6526abf09659d4d40b7ce",
+      "numericId": 1058
     },
     {
       "id": "taurus",
@@ -1282,7 +1340,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 175208,
-      "sha256": "bd512ed25ea6f39b4d1e4d0709fe4ddb42e238836de570b60a549a13c0a34928"
+      "sha256": "bd512ed25ea6f39b4d1e4d0709fe4ddb42e238836de570b60a549a13c0a34928",
+      "numericId": 1059
     },
     {
       "id": "brahmos",
@@ -1302,7 +1361,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 173008,
-      "sha256": "826f680d26e2edb22617b475ff750de557356a5c7ea3b65c6f7950b3f558e545"
+      "sha256": "826f680d26e2edb22617b475ff750de557356a5c7ea3b65c6f7950b3f558e545",
+      "numericId": 1060
     },
     {
       "id": "kh31",
@@ -1322,7 +1382,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 178328,
-      "sha256": "72ed6e4b642a0de60aa4d84e8c31243f28d1aaf282477af210a2c016207ff7ed"
+      "sha256": "72ed6e4b642a0de60aa4d84e8c31243f28d1aaf282477af210a2c016207ff7ed",
+      "numericId": 1061
     },
     {
       "id": "kh35",
@@ -1342,7 +1403,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 186572,
-      "sha256": "69c1e7aa1b870fcb7bb323a0da19fdc77c6ddb1d7f6bf879755fe02d7f378b21"
+      "sha256": "69c1e7aa1b870fcb7bb323a0da19fdc77c6ddb1d7f6bf879755fe02d7f378b21",
+      "numericId": 1062
     },
     {
       "id": "agm158",
@@ -1362,7 +1424,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 173912,
-      "sha256": "4574a8e57113cecd1d3cb7e0715aeb5c5cf54afcec06d670be5e5f852d29743e"
+      "sha256": "4574a8e57113cecd1d3cb7e0715aeb5c5cf54afcec06d670be5e5f852d29743e",
+      "numericId": 1063
     },
     {
       "id": "ns_missile",
@@ -1382,7 +1445,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 173644,
-      "sha256": "bdb64ce088fc09e652a0fb9cc7c2271e63d67dc31d5b325a401dd472818af87a"
+      "sha256": "bdb64ce088fc09e652a0fb9cc7c2271e63d67dc31d5b325a401dd472818af87a",
+      "numericId": 1064
     },
     {
       "id": "pac2",
@@ -1402,7 +1466,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 165284,
-      "sha256": "65afd4a284f80a88ac56e59da5987516e3c1702e1f70c2690640f30d27664a9d"
+      "sha256": "65afd4a284f80a88ac56e59da5987516e3c1702e1f70c2690640f30d27664a9d",
+      "numericId": 1065
     },
     {
       "id": "sm2",
@@ -1422,7 +1487,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 172044,
-      "sha256": "0a03f78acdd5f756e0a9a9691aca40c7b60cccf4c43a461a736ded7acc7c790d"
+      "sha256": "0a03f78acdd5f756e0a9a9691aca40c7b60cccf4c43a461a736ded7acc7c790d",
+      "numericId": 1066
     },
     {
       "id": "essm",
@@ -1442,7 +1508,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 174876,
-      "sha256": "173d58c704a25d2f4c9a5296b99fe3770d0fc760b191215ac1dc75b7ed112bd3"
+      "sha256": "173d58c704a25d2f4c9a5296b99fe3770d0fc760b191215ac1dc75b7ed112bd3",
+      "numericId": 1067
     },
     {
       "id": "aster30",
@@ -1462,7 +1529,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 181284,
-      "sha256": "d32619e697951c326a5947850ea0987f6004040312ed2213ec4c10244dafe3d7"
+      "sha256": "d32619e697951c326a5947850ea0987f6004040312ed2213ec4c10244dafe3d7",
+      "numericId": 1068
     },
     {
       "id": "s75",
@@ -1482,7 +1550,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 179036,
-      "sha256": "69dfe3cb869f2939ef915f18ae39ce5f8b460bf956a1cf86fb1adf57b32477e0"
+      "sha256": "69dfe3cb869f2939ef915f18ae39ce5f8b460bf956a1cf86fb1adf57b32477e0",
+      "numericId": 1069
     },
     {
       "id": "s125",
@@ -1502,7 +1571,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 179440,
-      "sha256": "e2112ed128c9511e4cf0e32e671c36394c2b5dabaf8ce3ecb4338090030fa670"
+      "sha256": "e2112ed128c9511e4cf0e32e671c36394c2b5dabaf8ce3ecb4338090030fa670",
+      "numericId": 1070
     },
     {
       "id": "scud",
@@ -1522,7 +1592,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 171704,
-      "sha256": "cf82b4e7ebf3d794710a7607e1a2f4d7b26417ecd583ef890c826ec1e3d4377c"
+      "sha256": "cf82b4e7ebf3d794710a7607e1a2f4d7b26417ecd583ef890c826ec1e3d4377c",
+      "numericId": 1071
     },
     {
       "id": "iskander",
@@ -1542,7 +1613,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 170248,
-      "sha256": "5e1f4902707bd71927a2df0b93e069d418b4999095ee9144060d816b5d84cadc"
+      "sha256": "5e1f4902707bd71927a2df0b93e069d418b4999095ee9144060d816b5d84cadc",
+      "numericId": 1072
     },
     {
       "id": "fateh110",
@@ -1562,7 +1634,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 170520,
-      "sha256": "fcd6f9fc2170ad07f37b54c20ca1eacebe002c1fabaaabda116db0ef2db63759"
+      "sha256": "fcd6f9fc2170ad07f37b54c20ca1eacebe002c1fabaaabda116db0ef2db63759",
+      "numericId": 1073
     },
     {
       "id": "shahab3",
@@ -1582,7 +1655,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 171840,
-      "sha256": "bca2e6af6781f5b0d87134f8c352713fcaf675eda20ea402365cca28217d2c10"
+      "sha256": "bca2e6af6781f5b0d87134f8c352713fcaf675eda20ea402365cca28217d2c10",
+      "numericId": 1074
     },
     {
       "id": "sejjil",
@@ -1602,7 +1676,8 @@
       "uvMapped": true,
       "uvCoverage": "full",
       "sizeBytes": 170168,
-      "sha256": "4bbb49597c49c544d9b8c96aaf644f94da66c446813236de8f50f424809bc012"
+      "sha256": "4bbb49597c49c544d9b8c96aaf644f94da66c446813236de8f50f424809bc012",
+      "numericId": 1075
     },
     {
       "id": "sentinel-f01",
@@ -1638,7 +1713,8 @@
       "sizeBytes": 1907528,
       "sha256": "d33a9dd32a1c73341ed6354ba786f65861648671b8c2b84af1471ebf64ca20bc",
       "animationSha256": "a6f8a378e40f67eca920fcfa597dea1554dd564a8e4149fe9fd8ebafa6549da5",
-      "animationSizeBytes": 2424388
+      "animationSizeBytes": 2424388,
+      "numericId": 1076
     },
     {
       "id": "boreal-21",
@@ -1687,7 +1763,8 @@
         "wheels": 5,
         "cargoDoors": 2,
         "accessDoors": 2
-      }
+      },
+      "numericId": 1077
     },
     {
       "id": "meridian-c40",
@@ -1734,7 +1811,8 @@
         "wheels": 0,
         "cargoDoors": 2,
         "accessDoors": 2
-      }
+      },
+      "numericId": 1078
     },
     {
       "id": "harbor-12",
@@ -1782,7 +1860,8 @@
         "wheels": 0,
         "cargoDoors": 2,
         "accessDoors": 2
-      }
+      },
+      "numericId": 1079
     },
     {
       "id": "summit-33",
@@ -1830,7 +1909,8 @@
         "wheels": 5,
         "cargoDoors": 2,
         "accessDoors": 2
-      }
+      },
+      "numericId": 1080
     },
     {
       "id": "horizon-62",
@@ -1878,7 +1958,8 @@
         "wheels": 0,
         "cargoDoors": 2,
         "accessDoors": 2
-      }
+      },
+      "numericId": 1081
     },
     {
       "id": "raven-c19",
@@ -1926,7 +2007,8 @@
         "wheels": 3,
         "cargoDoors": 2,
         "accessDoors": 2
-      }
+      },
+      "numericId": 1082
     },
     {
       "id": "cedar-08",
@@ -1975,7 +2057,8 @@
         "wheels": 3,
         "cargoDoors": 2,
         "accessDoors": 2
-      }
+      },
+      "numericId": 1083
     },
     {
       "id": "aurora-c72",
@@ -2022,7 +2105,8 @@
         "wheels": 0,
         "cargoDoors": 2,
         "accessDoors": 2
-      }
+      },
+      "numericId": 1084
     },
     {
       "id": "trail-44",
@@ -2071,7 +2155,8 @@
         "wheels": 5,
         "cargoDoors": 2,
         "accessDoors": 2
-      }
+      },
+      "numericId": 1085
     },
     {
       "id": "meridian-spire",
@@ -2101,7 +2186,8 @@
       "sceneUnit": "meter",
       "facilityType": "spire",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1086
     },
     {
       "id": "prism-exchange",
@@ -2131,7 +2217,8 @@
       "sceneUnit": "meter",
       "facilityType": "twins",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1087
     },
     {
       "id": "horizon-terraces",
@@ -2161,7 +2248,8 @@
       "sceneUnit": "meter",
       "facilityType": "terraces",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1088
     },
     {
       "id": "vertex-headquarters",
@@ -2191,7 +2279,8 @@
       "sceneUnit": "meter",
       "facilityType": "offset",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1089
     },
     {
       "id": "aurora-atrium",
@@ -2221,7 +2310,8 @@
       "sceneUnit": "meter",
       "facilityType": "atrium",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1090
     },
     {
       "id": "nova-trade-center",
@@ -2251,7 +2341,8 @@
       "sceneUnit": "meter",
       "facilityType": "podium",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1091
     },
     {
       "id": "solstice-hotel",
@@ -2281,7 +2372,8 @@
       "sceneUnit": "meter",
       "facilityType": "oval_tower",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1092
     },
     {
       "id": "central-civic-center",
@@ -2311,7 +2403,8 @@
       "sceneUnit": "meter",
       "facilityType": "civic",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1093
     },
     {
       "id": "horizon-medical-center",
@@ -2341,7 +2434,8 @@
       "sceneUnit": "meter",
       "facilityType": "medical",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1094
     },
     {
       "id": "meridian-university",
@@ -2371,7 +2465,8 @@
       "sceneUnit": "meter",
       "facilityType": "campus",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1095
     },
     {
       "id": "atlas-convention-center",
@@ -2401,7 +2496,8 @@
       "sceneUnit": "meter",
       "facilityType": "convention",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1096
     },
     {
       "id": "meridian-museum",
@@ -2431,7 +2527,8 @@
       "sceneUnit": "meter",
       "facilityType": "museum",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1097
     },
     {
       "id": "civic-library",
@@ -2461,7 +2558,8 @@
       "sceneUnit": "meter",
       "facilityType": "library",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1098
     },
     {
       "id": "city-sports-arena",
@@ -2491,7 +2589,8 @@
       "sceneUnit": "meter",
       "facilityType": "arena",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1099
     },
     {
       "id": "skyport-terminal",
@@ -2521,7 +2620,8 @@
       "sceneUnit": "meter",
       "facilityType": "terminal",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1100
     },
     {
       "id": "metro-interchange",
@@ -2551,7 +2651,8 @@
       "sceneUnit": "meter",
       "facilityType": "metro",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1101
     },
     {
       "id": "harbor-trade-hall",
@@ -2581,7 +2682,8 @@
       "sceneUnit": "meter",
       "facilityType": "hall",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1102
     },
     {
       "id": "nova-logistics-hub",
@@ -2611,7 +2713,8 @@
       "sceneUnit": "meter",
       "facilityType": "logistics",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1103
     },
     {
       "id": "nova-manufacturing",
@@ -2641,7 +2744,8 @@
       "sceneUnit": "meter",
       "facilityType": "factory",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1104
     },
     {
       "id": "arc-research-campus",
@@ -2671,7 +2775,8 @@
       "sceneUnit": "meter",
       "facilityType": "research",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1105
     },
     {
       "id": "nexus-data-campus",
@@ -2701,7 +2806,8 @@
       "sceneUnit": "meter",
       "facilityType": "data",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1106
     },
     {
       "id": "solstice-energy-center",
@@ -2731,7 +2837,8 @@
       "sceneUnit": "meter",
       "facilityType": "energy",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1107
     },
     {
       "id": "helix-science-center",
@@ -2761,7 +2868,8 @@
       "sceneUnit": "meter",
       "facilityType": "science",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1108
     },
     {
       "id": "city-service-center",
@@ -2791,7 +2899,8 @@
       "sceneUnit": "meter",
       "facilityType": "service",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1109
     },
     {
       "id": "crescent-residences",
@@ -2821,7 +2930,8 @@
       "sceneUnit": "meter",
       "facilityType": "crescent",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1110
     },
     {
       "id": "parkside-galleria",
@@ -2851,7 +2961,8 @@
       "sceneUnit": "meter",
       "facilityType": "retail",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1111
     },
     {
       "id": "skyline-parking",
@@ -2881,7 +2992,8 @@
       "sceneUnit": "meter",
       "facilityType": "parking",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1112
     },
     {
       "id": "waterfront-tower",
@@ -2911,7 +3023,8 @@
       "sceneUnit": "meter",
       "facilityType": "waterfront",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1113
     },
     {
       "id": "urban-quarter",
@@ -2941,7 +3054,8 @@
       "sceneUnit": "meter",
       "facilityType": "quarter",
       "theme": "modern-civilian",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1114
     },
     {
       "id": "atlas-service-administration",
@@ -2971,7 +3085,8 @@
       "sceneUnit": "meter",
       "facilityType": "mil_admin",
       "theme": "fictional-service",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1115
     },
     {
       "id": "cedar-residence-hall",
@@ -3001,7 +3116,8 @@
       "sceneUnit": "meter",
       "facilityType": "mil_quarters",
       "theme": "fictional-service",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1116
     },
     {
       "id": "ridge-maintenance-hall",
@@ -3031,7 +3147,8 @@
       "sceneUnit": "meter",
       "facilityType": "mil_hangar",
       "theme": "fictional-service",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1117
     },
     {
       "id": "canyon-supply-warehouse",
@@ -3061,7 +3178,8 @@
       "sceneUnit": "meter",
       "facilityType": "mil_supply",
       "theme": "fictional-service",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1118
     },
     {
       "id": "orion-training-campus",
@@ -3091,7 +3209,8 @@
       "sceneUnit": "meter",
       "facilityType": "mil_academy",
       "theme": "fictional-service",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1119
     },
     {
       "id": "sentinel-medical-pavilion",
@@ -3121,7 +3240,8 @@
       "sceneUnit": "meter",
       "facilityType": "mil_clinic",
       "theme": "fictional-service",
-      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications."
+      "scaleNote": "Approximate fictional artwork bounding box in scene units, not construction specifications.",
+      "numericId": 1120
     },
     {
       "id": "quill-art-01",
@@ -3145,7 +3265,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "graphite",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1121
     },
     {
       "id": "quill-art-02",
@@ -3169,7 +3290,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "sage",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1122
     },
     {
       "id": "quill-art-03",
@@ -3193,7 +3315,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "sand",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1123
     },
     {
       "id": "quill-art-04",
@@ -3217,7 +3340,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "slate",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1124
     },
     {
       "id": "quill-art-05",
@@ -3241,7 +3365,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "arctic",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1125
     },
     {
       "id": "quill-art-06",
@@ -3265,7 +3390,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "olive",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1126
     },
     {
       "id": "quill-art-07",
@@ -3289,7 +3415,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "steel",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1127
     },
     {
       "id": "quill-art-08",
@@ -3313,7 +3440,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "charcoal",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1128
     },
     {
       "id": "quill-art-09",
@@ -3337,7 +3465,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "ochre",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1129
     },
     {
       "id": "quill-art-10",
@@ -3361,7 +3490,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "fog",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1130
     },
     {
       "id": "quill-art-11",
@@ -3385,7 +3515,8 @@
       "staticExhibit": true,
       "artFamily": "Quill",
       "livery": "field",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1131
     },
     {
       "id": "wren-art-01",
@@ -3409,7 +3540,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "graphite",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1132
     },
     {
       "id": "wren-art-02",
@@ -3433,7 +3565,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "sage",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1133
     },
     {
       "id": "wren-art-03",
@@ -3457,7 +3590,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "sand",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1134
     },
     {
       "id": "wren-art-04",
@@ -3481,7 +3615,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "slate",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1135
     },
     {
       "id": "wren-art-05",
@@ -3505,7 +3640,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "arctic",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1136
     },
     {
       "id": "wren-art-06",
@@ -3529,7 +3665,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "olive",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1137
     },
     {
       "id": "wren-art-07",
@@ -3553,7 +3690,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "steel",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1138
     },
     {
       "id": "wren-art-08",
@@ -3577,7 +3715,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "charcoal",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1139
     },
     {
       "id": "wren-art-09",
@@ -3601,7 +3740,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "ochre",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1140
     },
     {
       "id": "wren-art-10",
@@ -3625,7 +3765,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "fog",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1141
     },
     {
       "id": "wren-art-11",
@@ -3649,7 +3790,8 @@
       "staticExhibit": true,
       "artFamily": "Wren",
       "livery": "field",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1142
     },
     {
       "id": "cedar-art-01",
@@ -3673,7 +3815,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "graphite",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1143
     },
     {
       "id": "cedar-art-02",
@@ -3697,7 +3840,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "sage",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1144
     },
     {
       "id": "cedar-art-03",
@@ -3721,7 +3865,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "sand",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1145
     },
     {
       "id": "cedar-art-04",
@@ -3745,7 +3890,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "slate",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1146
     },
     {
       "id": "cedar-art-05",
@@ -3769,7 +3915,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "arctic",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1147
     },
     {
       "id": "cedar-art-06",
@@ -3793,7 +3940,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "olive",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1148
     },
     {
       "id": "cedar-art-07",
@@ -3817,7 +3965,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "steel",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1149
     },
     {
       "id": "cedar-art-08",
@@ -3841,7 +3990,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "charcoal",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1150
     },
     {
       "id": "cedar-art-09",
@@ -3865,7 +4015,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "ochre",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1151
     },
     {
       "id": "cedar-art-10",
@@ -3889,7 +4040,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "fog",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1152
     },
     {
       "id": "cedar-art-11",
@@ -3913,7 +4065,8 @@
       "staticExhibit": true,
       "artFamily": "Cedar",
       "livery": "field",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1153
     },
     {
       "id": "harbor-art-01",
@@ -3937,7 +4090,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "graphite",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1154
     },
     {
       "id": "harbor-art-02",
@@ -3961,7 +4115,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "sage",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1155
     },
     {
       "id": "harbor-art-03",
@@ -3985,7 +4140,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "sand",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1156
     },
     {
       "id": "harbor-art-04",
@@ -4009,7 +4165,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "slate",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1157
     },
     {
       "id": "harbor-art-05",
@@ -4033,7 +4190,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "arctic",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1158
     },
     {
       "id": "harbor-art-06",
@@ -4057,7 +4215,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "olive",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1159
     },
     {
       "id": "harbor-art-07",
@@ -4081,7 +4240,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "steel",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1160
     },
     {
       "id": "harbor-art-08",
@@ -4105,7 +4265,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "charcoal",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1161
     },
     {
       "id": "harbor-art-09",
@@ -4129,7 +4290,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "ochre",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1162
     },
     {
       "id": "harbor-art-10",
@@ -4153,7 +4315,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "fog",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1163
     },
     {
       "id": "harbor-art-11",
@@ -4177,7 +4340,8 @@
       "staticExhibit": true,
       "artFamily": "Harbor",
       "livery": "field",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1164
     },
     {
       "id": "iris-art-01",
@@ -4201,7 +4365,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "graphite",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1165
     },
     {
       "id": "iris-art-02",
@@ -4225,7 +4390,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "sage",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1166
     },
     {
       "id": "iris-art-03",
@@ -4249,7 +4415,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "sand",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1167
     },
     {
       "id": "iris-art-04",
@@ -4273,7 +4440,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "slate",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1168
     },
     {
       "id": "iris-art-05",
@@ -4297,7 +4465,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "arctic",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1169
     },
     {
       "id": "iris-art-06",
@@ -4321,7 +4490,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "olive",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1170
     },
     {
       "id": "iris-art-07",
@@ -4345,7 +4515,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "steel",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1171
     },
     {
       "id": "iris-art-08",
@@ -4369,7 +4540,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "charcoal",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1172
     },
     {
       "id": "iris-art-09",
@@ -4393,7 +4565,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "ochre",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1173
     },
     {
       "id": "iris-art-10",
@@ -4417,7 +4590,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "fog",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1174
     },
     {
       "id": "iris-art-11",
@@ -4441,7 +4615,8 @@
       "staticExhibit": true,
       "artFamily": "Iris",
       "livery": "field",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1175
     },
     {
       "id": "drift-art-01",
@@ -4465,7 +4640,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "graphite",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1176
     },
     {
       "id": "drift-art-02",
@@ -4489,7 +4665,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "sage",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1177
     },
     {
       "id": "drift-art-03",
@@ -4513,7 +4690,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "sand",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1178
     },
     {
       "id": "drift-art-04",
@@ -4537,7 +4715,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "slate",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1179
     },
     {
       "id": "drift-art-05",
@@ -4561,7 +4740,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "arctic",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1180
     },
     {
       "id": "drift-art-06",
@@ -4585,7 +4765,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "olive",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1181
     },
     {
       "id": "drift-art-07",
@@ -4609,7 +4790,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "steel",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1182
     },
     {
       "id": "drift-art-08",
@@ -4633,7 +4815,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "charcoal",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1183
     },
     {
       "id": "drift-art-09",
@@ -4657,7 +4840,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "ochre",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1184
     },
     {
       "id": "drift-art-10",
@@ -4681,7 +4865,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "fog",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1185
     },
     {
       "id": "drift-art-11",
@@ -4705,7 +4890,8 @@
       "staticExhibit": true,
       "artFamily": "Drift",
       "livery": "field",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1186
     },
     {
       "id": "finch-art-01",
@@ -4729,7 +4915,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "graphite",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1187
     },
     {
       "id": "finch-art-02",
@@ -4753,7 +4940,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "sage",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1188
     },
     {
       "id": "finch-art-03",
@@ -4777,7 +4965,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "sand",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1189
     },
     {
       "id": "finch-art-04",
@@ -4801,7 +4990,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "slate",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1190
     },
     {
       "id": "finch-art-05",
@@ -4825,7 +5015,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "arctic",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1191
     },
     {
       "id": "finch-art-06",
@@ -4849,7 +5040,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "olive",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1192
     },
     {
       "id": "finch-art-07",
@@ -4873,7 +5065,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "steel",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1193
     },
     {
       "id": "finch-art-08",
@@ -4897,7 +5090,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "charcoal",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1194
     },
     {
       "id": "finch-art-09",
@@ -4921,7 +5115,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "ochre",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1195
     },
     {
       "id": "finch-art-10",
@@ -4945,7 +5140,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "fog",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1196
     },
     {
       "id": "finch-art-11",
@@ -4969,7 +5165,8 @@
       "staticExhibit": true,
       "artFamily": "Finch",
       "livery": "field",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1197
     },
     {
       "id": "cloud-art-01",
@@ -4993,7 +5190,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "graphite",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1198
     },
     {
       "id": "cloud-art-02",
@@ -5017,7 +5215,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "sage",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1199
     },
     {
       "id": "cloud-art-03",
@@ -5041,7 +5240,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "sand",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1200
     },
     {
       "id": "cloud-art-04",
@@ -5065,7 +5265,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "slate",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1201
     },
     {
       "id": "cloud-art-05",
@@ -5089,7 +5290,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "arctic",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1202
     },
     {
       "id": "cloud-art-06",
@@ -5113,7 +5315,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "olive",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1203
     },
     {
       "id": "cloud-art-07",
@@ -5137,7 +5340,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "steel",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1204
     },
     {
       "id": "cloud-art-08",
@@ -5161,7 +5365,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "charcoal",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1205
     },
     {
       "id": "cloud-art-09",
@@ -5185,7 +5390,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "ochre",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1206
     },
     {
       "id": "cloud-art-10",
@@ -5209,7 +5415,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "fog",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1207
     },
     {
       "id": "cloud-art-11",
@@ -5233,7 +5440,8 @@
       "staticExhibit": true,
       "artFamily": "Cloud",
       "livery": "field",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1208
     },
     {
       "id": "reed-art-01",
@@ -5257,7 +5465,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "graphite",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1209
     },
     {
       "id": "reed-art-02",
@@ -5281,7 +5490,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "sage",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1210
     },
     {
       "id": "reed-art-03",
@@ -5305,7 +5515,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "sand",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1211
     },
     {
       "id": "reed-art-04",
@@ -5329,7 +5540,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "slate",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1212
     },
     {
       "id": "reed-art-05",
@@ -5353,7 +5565,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "arctic",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1213
     },
     {
       "id": "reed-art-06",
@@ -5377,7 +5590,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "olive",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1214
     },
     {
       "id": "reed-art-07",
@@ -5401,7 +5615,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "steel",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1215
     },
     {
       "id": "reed-art-08",
@@ -5425,7 +5640,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "charcoal",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1216
     },
     {
       "id": "reed-art-09",
@@ -5449,7 +5665,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "ochre",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1217
     },
     {
       "id": "reed-art-10",
@@ -5473,7 +5690,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "fog",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1218
     },
     {
       "id": "reed-art-11",
@@ -5497,7 +5715,8 @@
       "staticExhibit": true,
       "artFamily": "Reed",
       "livery": "field",
-      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft."
+      "scaleNote": "Arbitrary display-art units; not dimensions or specifications of a real aircraft.",
+      "numericId": 1219
     },
     {
       "id": "longwing-display-art-07",
@@ -5520,7 +5739,8 @@
       "uvCoverage": "full",
       "staticExhibit": true,
       "artFamily": "Display exhibits",
-      "scaleNote": "Arbitrary studio artwork, not real aircraft dimensions."
+      "scaleNote": "Arbitrary studio artwork, not real aircraft dimensions.",
+      "numericId": 1220
     },
     {
       "id": "delta-display-art-03",
@@ -5543,7 +5763,8 @@
       "uvCoverage": "full",
       "staticExhibit": true,
       "artFamily": "Display exhibits",
-      "scaleNote": "Arbitrary studio artwork, not real aircraft dimensions."
+      "scaleNote": "Arbitrary studio artwork, not real aircraft dimensions.",
+      "numericId": 1221
     },
     {
       "id": "gerald-ford",
@@ -5563,7 +5784,8 @@
       "materialCount": 65,
       "textureCount": 6,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1222
     },
     {
       "id": "arleigh-burke",
@@ -5583,7 +5805,8 @@
       "materialCount": 20,
       "textureCount": 2,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1223
     },
     {
       "id": "zumwalt",
@@ -5603,7 +5826,8 @@
       "materialCount": 18,
       "textureCount": 2,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1224
     },
     {
       "id": "ticonderoga",
@@ -5623,7 +5847,8 @@
       "materialCount": 20,
       "textureCount": 2,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1225
     },
     {
       "id": "lha-america",
@@ -5643,7 +5868,8 @@
       "materialCount": 80,
       "textureCount": 13,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1226
     },
     {
       "id": "queen-elizabeth",
@@ -5663,7 +5889,8 @@
       "materialCount": 65,
       "textureCount": 6,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1227
     },
     {
       "id": "kuznetsov",
@@ -5683,7 +5910,8 @@
       "materialCount": 62,
       "textureCount": 4,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1228
     },
     {
       "id": "nanchang",
@@ -5703,7 +5931,8 @@
       "materialCount": 20,
       "textureCount": 2,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1229
     },
     {
       "id": "ssn-virginia",
@@ -5723,7 +5952,8 @@
       "materialCount": 10,
       "textureCount": 2,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1230
     },
     {
       "id": "ssgn-ohio",
@@ -5743,7 +5973,8 @@
       "materialCount": 10,
       "textureCount": 2,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1231
     },
     {
       "id": "jamaran",
@@ -5763,7 +5994,8 @@
       "materialCount": 20,
       "textureCount": 2,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1232
     },
     {
       "id": "makran",
@@ -5783,7 +6015,8 @@
       "materialCount": 34,
       "textureCount": 9,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1233
     },
     {
       "id": "bagheri",
@@ -5803,7 +6036,8 @@
       "materialCount": 34,
       "textureCount": 10,
       "uvMapped": false,
-      "uvCoverage": "partial"
+      "uvCoverage": "partial",
+      "numericId": 1234
     },
     {
       "id": "alvand",
@@ -5823,7 +6057,8 @@
       "uvCoverage": "partial",
       "file": "models/alvand/alvand-0.2.0.glb",
       "sizeBytes": 3228668,
-      "sha256": "20cbd2af262b932e1752e84c37a834dbe2870d6b48a4ef55ec69ad835c76fe90"
+      "sha256": "20cbd2af262b932e1752e84c37a834dbe2870d6b48a4ef55ec69ad835c76fe90",
+      "numericId": 1235
     },
     {
       "id": "richmond",
@@ -5843,7 +6078,8 @@
       "uvCoverage": "partial",
       "file": "models/richmond/richmond-0.2.0.glb",
       "sizeBytes": 5058404,
-      "sha256": "b0d38f2ef8b0242c954bd9ea9e03e0be800dbbd7cfe9cd6c465e00c4ab129874"
+      "sha256": "b0d38f2ef8b0242c954bd9ea9e03e0be800dbbd7cfe9cd6c465e00c4ab129874",
+      "numericId": 1236
     },
     {
       "id": "aquitaine",
@@ -5863,7 +6099,8 @@
       "uvCoverage": "partial",
       "file": "models/aquitaine/aquitaine-0.2.0.glb",
       "sizeBytes": 3027124,
-      "sha256": "dc6370e23a730da57ca7799cb8a032a77cecac11b8fba772b91c8ffa12afa0e2"
+      "sha256": "dc6370e23a730da57ca7799cb8a032a77cecac11b8fba772b91c8ffa12afa0e2",
+      "numericId": 1237
     },
     {
       "id": "sachsen",
@@ -5883,7 +6120,8 @@
       "uvCoverage": "partial",
       "file": "models/sachsen/sachsen-0.2.0.glb",
       "sizeBytes": 3254644,
-      "sha256": "f881d4807e5af2cb1278f9184c5a683efdd72f9fc883f26dcdae00066755061a"
+      "sha256": "f881d4807e5af2cb1278f9184c5a683efdd72f9fc883f26dcdae00066755061a",
+      "numericId": 1238
     },
     {
       "id": "bergamini",
@@ -5903,7 +6141,8 @@
       "uvCoverage": "partial",
       "file": "models/bergamini/bergamini-0.2.0.glb",
       "sizeBytes": 2793288,
-      "sha256": "034ef7cf0699d5971880b7b208030c59d7b26b7f7888e11be6311796531d2a9c"
+      "sha256": "034ef7cf0699d5971880b7b208030c59d7b26b7f7888e11be6311796531d2a9c",
+      "numericId": 1239
     },
     {
       "id": "huanggang",
@@ -5923,7 +6162,8 @@
       "uvCoverage": "partial",
       "file": "models/huanggang/huanggang-0.2.0.glb",
       "sizeBytes": 3756340,
-      "sha256": "966c6fb8c28d357020662301bf989ddf43d1f80c2ba82e6ec5a99649aef34fef"
+      "sha256": "966c6fb8c28d357020662301bf989ddf43d1f80c2ba82e6ec5a99649aef34fef",
+      "numericId": 1240
     },
     {
       "id": "ridge-8",
@@ -5944,7 +6184,8 @@
       "uvCoverage": "partial",
       "file": "models/ridge-8/ridge-8-0.1.0.glb",
       "sizeBytes": 1365164,
-      "sha256": "f91a1fc14fba5e3c2fe6a2a7a62b90772122fda788665ab947aa1a0e05884a53"
+      "sha256": "f91a1fc14fba5e3c2fe6a2a7a62b90772122fda788665ab947aa1a0e05884a53",
+      "numericId": 1241
     },
     {
       "id": "ember-6",
@@ -5965,7 +6206,8 @@
       "uvCoverage": "partial",
       "file": "models/ember-6/ember-6-0.1.0.glb",
       "sizeBytes": 1622076,
-      "sha256": "e1c825c2d8ad3b0f70a9405ba520c1c52bb2dc62c73ff606b0e800fb77d6098b"
+      "sha256": "e1c825c2d8ad3b0f70a9405ba520c1c52bb2dc62c73ff606b0e800fb77d6098b",
+      "numericId": 1242
     },
     {
       "id": "granite-10",
@@ -5986,7 +6228,8 @@
       "uvCoverage": "partial",
       "file": "models/granite-10/granite-10-0.1.0.glb",
       "sizeBytes": 1497412,
-      "sha256": "4d98a20b2154e8ea22f6177b765011a89611d80017cc74ad9eb1e41c2703a89d"
+      "sha256": "4d98a20b2154e8ea22f6177b765011a89611d80017cc74ad9eb1e41c2703a89d",
+      "numericId": 1243
     },
     {
       "id": "aegis-field",
@@ -6007,7 +6250,8 @@
       "uvCoverage": "partial",
       "file": "models/aegis-field/aegis-field-0.1.0.glb",
       "sizeBytes": 2292028,
-      "sha256": "cf46d66d8ba050d3e604add2ae0e2c2e846f114022f7f21396d725c56b199864"
+      "sha256": "cf46d66d8ba050d3e604add2ae0e2c2e846f114022f7f21396d725c56b199864",
+      "numericId": 1244
     },
     {
       "id": "citadel-sky",
@@ -6028,7 +6272,8 @@
       "uvCoverage": "partial",
       "file": "models/citadel-sky/citadel-sky-0.1.0.glb",
       "sizeBytes": 1650816,
-      "sha256": "25b5414254c0de97459268dc90d762f5fcd078bde3facf1c251e829792ecfcf4"
+      "sha256": "25b5414254c0de97459268dc90d762f5fcd078bde3facf1c251e829792ecfcf4",
+      "numericId": 1245
     },
     {
       "id": "halo-array",
@@ -6048,7 +6293,8 @@
       "uvCoverage": "partial",
       "file": "models/halo-array/halo-array-0.1.0.glb",
       "sizeBytes": 916320,
-      "sha256": "77aad4c1710b5bde646702b803ef3794764f7eb42e613989258ea7fb53350484"
+      "sha256": "77aad4c1710b5bde646702b803ef3794764f7eb42e613989258ea7fb53350484",
+      "numericId": 1246
     },
     {
       "id": "beacon-arc",
@@ -6068,7 +6314,8 @@
       "uvCoverage": "partial",
       "file": "models/beacon-arc/beacon-arc-0.1.0.glb",
       "sizeBytes": 985592,
-      "sha256": "4b6fec7d89af9c8e72936625e53e5aac6f8e5c204a7c651c145edadd53f5905a"
+      "sha256": "4b6fec7d89af9c8e72936625e53e5aac6f8e5c204a7c651c145edadd53f5905a",
+      "numericId": 1247
     },
     {
       "id": "orion-panel",
@@ -6088,7 +6335,8 @@
       "uvCoverage": "partial",
       "file": "models/orion-panel/orion-panel-0.1.0.glb",
       "sizeBytes": 1025260,
-      "sha256": "5e888ff650ce48ab10df5aec1375f52197257d92dc8d02088823a23290129d4e"
+      "sha256": "5e888ff650ce48ab10df5aec1375f52197257d92dc8d02088823a23290129d4e",
+      "numericId": 1248
     }
   ]
 }

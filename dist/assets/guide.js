@@ -158,9 +158,9 @@ console.log(results)`,
    ],
    [
      "listModels({ category, query })",
-     "Both filters are optional. Category matches an exact ID. Query searches names, IDs and descriptions without regard to case.",
+     "Both filters are optional. Category matches an exact ID. Query searches names, IDs and descriptions without regard to case. Numeric queries match the permanent numericId exactly.",
    ],
-   ["getModel(id)", "Returns a record or null for an unknown ID."],
+   ["getModel(id)", "Returns a record by existing slug or permanent numeric ID (number or numeric string), or null."],
    [
      "getModelUrl(id, baseUrl)",
      "Resolves the file against an absolute base URL ending in /. Returns null for an unknown ID.",
