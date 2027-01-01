@@ -1,6 +1,6 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.9 lists 240 preview artworks and 23 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.9.tgz` and run `npm install ./atlasforge-3d-0.2.9.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.3.0 lists 248 preview artworks and 23 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.3.0.tgz` and run `npm install ./atlasforge-3d-0.3.0.tgz`.
 
 ## Registry website
 The web interface provides a documentation sidebar, direct versioned Worker tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
@@ -77,3 +77,6 @@ Use `listModels({ category: "frigates" })` for the six new exterior studies. The
 Open a carrier and select Propellers for the stern view, Spin props for motion, Dusk for reduced exposure, or Launch jet to follow one aircraft. Reduced motion keeps the wide angle. The downloadable models include the light meshes and animation clips. The follow camera and exposure controls belong to the registry viewer.
 
 All 22 vessels have independent screw animations in Cruise and Spin props. Run `python -B tools/fleet/test.py` for clip and hash checks. Use `blender -t 2 -b --python-exit-code 1 -P tools/fleet/check_screws.py -- --all-levels` to sample each blade sweep at 15 angles against nearby static surfaces. This checks the exterior artwork, excluding hub connections. It does not simulate engine performance or hydrodynamics.
+
+## Domain navigation and vehicle artwork
+The five navigation groups in `dist/assets/domains.js` preserve all 23 SDK category IDs. Use `#domain/sea` for all vessel types, or `#domain/defense` for the launchers, displays and radar collection. Run `python -B tools/fleet/ground.py` to regenerate the eight fictional vehicles and their variants. The WebGL viewer exposes the clips included in each GLB. Software preview is static. Run `node tools/test-ground.cjs` with Playwright and CHROMIUM set to a local executable against port 8822.

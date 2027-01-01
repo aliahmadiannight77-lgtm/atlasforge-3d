@@ -1,0 +1,307 @@
+/* AtlasForge library */
+:root {
+  --shadow: 0 2px 3px #0e284705, 0 9px 26px #112c5009;
+}
+header {
+  backdrop-filter: blur(24px);
+  background: color-mix(in srgb, var(--bg) 91%, transparent);
+}
+#sidebar {
+  background: var(--bg);
+}
+body:not(.inStudio) main {
+  background: color-mix(in srgb, var(--soft) 68%, var(--bg));
+  min-height: 100vh;
+}
+#links summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 10px;
+  font-weight: 600;
+  border-radius: 10px;
+  color: var(--ink);
+}
+#links summary::-webkit-details-marker {
+  display: none;
+}
+#links summary svg:last-child {
+  width: 15px;
+  transition: transform 0.2s;
+}
+#links details[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+#links details[open] summary,
+#links summary:hover {
+  background: var(--soft);
+  color: var(--blue);
+}
+#links details > div {
+  border-left: 1px solid var(--line);
+  margin: 4px 0 8px 19px;
+  padding-left: 7px;
+}
+#links details a {
+  font-size: 13px;
+  min-height: 40px;
+  padding: 8px;
+  gap: 5px;
+}
+#links details a svg {
+  display: none;
+}
+#links a[aria-current] {
+  box-shadow: inset 3px 0 var(--blue);
+}
+#links h3 {
+  margin-top: 20px;
+}
+#hero {
+  color: white;
+  background:
+    radial-gradient(ellipse 37% 96% at 79% 45%, #11759a95, transparent 78%),
+    linear-gradient(112deg, #080f22 10%, #0c2146 62%, #073257);
+  border: 1px solid #204465;
+  border-radius: 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px #05172f17;
+}
+#hero:before {
+  background-image: radial-gradient(#98e7ff73 0.8px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(90deg, transparent 12%, black);
+}
+#hero h1 {
+  font-size: clamp(34px, 3.9vw, 68px);
+  font-weight: 720;
+  letter-spacing: -0.055em;
+}
+#hero h1 span {
+  color: #70e9ff;
+}
+#hero p {
+  color: #cee0f6;
+  font-size: clamp(15px, 1.15vw, 19px);
+}
+#inventory {
+  color: #8ee7fc;
+  font: 600 12px var(--mono);
+  letter-spacing: 0.04em;
+  margin-top: 16px;
+  white-space: pre-wrap;
+}
+#version,
+#motion,
+#hero .btn {
+  background: #ffffff0f;
+  color: white;
+  border-color: #ffffff42;
+  backdrop-filter: blur(12px);
+}
+#hero .primary {
+  color: #06253a;
+  background: #71e7fa;
+  border-color: #9fedfc;
+  font-weight: 700;
+}
+#hero .btn:hover,
+#motion:hover,
+#version:hover {
+  background: white;
+  color: #09253f;
+}
+#prismViewport {
+  filter: drop-shadow(0 18px 16px #04142caa) drop-shadow(0 0 32px #46dfff55);
+}
+#hero .orbits {
+  color: #75e3ff;
+  opacity: 0.85;
+}
+#prismStage:before,
+#prismStage:after {
+  content: "";
+  position: absolute;
+  width: min(73%, 32vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #84dfff47;
+  pointer-events: none;
+}
+#prismStage:after {
+  width: min(87%, 38vh);
+  border-style: dashed;
+}
+.domainTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 22px;
+}
+.domainTabs a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--bg);
+  padding: 8px 12px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+#hero:not([hidden]) + #page .domainTabs a {
+  flex: 1 0 auto;
+  min-height: 54px;
+}
+.domainTabs a svg {
+  color: var(--blue);
+  width: 18px;
+}
+.domainTabs span {
+  color: var(--sub);
+  font: 12px var(--mono);
+  margin-left: auto;
+}
+.domainTabs a:is(:hover, [aria-current]) {
+  border-color: var(--blue);
+  background: var(--tint);
+  color: var(--blue);
+}
+#page article,
+.panel,
+.viewer {
+  background: var(--bg);
+}
+#cards.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+  gap: 16px;
+}
+#cards.grid .preview {
+  height: clamp(202px, 15vw, 285px);
+  overflow: hidden;
+}
+#cards.grid .stage {
+  inset: 14px 0 0;
+}
+#cards.grid .caption {
+  padding: 13px;
+  gap: 6px;
+}
+.animatedMark {
+  position: absolute;
+  bottom: 10px;
+  left: 11px;
+  background: #e8fbf6;
+  color: #076653;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 5px 9px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.animatedMark svg {
+  width: 12px;
+  height: 12px;
+}
+.list .animatedMark {
+  display: none;
+}
+.viewer .fleetControls {
+  gap: 8px;
+  background: var(--soft);
+  padding: 12px;
+}
+.fleetControls button[aria-pressed="true"] {
+  background: #1752c8;
+  color: white;
+  border-color: #1752c8;
+}
+@media (max-width: 700px) {
+  #hero h1 {
+    font-size: clamp(27px, 7.3vw, 39px);
+    max-width: 60%;
+  }
+  #hero h1 span {
+    display: block;
+  }
+  #hero p {
+    font-size: 14px;
+  }
+  #inventory {
+    font-size: 11px;
+  }
+  #hero .actions .btn {
+    padding: 0 10px;
+    flex: auto;
+    justify-content: center;
+  }
+  .domainTabs {
+    gap: 6px;
+  }
+  .domainTabs a {
+    font-size: 12px;
+    gap: 5px;
+    padding: 6px 9px;
+    flex: 1 0 auto;
+  }
+  #hero:not([hidden]) + #page .domainTabs a {
+    min-height: 44px;
+  }
+  #cards.grid .preview {
+    height: 220px;
+  }
+  #links details a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 370px) {
+  #hero h1 {
+    font-size: 24px;
+  }
+  #hero .actions .btn {
+    padding: 0 6px;
+  }
+  #inventory {
+    font-size: 10px;
+  }
+}
+.optionDomain {
+  display: block;
+  font: 600 10px var(--mono);
+  color: var(--sub);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 4px;
+  text-align: left;
+}
+.fleetControls:has([data-transport]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fleetControls [data-transport] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: transparent;
+}
+.fleetControls [data-transport]:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 600px) {
+  .fleetControls:has([data-transport]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 7px;
+  }
+  .viewer:has([data-transport]):not(:fullscreen) {
+    height: 555px;
+  }
+}

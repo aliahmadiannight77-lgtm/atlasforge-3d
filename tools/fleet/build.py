@@ -19,7 +19,7 @@ def compact(o):
 
 catalog = read("dist/catalog.json")
 variants = read("dist/variants/index.json")
-catalog["version"] = "0.2.9"
+# Keep the registry version selected by the release build.
 naval = next(c for c in catalog["categories"] if c["id"] == "naval")
 naval.update(
     name="Aircraft carriers", description="Flight decks and carrier aviation studies."

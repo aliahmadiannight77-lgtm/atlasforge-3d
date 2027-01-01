@@ -1,3 +1,4 @@
+import { domains, parentOf, options } from "./domains.js";
 import { installPickers } from "./picker.js";
 installPickers();
 import { haptics, collection } from "./collection.js";
@@ -102,7 +103,10 @@ const types = {
   aircraft: "plane",
   naval: "ship",
   frigates: "ship",
-  destroyers: "ship", cruisers: "ship", "drone-carriers": "ship", "support-ships": "ship",
+  destroyers: "ship",
+  cruisers: "ship",
+  "drone-carriers": "ship",
+  "support-ships": "ship",
   armor: "shield",
   vehicles: "truck",
   facilities: "building",
@@ -149,7 +153,23 @@ function boot({ version, models, categories }) {
     ["api", "API reference", "code"],
     ["changelog", "Changelog", "history", "v" + version],
   ];
-  const items = [...general, ...workspace, ...groups, ...dev];
+  const families = domains.map((d) => [
+    d.path,
+    d.name,
+    d.icon,
+    d.ids.reduce((a, id) => a + count(id), 0),
+  ]);
+  const items = [...general, ...workspace, ...families, ...groups, ...dev];
+  const familyNav = () =>
+    domains
+      .map(
+        (d, i) =>
+          `<details data-domain="${d.id}"><summary>${icon(d.icon)}${d.name}<small>${families[i][3]}</small>${icon("chevron")}</summary><div>${nav([[d.path, "All " + d.name, d.icon], ...d.ids.map((id) => groups.find((g) => g[0] === "models/" + id))])}</div></details>`,
+      )
+      .join("");
+  const tabs = (rows) =>
+    `<nav class="domainTabs" aria-label="Browse collections">${rows.map(([path, name, key, num]) => `<a href="#${path}" ${current === path ? 'aria-current="page"' : ""}>${icon(key)}${name}<span>${num}</span></a>`).join("")}</nav>`;
+  let family;
   const nav = (rows) =>
     rows
       .map(
@@ -158,9 +178,11 @@ function boot({ version, models, categories }) {
       )
       .join("");
   $("#links").innerHTML =
-    `<h3>Registry</h3>${nav(general)}<h3>Simulation</h3>${nav(workspace)}<h3>Collections</h3>${nav(groups)}<h3>Developers</h3>${nav(dev)}<a href="fx/">${icon("download")}Visual effects<small>NEW</small></a>`;
+    `<h3>Registry</h3>${nav(general)}<h3>Simulation</h3>${nav(workspace)}<h3>Collections</h3>${familyNav()}<h3>Developers</h3>${nav(dev)}<a href="fx/">${icon("download")}Visual effects<small>NEW</small></a>`;
   $("#foot").innerHTML =
     `<a href="catalog.json" download>${icon("download")}Catalog JSON</a><div class="row"><b class="dot"></b>${models.length} models · ${categories.length} collections</div>`;
+  $("#inventory").textContent =
+    models.length + " models  /  " + categories.length + " collections";
   $("#version").innerHTML =
     `<b class="dot"></b> SDK v${version} ${icon("chevron")}`;
   const palette = [
@@ -243,19 +265,53 @@ function boot({ version, models, categories }) {
     observer?.disconnect();
     let list = models.filter(
       (m) =>
+        (!family || family.ids.includes(m.category)) &&
         (!category || m.category === category) &&
         matches(
-          [m.name, m.description, m.id, m.category, m.license, "GLB"].join(" "),
+          [
+            m.name,
+            m.description,
+            m.id,
+            m.category,
+            group(m.category).name,
+            parentOf(m.category)?.name,
+            m.license,
+            "GLB",
+          ].join(" "),
           query,
         ),
     );
     if (current === "home")
-      list = categories
-        .map((c) => list.find((m) => m.category === c.id))
+      list = [
+        "launch-props",
+        "mobile-radar",
+        "naval",
+        "aircraft",
+        "armor",
+        ...domains
+          .flatMap((d) => d.ids)
+          .filter(
+            (id) =>
+              ![
+                "launch-props",
+                "mobile-radar",
+                "naval",
+                "aircraft",
+                "armor",
+              ].includes(id),
+          ),
+      ]
+        .map(
+          (id) =>
+            list.find((m) => m.category === id && m.motion) ||
+            list.find((m) => m.category === id),
+        )
         .filter(Boolean);
-    if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
-    else if (sort === "size") list.sort((a, b) => a.sizeBytes - b.sizeBytes);
-    else list.reverse();
+    if (current !== "home") {
+      if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+      else if (sort === "size") list.sort((a, b) => a.sizeBytes - b.sizeBytes);
+      else list.reverse();
+    }
     if ($("#total")) $("#total").textContent = list.length;
     const grid = $("#cards");
     grid.className = layout;
@@ -264,7 +320,7 @@ function boot({ version, models, categories }) {
         .map(
           (
             m,
-          ) => `<article><a class="preview" href="#${address(m)}" data-id="${m.id}" aria-label="Inspect ${m.name}"><div class="stage" inert></div><span class="tag">${icon(types[m.category])}${group(m.category).name}</span>${icon("expand")}</a>
+          ) => `<article><a class="preview" href="#${address(m)}" data-id="${m.id}" aria-label="Inspect ${m.name}"><div class="stage" inert></div><span class="tag">${icon(types[m.category])}${group(m.category).name}</span>${m.motion || m.fleet ? '<span class="animatedMark">' + icon("play") + " Motion</span>" : ""}${icon("expand")}</a>
  <div class="caption"><div><a href="#${address(m)}">${m.name}</a>${current === "home" ? `<small><a class="link" href="#models/${m.category}">See collection · ${count(m.category)}</a></small>` : `<small>GLB <em>·</em> ${mb(m)} <em>·</em> ${m.license}</small>`}</div>${store.heart(m)}<a class="btn" download href="${m.file}" aria-label="Download ${m.name}">${icon("download")}</a></div></article>`,
         )
         .join("") ||
@@ -305,7 +361,19 @@ function boot({ version, models, categories }) {
       Meshes: m.meshCount,
       Materials: m.materialCount,
       Textures: m.textureCount,
-      ...(m.visualDimensionsMeters ? (m.visualDimensionsMeters.width != null ? { "Art width (approx.)": m.visualDimensionsMeters.width + " m", "Art depth (approx.)": m.visualDimensionsMeters.depth + " m", "Art height (approx.)": m.visualDimensionsMeters.height + " m" } : { "Art length (approx.)": m.visualDimensionsMeters.length + " m", "Art width (approx.)": m.visualDimensionsMeters.span + " m", "Art height (approx.)": m.visualDimensionsMeters.height + " m" }) : {}),
+      ...(m.visualDimensionsMeters
+        ? m.visualDimensionsMeters.width != null
+          ? {
+              "Art width (approx.)": m.visualDimensionsMeters.width + " m",
+              "Art depth (approx.)": m.visualDimensionsMeters.depth + " m",
+              "Art height (approx.)": m.visualDimensionsMeters.height + " m",
+            }
+          : {
+              "Art length (approx.)": m.visualDimensionsMeters.length + " m",
+              "Art width (approx.)": m.visualDimensionsMeters.span + " m",
+              "Art height (approx.)": m.visualDimensionsMeters.height + " m",
+            }
+        : {}),
       "UV mapped":
         m.uvCoverage === "partial" ? "Partial" : m.uvMapped ? "Yes" : "No",
     };
@@ -324,7 +392,9 @@ function boot({ version, models, categories }) {
     if (m.id === "f35-visual")
       quality.querySelector('[value="detail"]').remove();
     if (m.staticExhibit) {
-      quality.querySelectorAll("option:not([value=original])").forEach(option => option.remove());
+      quality
+        .querySelectorAll("option:not([value=original])")
+        .forEach((option) => option.remove());
       quality.disabled = true;
     }
     quality.value = mode;
@@ -341,10 +411,12 @@ function boot({ version, models, categories }) {
         $("#quality").focus({ preventScroll: true });
       } catch {
         if (m.staticExhibit) {
-      quality.querySelectorAll("option:not([value=original])").forEach(option => option.remove());
-      quality.disabled = true;
-    }
-    quality.value = mode;
+          quality
+            .querySelectorAll("option:not([value=original])")
+            .forEach((option) => option.remove());
+          quality.disabled = true;
+        }
+        quality.value = mode;
         quality.disabled = false;
         quality.parentElement.querySelector("#qualityMsg").textContent =
           "Quality unavailable. Try again.";
@@ -368,13 +440,17 @@ function boot({ version, models, categories }) {
     category = current.startsWith("models/")
       ? group(current.slice(7))?.id
       : null;
+    family = domains.find((d) => d.path === current);
+    const active = family || parentOf(m?.category || category);
+    for (const el of all("#links details"))
+      el.open = el.dataset.domain === active?.id;
     const home = current === "home",
-      lib = current === "library" || category,
+      lib = current === "library" || category || family,
       title = m?.name || info?.[1] || "Page unavailable";
     $("#hero").hidden = !home;
     document.title = title + " · AtlasForge 3D";
     $("#crumb").innerHTML =
-      `<a href="#home">Registry</a>${icon("chevron")}${m ? `<a href="#models/${m.category}">${group(m.category).name}</a>${icon("chevron")}` : ""}<strong>${title}</strong>`;
+      `<a href="#home">Registry</a>${icon("chevron")}${active && !family ? `<a href="#${active.path}">${active.name}</a>${icon("chevron")}` : ""}${m ? `<a href="#models/${m.category}">${group(m.category).name}</a>${icon("chevron")}` : ""}<strong>${title}</strong>`;
     all("#links a").forEach((a) => {
       if (a.hash.slice(1) === (m ? "models/" + m.category : current))
         a.setAttribute("aria-current", "page");
@@ -382,11 +458,19 @@ function boot({ version, models, categories }) {
     });
     if (home || lib) {
       if (home) query = "";
-      page.innerHTML = `<div class="heading"><${home ? "h2" : "h1"}>${home ? "Featured collections" : title} <span id="total" aria-live="polite"></span></${home ? "h2" : "h1"}>
+      const chips = active
+        ? [
+            families[domains.indexOf(active)],
+            ...active.ids.map((id) =>
+              groups.find((g) => g[0] === "models/" + id),
+            ),
+          ]
+        : families;
+      page.innerHTML = `${home ? tabs(chips) : ""}<div class="heading"><${home ? "h2" : "h1"}>${home ? "Featured collections" : title} <span id="total" aria-live="polite"></span></${home ? "h2" : "h1"}>
  ${home ? `<a class="link" href="#library">View all ${icon("arrow")}</a>` : category === "airlift" ? `<a class="btn" href="airlift/">Scale comparison</a>` : ""}</div>
  ${
    lib
-     ? `<div class="filters"><label>${icon("search")}<input type="search" id="find" aria-label="Search models" placeholder="Search models…"></label><select id="category" aria-label="Collection">${[library, ...groups].map(([path, name]) => `<option value="${path}">${name}</option>`).join("")}</select>
+     ? `${tabs(chips)}<div class="filters"><label>${icon("search")}<input type="search" id="find" aria-label="Search models" placeholder="Search models…"></label><select id="category" aria-label="Collection"><option value="library">All models</option>${options(categories, "models/")}</select>
  <select id="sort" aria-label="Sort models"><option value="recent">Newest first</option><option value="name">Name A–Z</option><option value="size">Smallest first</option></select><div class="switch">${["grid", "list"].map((k) => button(k, k + " view", `data-layout="${k}" aria-pressed="${layout === k}"`)).join("")}</div></div>`
      : ""
  }
@@ -413,7 +497,14 @@ function boot({ version, models, categories }) {
       import("./studio.js")
         .then(({ studio }) => {
           if (ticket === visit)
-            releaseStudio = studio(page, models, requested, read, save);
+            releaseStudio = studio(
+              page,
+              models,
+              requested,
+              read,
+              save,
+              categories,
+            );
         })
         .catch((err) => {
           console.error(err);

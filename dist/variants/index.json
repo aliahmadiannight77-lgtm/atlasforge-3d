@@ -2254,5 +2254,197 @@
       "sizeBytes": 4048976,
       "sha256": "e15df164f70f50ed72bc5d5888c72da2cc7fa06e8672bab09ab2837ff0546ee6"
     }
+  },
+  "ridge-8": {
+    "lite": {
+      "triangles": 8376,
+      "meshCount": 7,
+      "materialCount": 28,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/ridge-8.glb",
+      "sizeBytes": 606580,
+      "sha256": "b791581cb569423d4646440f2448feb090b0dff50bb514534d47078b9869f096"
+    },
+    "detail": {
+      "triangles": 23116,
+      "meshCount": 7,
+      "materialCount": 29,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/ridge-8.glb",
+      "sizeBytes": 1681932,
+      "sha256": "fa2764f1682e2b81efcb77919e2f49cdee08f4a474717269760ad59783f4c03e"
+    }
+  },
+  "ember-6": {
+    "lite": {
+      "triangles": 12200,
+      "meshCount": 6,
+      "materialCount": 28,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/ember-6.glb",
+      "sizeBytes": 811368,
+      "sha256": "3b885394a080dfd37cbc577a1e9e107aef671ffcf53d818950812df22011ffad"
+    },
+    "detail": {
+      "triangles": 27308,
+      "meshCount": 6,
+      "materialCount": 29,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/ember-6.glb",
+      "sizeBytes": 1909316,
+      "sha256": "6c9e7f06f8d7679dd40977443dc60360a1122b06a32ae2b285c6db04c4abcdd5"
+    }
+  },
+  "granite-10": {
+    "lite": {
+      "triangles": 9188,
+      "meshCount": 8,
+      "materialCount": 28,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/granite-10.glb",
+      "sizeBytes": 663524,
+      "sha256": "a7b4582a293e1bf53b57cb9f1cd441b8c18bb12b41021a20151c9cf9f84a4721"
+    },
+    "detail": {
+      "triangles": 25416,
+      "meshCount": 8,
+      "materialCount": 29,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/granite-10.glb",
+      "sizeBytes": 1842332,
+      "sha256": "7815d6e9597a49ab43e7812f64e5292ab3e044a158e65043d0905aecfacd2228"
+    }
+  },
+  "aegis-field": {
+    "lite": {
+      "triangles": 13940,
+      "meshCount": 8,
+      "materialCount": 26,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/aegis-field.glb",
+      "sizeBytes": 1399484,
+      "sha256": "224c85d65f957f5262b1cf7d3a586804083e060e85035746c0400ed5557c01d3"
+    },
+    "detail": {
+      "triangles": 28712,
+      "meshCount": 8,
+      "materialCount": 27,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/aegis-field.glb",
+      "sizeBytes": 2662372,
+      "sha256": "39148b306bdd4ea3fee115be1f7bc8f4364d0dd4affde4029a083731431dd456"
+    }
+  },
+  "citadel-sky": {
+    "lite": {
+      "triangles": 8632,
+      "meshCount": 7,
+      "materialCount": 27,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/citadel-sky.glb",
+      "sizeBytes": 859376,
+      "sha256": "9921a7742d7e4f0c89f26d79dc2c80c969478177572940f84c9752edc45b7727"
+    },
+    "detail": {
+      "triangles": 22060,
+      "meshCount": 7,
+      "materialCount": 28,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/citadel-sky.glb",
+      "sizeBytes": 1989812,
+      "sha256": "4bcc16f94462b2ae912071839f2d92056cce74b3a626e60ace33892deac13856"
+    }
+  },
+  "halo-array": {
+    "lite": {
+      "triangles": 3480,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/halo-array.glb",
+      "sizeBytes": 398204,
+      "sha256": "c46980ce2aaf1a9dc6180e2b016db88132415ef576877b304fc057f2c5a21a19"
+    },
+    "detail": {
+      "triangles": 6612,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/halo-array.glb",
+      "sizeBytes": 996672,
+      "sha256": "8de72b51a51489093586b123ee24d437394b18ef003a1bbfe17cf81d3b7432c3"
+    }
+  },
+  "beacon-arc": {
+    "lite": {
+      "triangles": 3432,
+      "meshCount": 6,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/beacon-arc.glb",
+      "sizeBytes": 402144,
+      "sha256": "73e36a904a82acc27e30ae693b4cc6740b43bc34e8cc481d5a1abfecb6e41512"
+    },
+    "detail": {
+      "triangles": 7572,
+      "meshCount": 6,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/beacon-arc.glb",
+      "sizeBytes": 1090556,
+      "sha256": "2c23115bdd9bdad322e00242c489fa224aa3da8177b9dd91f683972685867d31"
+    }
+  },
+  "orion-panel": {
+    "lite": {
+      "triangles": 3856,
+      "meshCount": 6,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/orion-panel.glb",
+      "sizeBytes": 441812,
+      "sha256": "a95bb57dd4ae93fee7beec09c7c041a1063151e3c367b2591e5a75398b89f57c"
+    },
+    "detail": {
+      "triangles": 7996,
+      "meshCount": 6,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/orion-panel.glb",
+      "sizeBytes": 1130224,
+      "sha256": "6f5430e04e128e9b220c6baf258d241da4be327be40da53002e5774e9f307313"
+    }
   }
 }

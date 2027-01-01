@@ -1,6 +1,6 @@
 """Small flat-shaded mesh builder. Y up, bow towards -Z. Coordinates are art units."""
 
-from finish import aircraft, texture
+from finish import aircraft, texture, catalog_mesh
 from collections import defaultdict
 from math import pi, sin, cos
 import numpy as np
@@ -28,7 +28,9 @@ palette = dict(
 
 class Model:
     def __init__(self, quality):
+        self.compact = False
         self.airframes = {}
+        self.displays = {}
         self.headings = {}
         self.q = quality
         self.parts = defaultdict(lambda: defaultdict(list))
@@ -80,7 +82,7 @@ class Model:
             ],
         )
 
-    def glb(self, action):
+    def glb(self, action, animate=None):
         data = bytearray()
         g = dict(
             asset=dict(version="2.0", generator="AtlasForge Fleet"),
@@ -148,6 +150,15 @@ class Model:
                         )
                     )
                 tri += len(verts) // 3
+                indices = np.arange(len(verts))
+                if self.compact:
+                    # The UV projection depends only on position and face normal.
+                    packed, indices = np.unique(
+                        np.hstack((verts, vn)).astype("<f4"),
+                        axis=0,
+                        return_inverse=True,
+                    )
+                    verts, vn = packed[:, :3], packed[:, 3:]
                 attr = dict(
                     POSITION=add(verts, "VEC3", 34962), NORMAL=add(vn, "VEC3", 34962)
                 )
@@ -167,7 +178,7 @@ class Model:
                 pr.append(
                     dict(
                         attributes=attr,
-                        indices=add(np.arange(len(verts)), "INDEX", 34963),
+                        indices=add(indices.reshape(-1), "INDEX", 34963),
                         material=mats[m],
                     )
                 )
@@ -175,6 +186,19 @@ class Model:
             g["scenes"][0]["nodes"].append(ids[name])
             g["meshes"].append(dict(name=name, primitives=pr))
             g["nodes"].append(dict(mesh=ids[name], name=name, translation=pos))
+        for name, (source, pos, size) in self.displays.items():
+            groups, count = catalog_mesh(g, data, source)
+            (primitives,) = groups.values()
+            tri += count
+            ids[name] = len(g["nodes"])
+            self.origins[name] = pos
+            g["scenes"][0]["nodes"].append(ids[name])
+            g["nodes"].append(
+                dict(
+                    mesh=len(g["meshes"]), name=name, translation=pos, scale=[size] * 3
+                )
+            )
+            g["meshes"].append(dict(name=source, primitives=primitives))
         if self.airframes:
             for kind, spots in self.airframes.items():
                 tri += aircraft(g, data, spots, self.q, kind, self.headings)
@@ -218,74 +242,84 @@ class Model:
                 ],
             )
 
-        move = clip("Underway")
-        motor = clip("Propellers")
-        for name in ids:
-            x, y, z = self.origins[name]
-            move(
-                name,
-                "translation",
-                [0, 2, 4, 6, 8],
-                [
-                    [x, y + b, z + c]
-                    for b, c in [(0, 0), (0.7, -9), (0, -14), (-0.5, -9), (0, 0)]
-                ],
-            )
-            if name.startswith("Screw"):
-                sign = -1 if x < 0 else 1
-                spin(motor, name, "z", sign, 1)
-                spin(move, name, "z", 8 * sign, 8)
-        if "Scanner" in ids:
-            spin(clip("Radar"), "Scanner", "y", 1, 3)
-        if action and action != "Jet":
-            launch = clip(action)
-            if action == "Missile":
-                x, y, z = self.origins["Exhibit"]
-                launch(
-                    "Exhibit",
+        if animate:
+            animate(clip, spin, self.origins)
+        else:
+            move = clip("Underway")
+            motor = clip("Propellers")
+            for name in ids:
+                x, y, z = self.origins[name]
+                move(
+                    name,
                     "translation",
-                    [0, 0.35, 1, 1.7, 2.2, 2.8],
+                    [0, 2, 4, 6, 8],
                     [
-                        [x, y + a, z - b]
-                        for a, b in [(0, 0), (7, 0), (24, 0), (42, 0), (55, 0), (55, 0)]
+                        [x, y + b, z + c]
+                        for b, c in [(0, 0), (0.7, -9), (0, -14), (-0.5, -9), (0, 0)]
                     ],
                 )
-                launch(
-                    "Exhibit",
-                    "scale",
-                    [0, 1.7, 2.2, 2.8],
-                    [[1] * 3, [1] * 3, [0.001] * 3, [0.001] * 3],
-                )
-            else:
-                for name in ["Exhibit", "Rotor", "Tail", "Fan"]:
-                    if name not in ids:
-                        continue
-                    x, y, z = self.origins[name]
-                    route = (
-                        [(0, 0), (1, 0), (14, -4), (27, -25), (41, -70)]
-                        if action == "Helicopter"
-                        else [(0, 0), (0, -14), (1, -65), (9, -114), (38, -164)]
+                if name.startswith("Screw"):
+                    sign = -1 if x < 0 else 1
+                    spin(motor, name, "z", sign, 1)
+                    spin(move, name, "z", 8 * sign, 8)
+            if "Scanner" in ids:
+                spin(clip("Radar"), "Scanner", "y", 1, 3)
+            if action and action != "Jet":
+                launch = clip(action)
+                if action == "Missile":
+                    x, y, z = self.origins["Exhibit"]
+                    launch(
+                        "Exhibit",
+                        "translation",
+                        [0, 0.35, 1, 1.7, 2.2, 2.8],
+                        [
+                            [x, y + a, z - b]
+                            for a, b in [
+                                (0, 0),
+                                (7, 0),
+                                (24, 0),
+                                (42, 0),
+                                (55, 0),
+                                (55, 0),
+                            ]
+                        ],
                     )
                     launch(
-                        name,
-                        "translation",
-                        [0, 1, 2.3, 3.2, 4.5],
-                        [[x, y + a, z + b] for a, b in route],
+                        "Exhibit",
+                        "scale",
+                        [0, 1.7, 2.2, 2.8],
+                        [[1] * 3, [1] * 3, [0.001] * 3, [0.001] * 3],
                     )
-                    # Quaternion composition with the +90 degree deck alignment.
-                    if name in ("Rotor", "Tail", "Fan"):
-                        times = np.linspace(0, 4.5, 97)
-                        values = []
-                        for angle in np.linspace(0, 18 * pi, len(times)):
-                            u, v = sin(angle) * 2**-0.5, cos(angle) * 2**-0.5
-                            values.append(
-                                {
-                                    "Rotor": [0, v + u, 0, v - u],
-                                    "Tail": [u, v, u, v],
-                                    "Fan": [u, v, -u, v],
-                                }[name]
-                            )
-                        launch(name, "rotation", times, values)
+                else:
+                    for name in ["Exhibit", "Rotor", "Tail", "Fan"]:
+                        if name not in ids:
+                            continue
+                        x, y, z = self.origins[name]
+                        route = (
+                            [(0, 0), (1, 0), (14, -4), (27, -25), (41, -70)]
+                            if action == "Helicopter"
+                            else [(0, 0), (0, -14), (1, -65), (9, -114), (38, -164)]
+                        )
+                        launch(
+                            name,
+                            "translation",
+                            [0, 1, 2.3, 3.2, 4.5],
+                            [[x, y + a, z + b] for a, b in route],
+                        )
+                        # Quaternion composition with the +90 degree deck alignment.
+                        if name in ("Rotor", "Tail", "Fan"):
+                            times = np.linspace(0, 4.5, 97)
+                            values = []
+                            for angle in np.linspace(0, 18 * pi, len(times)):
+                                u, v = sin(angle) * 2**-0.5, cos(angle) * 2**-0.5
+                                values.append(
+                                    {
+                                        "Rotor": [0, v + u, 0, v - u],
+                                        "Tail": [u, v, u, v],
+                                        "Fan": [u, v, -u, v],
+                                    }[name]
+                                )
+                            launch(name, "rotation", times, values)
         g["buffers"] = [dict(byteLength=len(data))]
         j = json.dumps(g, separators=(",", ":"), allow_nan=False).encode()
         j += b" " * (-len(j) % 4)

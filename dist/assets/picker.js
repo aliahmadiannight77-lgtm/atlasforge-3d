@@ -75,6 +75,12 @@ export function installPickers() {
       b.setAttribute("aria-pressed", opt.selected);
       const span = document.createElement("span");
       span.textContent = opt.label;
+      if (opt.parentElement.tagName === "OPTGROUP") {
+        const prefix = document.createElement("small");
+        prefix.textContent = opt.parentElement.label;
+        prefix.className = "optionDomain";
+        span.prepend(prefix);
+      }
       b.append(span);
       if (opt.selected) b.insertAdjacentHTML("beforeend", icon("check"));
       b.onclick = () => {

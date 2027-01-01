@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "Explore by domain",
+          "Browse 23 collections in five groups. Eight new vehicle models include drive, launch, lift or radar animations in the WebGL viewer.",
+        ],
+        [
+          "0.2.9",
           "Carrier lighting and motion",
           "Animated propellers on all 22 vessels, five upgraded carrier sterns, luminous deck markers and a camera that follows a single aircraft from parking through climb.",
         ],

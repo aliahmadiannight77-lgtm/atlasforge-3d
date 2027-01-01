@@ -1,11 +1,11 @@
-# AtlasForge 3D SDK v0.2.9
+# AtlasForge 3D SDK v0.3.0
 
-A lightweight index of original, visual-only game assets. The catalog includes 240 artworks across 23 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
+A lightweight index of original, visual-only game assets. The catalog includes 248 artworks across 23 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
 
 Install from the direct package archive:
 
 ```bash
-npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.2.9.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.3.0.tgz
 ```
 
 ```js

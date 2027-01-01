@@ -61,9 +61,43 @@ def aircraft(g, data, spots, q, key, headings):
         path = "variants/" + ("lite" if q == 1 else "detail") + "/" + key + ".glb"
     if key in ("fa18", "su27", "rafale") and q != 1:
         path = f"models/{key}/{key}.glb"
+    groups, tri = catalog_mesh(g, data, path)
+    lateral = key in ("osprey", "swift")
+    size = {"osprey": 1.18, "swift": 0.49, "mig29": 1.15}.get(key, 1.08)
+    if not lateral:
+        size = 0.755
+    if "Rescue" in spots:
+        size = 0.78
+    for (kind, (dx, dy, dz)), pr in groups.items():
+        for name, (x, y, z) in spots.items():
+            ident = (
+                name if kind == "Body" else kind if name == "Exhibit" else name + kind
+            )
+            pos = (
+                (x + size * dz, y + size * dy, z - size * dx) if lateral else (x, y, z)
+            )
+            node = dict(
+                mesh=len(g["meshes"]), name=ident, translation=pos, scale=[size] * 3
+            )
+            if lateral:
+                node["rotation"] = [0, 2**-0.5, 0, 2**-0.5]
+            elif name in headings:
+                half = headings[name] / 2
+                node["rotation"] = [0, sin(half), 0, cos(half)]
+            g["scenes"][0]["nodes"].append(len(g["nodes"]))
+            g["nodes"].append(node)
+        g["meshes"].append(dict(name=key + "_" + kind, primitives=pr))
+    return len(spots) * tri
+
+
+def catalog_mesh(g, data, path):
+    """Embed catalog primitives with their existing normals, UVs and materials."""
     buf = Path("dist", path).read_bytes()
     n = struct.unpack_from("<I", buf, 12)[0]
     j = json.loads(buf[20 : 20 + n])
+    for extension in j.get("extensionsUsed", []):
+        if extension not in g.setdefault("extensionsUsed", []):
+            g["extensionsUsed"].append(extension)
     offsets = {
         key: len(g.setdefault(key, []))
         for key in ("bufferViews", "accessors", "images", "textures", "materials")
@@ -139,29 +173,4 @@ def aircraft(g, data, spots, q, key, headings):
                 dict(buffer=0, byteOffset=len(data), byteLength=len(tex), target=34962)
             )
             data.extend(tex)
-    lateral = key in ("osprey", "swift")
-    size = {"osprey": 1.18, "swift": 0.49, "mig29": 1.15}.get(key, 1.08)
-    if not lateral:
-        size = 0.755
-    if "Rescue" in spots:
-        size = 0.78
-    for (kind, (dx, dy, dz)), pr in groups.items():
-        for name, (x, y, z) in spots.items():
-            ident = (
-                name if kind == "Body" else kind if name == "Exhibit" else name + kind
-            )
-            pos = (
-                (x + size * dz, y + size * dy, z - size * dx) if lateral else (x, y, z)
-            )
-            node = dict(
-                mesh=len(g["meshes"]), name=ident, translation=pos, scale=[size] * 3
-            )
-            if lateral:
-                node["rotation"] = [0, 2**-0.5, 0, 2**-0.5]
-            elif name in headings:
-                half = headings[name] / 2
-                node["rotation"] = [0, sin(half), 0, cos(half)]
-            g["scenes"][0]["nodes"].append(len(g["nodes"]))
-            g["nodes"].append(node)
-        g["meshes"].append(dict(name=key + "_" + kind, primitives=pr))
-    return len(spots) * tri
+    return groups, tri

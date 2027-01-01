@@ -1,3 +1,4 @@
+import {options as domainOptions, parentOf} from "./domains.js";
 import { isVessel } from "./fleet.js";
 import { extent } from "./region.js";
 import { arcade, attachment, soundEffects } from "./arcade.js";
@@ -63,7 +64,7 @@ function camo() {
   tex.colorSpace = T.SRGBColorSpace;
   return tex;
 }
-export function studio(page, models, requested, read, save) {
+export function studio(page, models, requested, read, save,categories=[]) {
   const byId = (id) => models.find((m) => m.id === id);
   const one = byId(requested);
   page.innerHTML = `<div class="workline"><div class="studioHeading"><h1>Open world</h1>
@@ -118,7 +119,7 @@ export function studio(page, models, requested, read, save) {
  <div class="row"><button class="btn" id="stamp">Place marking</button><button class="btn" id="erase">Clear</button></div>
  <div class="row"><button class="btn" id="clone">Duplicate</button><button id="remove" class="btn">Delete</button></div></div>
  <p id="nothing">Add or select a model first.</p></section>
- ${mapPanel}<section data-pane="Library"><label>Group<select id="groupFilter"><option value="">All models</option>${[...new Set(models.map((m) => m.category))].map((k) => '<option value="' + k + '">' + k.replaceAll("-", " ") + "</option>").join("")}</select></label><label><input type="search" id="filterModels" placeholder="Find a model…" aria-label="Find a model"></label>
+ ${mapPanel}<section data-pane="Library"><label>Group<select id="groupFilter"><option value="">All models</option>${domainOptions(categories)}</select></label><label><input type="search" id="filterModels" placeholder="Find a model…" aria-label="Find a model"></label>
  <div id="choices">${models.map((m) => `<button draggable="true" data-add="${m.id}">${icon("plus")}${m.name}</button>`).join("")}</div></section>
  </div></div><p class="help">Drag a model to move it. Drag empty space to orbit. Pinch or scroll to zoom. Sizes are artistic. Cutout exports a transparent background.</p>`;
   const $ = (q) => page.querySelector(q),
@@ -685,7 +686,7 @@ export function studio(page, models, requested, read, save) {
         (b) =>
           (b.hidden =
             ($("#groupFilter").value &&
-              byId(b.dataset.add).category !== $("#groupFilter").value) ||
+              byId(b.dataset.add).category !== $("#groupFilter").value && parentOf(byId(b.dataset.add).category)?.path !== $("#groupFilter").value) ||
             !b.textContent
               .toLowerCase()
               .includes($("#filterModels").value.trim().toLowerCase())),

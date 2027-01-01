@@ -11,8 +11,9 @@ function supportsGL() {
 export function mount(stage, m, interactive, ar) {
   const viewer = stage.parentElement;
   // Match each model’s forward axis in both renderers.
-  const pose =
-    m.exhibit && m.category === "aircraft"
+  const pose = m.motion
+    ? [-131, 66]
+    : m.exhibit && m.category === "aircraft"
       ? [-151, 54]
       : m.tracked
         ? [34, 71]
@@ -109,6 +110,8 @@ export function mount(stage, m, interactive, ar) {
         if (valid()) {
           controls((i) => tools.children[i].click());
           ready();
+          if (interactive && m.motion)
+            status("Static view · Animation requires WebGL 2");
         }
       } catch {
         if (!valid()) return;
@@ -180,8 +183,8 @@ export function mount(stage, m, interactive, ar) {
           ready();
           if (ar) ar.hidden = !mv.canActivateAR;
           const stop =
-            interactive && m.fleet
-              ? fleetControls(mv, viewer, status, m.id)
+            interactive && (m.fleet || m.motion)
+              ? fleetControls(mv, viewer, status, m.id, m.motion)
               : null;
           const angles = viewer.querySelector("#angles");
           if (angles) {
