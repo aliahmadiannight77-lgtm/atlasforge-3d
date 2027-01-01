@@ -375,3 +375,13 @@ dialog.picker[open] {
   background: var(--tint);
   border-color: var(--blue);
 }
+
+#angles .btn[aria-pressed="true"] {
+  color: #d6f6ff;
+  background: #142946;
+  border-color: #499ce2;
+}
+@media(max-width: 430px) {
+  #angles:not([hidden]) {left: 5px;right: 5px;gap: 3px;}
+  #angles .btn {padding: 0 6px;flex: 1;white-space: nowrap;font-size: 12px;min-height: 44px;}
+}

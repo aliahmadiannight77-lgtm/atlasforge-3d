@@ -237,7 +237,7 @@ class Model:
                 spin(move, name, "z", 8 * sign, 8)
         if "Scanner" in ids:
             spin(clip("Radar"), "Scanner", "y", 1, 3)
-        if action:
+        if action and action != "Jet":
             launch = clip(action)
             if action == "Missile":
                 x, y, z = self.origins["Exhibit"]
@@ -261,31 +261,6 @@ class Model:
                     if name not in ids:
                         continue
                     x, y, z = self.origins[name]
-                    if action == "Jet":
-                        # Taxi out, turn onto the free centre lane, then climb.
-                        runway = self.runway
-                        t = [0, 1.6, 2.4, 3.45, 4.3, 5.6]
-                        launch(
-                            name,
-                            "translation",
-                            t,
-                            [
-                                [x, y, z],
-                                [runway, y, z - 4],
-                                [runway, y, z - 10],
-                                [runway, y, -20],
-                                [runway, y + 2, -66],
-                                [runway, y + 36, -128],
-                            ],
-                        )
-                        turn = self.headings[name] / 2
-                        launch(
-                            name,
-                            "rotation",
-                            t,
-                            [[0, sin(turn), 0, cos(turn)]] * 2 + [[0, 0, 0, 1]] * 4,
-                        )
-                        continue
                     route = (
                         [(0, 0), (1, 0), (14, -4), (27, -25), (41, -70)]
                         if action == "Helicopter"

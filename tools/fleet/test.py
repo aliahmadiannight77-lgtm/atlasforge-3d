@@ -10,13 +10,19 @@ catalog = json.loads((root / "catalog.json").read_text())
 variants = json.loads((root / "variants/index.json").read_text())
 models = {m["id"]: m for m in catalog["models"] if m.get("fleet")}
 assert len(studies) == 6
-assert len(models) == 20
+assert len(models) == 22
 frigates = [
     (key, name, "frigates", width, num, "Missile")
     for key, name, width, num, _ in studies
 ]
 for key, _, category, _, _, action in (
-    specs + frigates + [("atlas-ocean-gallery", "", "naval", 0, "", "Jet")]
+    specs
+    + frigates
+    + [
+        ("reef", "", "patrol-vessels", 0, "", None),
+        ("abyss", "", "submarines", 0, "", None),
+        ("atlas-ocean-gallery", "", "naval", 0, "", "Jet"),
+    ]
 ):
     m = models[key]
     assert m["category"] == category
@@ -67,7 +73,58 @@ for key, _, category, _, _, action in (
         assert set(clips) == {"Underway", "Propellers"} | (
             {action} if action else set()
         ) | ({"Radar"} if any(n["name"] == "Scanner" for n in g["nodes"]) else set())
+        if category == "naval":
+            names = {node["name"] for node in g["nodes"]}
+            assert {"Stern fittings", "Runway lights", "FlightGear"} <= names
+            assert len([n for n in names if n.startswith("Screw")]) == (
+                2 if key in ("queen-elizabeth", "lha-america") else 4
+            )
+            assert {"Ice", "Amber", "Red", "Green"} <= {
+                m["name"] for m in g["materials"] if m.get("emissiveFactor")
+            }
+
+            def frames_for(sampler, size):
+                acc = g["accessors"][sampler["output"]]
+                view = g["bufferViews"][acc["bufferView"]]
+                start = 28 + n + view["byteOffset"]
+                return list(
+                    struct.iter_unpack(
+                        "<" + "f" * size, raw[start : start + view["byteLength"]]
+                    )
+                )
+
+            samplers = clips["Jet"]["samplers"]
+            jet = frames_for(samplers[0], 3)
+            angles = frames_for(samplers[1], 4)
+            assert len(jet) == len(angles) == 283
+            assert all(abs(sum(c * c for c in q) - 1) < 1e-5 for q in angles)
+            assert all(a[2] >= b[2] for a, b in zip(jet, jet[1:]))
+            assert jet[-1][1] - jet[0][1] > 14
+            assert max(abs(a[0] - b[0]) for a, b in zip(jet, jet[1:])) < 0.9
+            assert all(
+                sum(x * y for x, y in zip(a, b)) > 0.998
+                for a, b in zip(angles, angles[1:])
+            )
+            assert frames_for(samplers[-1], 3)[-1][1] < 0.02
+            route = json.loads((root / "assets/flight-paths.json").read_text())[key]
+            assert len(route) == len(jet[::3])
+            assert all(
+                abs(u - v) < 0.001
+                for a, b in zip(route, jet[::3])
+                for u, v in zip(a, b)
+            )
+        screws = {
+            i for i, node in enumerate(g["nodes"]) if node["name"].startswith("Screw")
+        }
+        assert screws
         for title, clip in clips.items():
+            if title in ("Propellers", "Underway"):
+                rotating = {
+                    ch["target"]["node"]
+                    for ch in clip["channels"]
+                    if ch["target"]["path"] == "rotation"
+                }
+                assert screws <= rotating, key
             targets = set()
             for c in clip["channels"]:
                 node = c["target"]["node"]
@@ -81,10 +138,11 @@ for key, _, category, _, _, action in (
                 if title == action:
                     assert name in (
                         "Exhibit",
+                        "FlightGear",
                         "Rotor",
                         "Tail",
                         "Fan",
-                    ) or name.startswith("Kestrel_13_")
+                    ) or name.startswith("Kestrel_9_")
                 sampler = clip["samplers"][c["sampler"]]
                 accessor = g["accessors"][sampler["output"]]
                 view = g["bufferViews"][accessor["bufferView"]]
@@ -103,4 +161,4 @@ for key, _, category, _, _, action in (
             if title == "Underway":
                 assert len(targets) == len(g["nodes"])
             assert targets
-print("20 vessels, 60 GLBs, category, hash, animation targets and keyframes passed")
+print("22 vessels, 66 GLBs, category, hash, animation targets and keyframes passed")

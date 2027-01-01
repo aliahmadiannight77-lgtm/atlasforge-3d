@@ -1,5 +1,5 @@
 # Fleet artwork
-Run from the repository root with Python 3, NumPy and Pillow. Use the existing Lincoln 0.5.0 and Kestrel meshes as inputs. Rebuild after any legacy asset generators.
+Run from the repository root with Python 3, NumPy and Pillow. Use the existing Lincoln 0.6.0 and Kestrel meshes as inputs. Keep the animated Lincoln variants as inputs for the refit.
 
 ```sh
 python -B tools/fleet/build.py
@@ -30,3 +30,6 @@ Public photographs viewed for exterior appearance. The Nanchang study represents
 - [IRIS Shahid Bagheri (C110-4)](https://en.wikipedia.org/wiki/IRIS_Shahid_Bagheri_(C110-4))
 
 Each new carrier uses a mixed 24-jet display with 16 starboard and eight port aircraft. The placement adapts to each deck. The mixed air wings are curated catalog showcases, not historical complements. America also carries an Osprey 09.
+
+## Carrier refit
+The carrier module adds hardware to the existing Lincoln screw pivots. For the other four carriers it builds swept propeller sections, bearings, supports and rudders in the space under the raised stern. Colour-coded lenses use glTF emissive strength with fallback emissive colours. Jet motion is sampled at 30 Hz along an eased parking turn, a brief hold, an accelerating roll, the individual deck profile and a banked climb. These are art curves in arbitrary units. The web camera interpolates one position per 100 ms from the same translation channel. The clips do not require the web camera.

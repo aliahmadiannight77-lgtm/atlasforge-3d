@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "Carrier lighting and motion",
+          "Animated propellers on all 22 vessels, five upgraded carrier sterns, luminous deck markers and a camera that follows a single aircraft from parking through climb.",
+        ],
+        [
+          "0.2.8",
           "Frigates",
           "Explore six animated frigates, including Alvand and HMS Richmond. Each model includes original, lite and detail meshes.",
         ],

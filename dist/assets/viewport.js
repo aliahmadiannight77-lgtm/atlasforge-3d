@@ -28,8 +28,8 @@ export function mount(stage, m, interactive, ar) {
             hauler: [24, 71],
             forge: [28, 73],
             echo: [28, 73],
-            reef: [34, 68],
-            abyss: [21, 70],
+            reef: [124, 68],
+            abyss: [111, 70],
             atlas: [42, 68],
             swift: [51, 65],
             osprey: [26, 72],
@@ -85,8 +85,11 @@ export function mount(stage, m, interactive, ar) {
       const image = document.createElement("img");
       image.src = m.poster;
       image.alt = m.name + " actual 3D render";
-      image.style.cssText = "width:100%;height:100%;object-fit:contain;display:block";
-      stage.replaceChildren(image);ready();status("Static render · Download GLB for 3D");
+      image.style.cssText =
+        "width:100%;height:100%;object-fit:contain;display:block";
+      stage.replaceChildren(image);
+      ready();
+      status("Static render · Download GLB for 3D");
       return true;
     }
     async function software() {
@@ -138,9 +141,11 @@ export function mount(stage, m, interactive, ar) {
             ? "-105deg 68deg 84%"
             : pose
               ? `${pose[0]}deg ${pose[1]}deg 100%`
-              : m.fleet ? "121deg 65deg 94%" : m.category === "naval"
-                ? "56deg 68deg 101%"
-                : "-134deg 62deg 91%";
+              : m.fleet
+                ? "121deg 65deg 94%"
+                : m.category === "naval"
+                  ? "56deg 68deg 101%"
+                  : "-134deg 62deg 91%";
       if (ar) {
         mv.setAttribute("ar", "");
         mv.setAttribute("ar-modes", "webxr scene-viewer quick-look");
@@ -174,7 +179,10 @@ export function mount(stage, m, interactive, ar) {
           if (!valid() || !mv.isConnected) return;
           ready();
           if (ar) ar.hidden = !mv.canActivateAR;
-          const stop = interactive && m.fleet ? fleetControls(mv, viewer, status, m.id==="atlas-ocean-gallery") : null;
+          const stop =
+            interactive && m.fleet
+              ? fleetControls(mv, viewer, status, m.id)
+              : null;
           const angles = viewer.querySelector("#angles");
           if (angles) {
             angles.hidden = false;
@@ -186,15 +194,36 @@ export function mount(stage, m, interactive, ar) {
               mv.fieldOfView = "35deg";
               mv.jumpCameraToGoal();
             }
-            angles.querySelector("#deck").onclick = () =>
-              closeup("20m 17m -20.8m", "-118deg 67deg 58m");
+            const lincoln = m.id === "atlas-ocean-gallery";
+            const ramp = ["queen-elizabeth", "kuznetsov"].includes(m.id);
+            const deck = () =>
+              lincoln
+                ? closeup("0m 16m -38m", "-28deg 67deg 91m")
+                : closeup(
+                    ramp ? "-5m 11m -46m" : "0m 11m -46m",
+                    "-28deg 68deg 68m",
+                  );
+            angles.querySelector("#deck").onclick = deck;
             angles.querySelector("#stern").onclick = () =>
-              closeup("0m -6m 133m", "2deg 109deg 50m");
+              lincoln
+                ? closeup("0m -6m 133m", "2deg 109deg 50m")
+                : closeup("0m -4m 90m", "5deg 110deg 36m");
+            const dusk = angles.querySelector("#runway");
+            dusk.onclick = () => {
+              const dim = dusk.getAttribute("aria-pressed") !== "true";
+              dusk.setAttribute("aria-pressed", String(dim));
+              mv.exposure = dim ? 0.26 : 1;
+              if (dim && mv.paused) deck();
+            };
           }
           status("Drag to rotate · Pinch or scroll to zoom");
           controls((i) => {
             if (i === 2) {
               stop?.();
+              mv.exposure = 1;
+              angles
+                ?.querySelector("#runway")
+                ?.setAttribute("aria-pressed", "false");
               mv.resetTurntableRotation();
               mv.cameraTarget = "auto auto auto";
               mv.cameraOrbit = orbit;

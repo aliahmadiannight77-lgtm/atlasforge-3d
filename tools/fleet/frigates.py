@@ -231,7 +231,7 @@ def register(out, catalog, index):
         m = dict(
             id=key,
             name=name,
-            version="0.1.0",
+            version="0.2.0",
             category="frigates",
             fleet=True,
             description=f"{name} · {num} · stylized frigate. Visual animation only.",
@@ -244,8 +244,12 @@ def register(out, catalog, index):
             raw, stats = build(
                 1, q, frigate=(key, name, "frigates", width, num, "Missile")
             )
+            from carrier import refit
+
+            raw, details = refit(raw, key)
+            stats.update(details)
             path = (
-                f"models/{key}/{key}-0.1.0.glb"
+                f"models/{key}/{key}-0.2.0.glb"
                 if mode == "original"
                 else f"variants/{mode}/{key}.glb"
             )

@@ -262,7 +262,8 @@ def build(i, q, *, frigate=None):
             if z < -90:
                 z += h * (0.48 if stealth else -0.44)
             if z > 75 and h < 0:
-                z += h * 1.2
+                # Lift the afterbody clear of the exposed shafts.
+                z -= (z - 75) * min(0.91, -0.178 * h)
             return x, z
 
         for low, high, col in [
@@ -301,32 +302,6 @@ def build(i, q, *, frigate=None):
                 if q > 1:
                     for j in (-0.8, 0.8):
                         pole(s * w * 0.72, 8.72, -42 + k * 22 + j, 0.52, 0.23, "carbon")
-    # Gold screws, shafts and rudders
-    n = 1 if sub or i >= 11 else 4 if i in (0, 6) else 2
-    for k in range(n):
-        x = (k - (n - 1) / 2) * (4 if n == 4 else 8)
-        y = -3.8
-        z = 97 if sub else 92 - abs(x) * 0.52
-        R("slate", (x, y, 74), (x, y, z), 0.6)
-        if not sub:
-            B("steel", x, y + 1, z + 4, 1, 7, 4, 0.64)
-        a.part("Screw" + str(k), x, y, z)
-        R("brass", (x, y, z - 1), (x, y, z + 1), 1, 0.38)
-        for j in range(7):
-            t = 2 * pi * j / 7
-
-            def blade(r, u, d):
-                return (x + r * cos(t + u), y + r * sin(t + u), z + d)
-
-            a.face(
-                "brass",
-                blade(0.38, 0, -0.32),
-                blade(2.45, 0.11, -0.3),
-                blade(2.9, 0.48, 0),
-                blade(2.34, 0.77, 0.43),
-                blade(0.45, 0.47, 0.24),
-            )
-        a.part()
     if frigate:
         from frigates import outfit
 

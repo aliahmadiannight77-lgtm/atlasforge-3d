@@ -1,6 +1,6 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.8 lists 240 preview artworks and 23 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.8.tgz` and run `npm install ./atlasforge-3d-0.2.8.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.9 lists 240 preview artworks and 23 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.9.tgz` and run `npm install ./atlasforge-3d-0.2.9.tgz`.
 
 ## Registry website
 The web interface provides a documentation sidebar, direct versioned Worker tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
@@ -71,3 +71,9 @@ The naval category now displays as Aircraft carriers. The existing ID stays vali
 ## Frigates (SDK 0.2.8)
 
 Use `listModels({ category: "frigates" })` for the six new exterior studies. The web viewer offers cruise, propeller, radar and visual launch animations.
+
+## Carrier studies (SDK 0.2.9)
+
+Open a carrier and select Propellers for the stern view, Spin props for motion, Dusk for reduced exposure, or Launch jet to follow one aircraft. Reduced motion keeps the wide angle. The downloadable models include the light meshes and animation clips. The follow camera and exposure controls belong to the registry viewer.
+
+All 22 vessels have independent screw animations in Cruise and Spin props. Run `python -B tools/fleet/test.py` for clip and hash checks. Use `blender -t 2 -b --python-exit-code 1 -P tools/fleet/check_screws.py -- --all-levels` to sample each blade sweep at 15 angles against nearby static surfaces. This checks the exterior artwork, excluding hub connections. It does not simulate engine performance or hydrodynamics.
