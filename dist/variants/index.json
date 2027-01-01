@@ -2110,5 +2110,149 @@
       "uvMapped": false,
       "uvCoverage": "partial"
     }
+  },
+  "alvand": {
+    "lite": {
+      "triangles": 19898,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/alvand.glb",
+      "sizeBytes": 2097980,
+      "sha256": "4714e718c501b063f911683da49f75175d030218af71932b1c942df9b1443139"
+    },
+    "detail": {
+      "triangles": 29046,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/alvand.glb",
+      "sizeBytes": 3266460,
+      "sha256": "c68c2fc1f6eb018673390c239f50462fa64e1a31b82aed783020917859afa509"
+    }
+  },
+  "richmond": {
+    "lite": {
+      "triangles": 29372,
+      "meshCount": 8,
+      "materialCount": 29,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/richmond.glb",
+      "sizeBytes": 2509572,
+      "sha256": "03875039703f0da0c43d6f7c6c24aced0882da86ae366d8234e1d37d5ea3eef5"
+    },
+    "detail": {
+      "triangles": 61008,
+      "meshCount": 8,
+      "materialCount": 29,
+      "textureCount": 9,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/richmond.glb",
+      "sizeBytes": 5096180,
+      "sha256": "6642a61869938d639506c323abe09eb8f10f7378bec12217aeae336abadd96ef"
+    }
+  },
+  "aquitaine": {
+    "lite": {
+      "triangles": 18618,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/aquitaine.glb",
+      "sizeBytes": 1935348,
+      "sha256": "d5ed3f659f034395931c4efe29bb27bb259b53597d352135bee59f784e735bb7"
+    },
+    "detail": {
+      "triangles": 27810,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/aquitaine.glb",
+      "sizeBytes": 3098028,
+      "sha256": "ad08eab5f7e4f5c8919a156a212a58d2046151251bb5a84931ba4c78bd841f90"
+    }
+  },
+  "sachsen": {
+    "lite": {
+      "triangles": 20514,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/sachsen.glb",
+      "sizeBytes": 2152900,
+      "sha256": "9e1bda756e25db88b1e573e6e61e916afed15a0c7ad0338d8425191aa862fd19"
+    },
+    "detail": {
+      "triangles": 28954,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/sachsen.glb",
+      "sizeBytes": 3259308,
+      "sha256": "886b73aeaf5334ad0bb3f62ed70d096843e083813b7c5a129095c019cbc67cd4"
+    }
+  },
+  "bergamini": {
+    "lite": {
+      "triangles": 16722,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/bergamini.glb",
+      "sizeBytes": 1740892,
+      "sha256": "9b423bd56aef547a6ba1b9aa76d35cc20a8aa146493bd9afe2224d2389cc50f7"
+    },
+    "detail": {
+      "triangles": 25102,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/bergamini.glb",
+      "sizeBytes": 2831072,
+      "sha256": "f3e76428ccaeaf9629c703487cbbfdc7d0afa09d2e7541c8f8181ec30cc831f7"
+    }
+  },
+  "huanggang": {
+    "lite": {
+      "triangles": 24870,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/lite/huanggang.glb",
+      "sizeBytes": 2575776,
+      "sha256": "e798e3b172ed0033d0b51a8ea031c1e7101848ee72eece4d3f239d7c7a13ab2e"
+    },
+    "detail": {
+      "triangles": 34934,
+      "meshCount": 5,
+      "materialCount": 14,
+      "textureCount": 2,
+      "uvMapped": false,
+      "uvCoverage": "partial",
+      "file": "variants/detail/huanggang.glb",
+      "sizeBytes": 3827244,
+      "sha256": "07f71a0106e27422a842eb1d9956fc7ab0fd66412d047c91f58fd957c973cc47"
+    }
   }
 }

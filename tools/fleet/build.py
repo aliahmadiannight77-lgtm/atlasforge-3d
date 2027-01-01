@@ -3,6 +3,7 @@
 import json, hashlib, struct
 from pathlib import Path
 from ships import specs, build
+from frigates import register
 from math import pi, sin, cos
 
 root = Path("dist")
@@ -18,7 +19,7 @@ def compact(o):
 
 catalog = read("dist/catalog.json")
 variants = read("dist/variants/index.json")
-catalog["version"] = "0.2.7"
+catalog["version"] = "0.2.8"
 naval = next(c for c in catalog["categories"] if c["id"] == "naval")
 naval.update(
     name="Aircraft carriers", description="Flight decks and carrier aviation studies."
@@ -185,6 +186,7 @@ for i, (key, name, cat, w, num, action) in enumerate(specs):
     (root / m["file"]).with_name("README.txt").write_text(
         f"{name}\n{m['description']}\n{m['attribution']}\n{m['licenseUrl']}\nSHA-256 {m['sha256']}\n"
     )
+register(root, catalog, variants)
 for base in ("sdk", "dist"):
     Path(base + "/catalog.json").write_text(
         json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"

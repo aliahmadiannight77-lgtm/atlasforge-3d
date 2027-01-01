@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "Frigates",
+          "Explore six animated frigates, including Alvand and HMS Richmond. Each model includes original, lite and detail meshes.",
+        ],
+        [
+          "0.2.7",
           "Fleet preview",
           "13 new ships, dedicated maritime categories and animated library previews including Lincoln 0.6.0.",
         ],

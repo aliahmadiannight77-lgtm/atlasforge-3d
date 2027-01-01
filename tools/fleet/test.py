@@ -3,15 +3,21 @@
 import json, struct, hashlib
 from pathlib import Path
 from ships import specs
+from frigates import studies
 
 root = Path("dist")
 catalog = json.loads((root / "catalog.json").read_text())
 variants = json.loads((root / "variants/index.json").read_text())
 models = {m["id"]: m for m in catalog["models"] if m.get("fleet")}
-assert len(models) == 14
-for key, _, category, _, _, action in specs + [
-    ("atlas-ocean-gallery", "", "naval", 0, "", "Jet")
-]:
+assert len(studies) == 6
+assert len(models) == 20
+frigates = [
+    (key, name, "frigates", width, num, "Missile")
+    for key, name, width, num, _ in studies
+]
+for key, _, category, _, _, action in (
+    specs + frigates + [("atlas-ocean-gallery", "", "naval", 0, "", "Jet")]
+):
     m = models[key]
     assert m["category"] == category
     for f in [m, *variants[key].values()]:
@@ -97,4 +103,4 @@ for key, _, category, _, _, action in specs + [
             if title == "Underway":
                 assert len(targets) == len(g["nodes"])
             assert targets
-print("14 vessels, 42 GLBs, category, hash, animation targets and keyframes passed")
+print("20 vessels, 60 GLBs, category, hash, animation targets and keyframes passed")

@@ -20,8 +20,8 @@ specs = [
 ]
 
 
-def build(i, q):
-    key, name, cat, w, num, action = specs[i]
+def build(i, q, *, frigate=None):
+    key, name, cat, w, num, action = frigate or specs[i]
     a = Model(q)
     trim = Outfit(a)
     B = a.box
@@ -54,6 +54,8 @@ def build(i, q):
                 "8": "abcdefg",
                 "9": "abfgcd",
                 "C": "afed",
+                "F": "afge",
+                "D": "bcdeg",
             }[ch]:
                 u, v, l, h = dict(
                     a=(0, -1, 1, 0.14),
@@ -325,6 +327,11 @@ def build(i, q):
                 blade(0.45, 0.47, 0.24),
             )
         a.part()
+    if frigate:
+        from frigates import outfit
+
+        outfit(a, key, w, trim, mast, bridge, funnel, ring)
+        return a.glb(action)
     trim.details(i, w)
     if sub:
         return a.glb(action)

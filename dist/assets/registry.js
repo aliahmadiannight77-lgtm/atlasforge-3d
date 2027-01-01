@@ -101,6 +101,7 @@ const types = {
   helicopters: "rotor",
   aircraft: "plane",
   naval: "ship",
+  frigates: "ship",
   destroyers: "ship", cruisers: "ship", "drone-carriers": "ship", "support-ships": "ship",
   armor: "shield",
   vehicles: "truck",

@@ -1,11 +1,11 @@
-# AtlasForge 3D SDK v0.2.7
+# AtlasForge 3D SDK v0.2.8
 
-A lightweight index of original, visual-only game assets. The catalog includes 234 artworks across 22 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
+A lightweight index of original, visual-only game assets. The catalog includes 240 artworks across 23 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
 
 Install from the direct package archive:
 
 ```bash
-npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.2.7.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.2.8.tgz
 ```
 
 ```js
@@ -52,3 +52,7 @@ For Godot, import the GLB as a scene, enable animation import, and use the gener
 ## Fleet preview (SDK 0.2.7)
 
 The naval category now displays as Aircraft carriers. The existing ID stays valid. Filter by destroyers, cruisers, support-ships, drone-carriers or submarines for the other fleet studies. Models with the fleet flag include glTF motion clips. All motion and scale are illustrative. No operational behavior is modeled.
+
+## Frigates (SDK 0.2.8)
+
+Use `listModels({ category: "frigates" })` for the six new exterior studies. The web viewer offers cruise, propeller, radar and visual launch animations.
