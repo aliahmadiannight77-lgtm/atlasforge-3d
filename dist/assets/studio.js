@@ -1,3 +1,4 @@
+import { isVessel } from "./fleet.js";
 import { extent } from "./region.js";
 import { arcade, attachment, soundEffects } from "./arcade.js";
 import { createWorld, mapPanel } from "./world.js";
@@ -189,7 +190,7 @@ export function studio(page, models, requested, read, save) {
     },
     camera,
   );
-  const afloat = (a) => a.id === carrier && !ground(a.x, a.z);
+  const afloat = (a) => isVessel(byId(a.id)) && !ground(a.x, a.z);
   const atlas = createWorld(
     scene,
     $,
@@ -562,7 +563,7 @@ export function studio(page, models, requested, read, save) {
       const size =
         m.id === carrier
           ? 56
-          : { reef: 11, abyss: 19, "f35-visual": 10, osprey: 11, atlas: 16 }[
+          : m.fleet ? (m.category === "naval" ? 52 : m.category === "submarines" ? 22 : 31) : { reef: 11, abyss: 19, "f35-visual": 10, osprey: 11, atlas: 16 }[
               m.id
             ] || 12;
       const unit = size / Math.max(dim.x, dim.y, dim.z);
@@ -588,7 +589,7 @@ export function studio(page, models, requested, read, save) {
               detail: !!n.geometry.attributes.uv,
             });
         }
-        if (/^(Screw|rotorZ|wheelY|propX|tailY)/.test(n.name)) parts.push(n);
+        if (/^(Scanner|Screw|rotorZ|wheelY|propX|tailY)/.test(n.name)) parts.push(n);
       });
       const a = {
         group,
@@ -651,9 +652,7 @@ export function studio(page, models, requested, read, save) {
 
     if (!p) {
       p = controls.target.clone();
-      const ship = ["naval", "submarines", "patrol-vessels"].includes(
-        byId(id).category,
-      );
+      const ship = isVessel(byId(id));
       if (ship && ground(p.x, p.z) > 0) {
         p.set(-199, 0, -227);
         controls.target.copy(p);
@@ -969,7 +968,7 @@ export function studio(page, models, requested, read, save) {
     camera.lookAt(controls.target);
     env.tick(
       elapsed,
-      items.find((a) => a.id === carrier),
+      active && afloat(active) ? active : items.find(afloat),
       active,
       camera,
       controls.target,
@@ -985,6 +984,7 @@ export function studio(page, models, requested, read, save) {
         const angle = a.anim === "Mechanical" ? elapsed : 0;
         if (part.name.startsWith("Screw"))
           part.rotation.z = angle * (part.position.x < 0 ? -3 : 3);
+        else if (part.name === "Scanner") part.rotation.y = angle * 2;
         else if (part.name.startsWith("rotor")) part.rotation.y = angle * 8;
         else if (part.name.startsWith("prop")) part.rotation.x = angle * 11;
         else
@@ -1045,9 +1045,7 @@ export function studio(page, models, requested, read, save) {
   apply();
   reset();
   if (one) {
-    const water = ["naval", "submarines", "patrol-vessels"].includes(
-      one.category,
-    );
+    const water = isVessel(one);
     add({
       id: one.id,
       x: water ? -212 : one.tracked ? 84 : 36,

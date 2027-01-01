@@ -1,3 +1,4 @@
+import { fleetControls } from "./fleet.js";
 let webgl;
 function supportsGL() {
   if (webgl === undefined) {
@@ -137,7 +138,7 @@ export function mount(stage, m, interactive, ar) {
             ? "-105deg 68deg 84%"
             : pose
               ? `${pose[0]}deg ${pose[1]}deg 100%`
-              : m.category === "naval"
+              : m.fleet ? "121deg 65deg 94%" : m.category === "naval"
                 ? "56deg 68deg 101%"
                 : "-134deg 62deg 91%";
       if (ar) {
@@ -173,11 +174,13 @@ export function mount(stage, m, interactive, ar) {
           if (!valid() || !mv.isConnected) return;
           ready();
           if (ar) ar.hidden = !mv.canActivateAR;
+          const stop = interactive && m.fleet ? fleetControls(mv, viewer, status, m.id==="atlas-ocean-gallery") : null;
           const angles = viewer.querySelector("#angles");
           if (angles) {
             angles.hidden = false;
             mv.minCameraOrbit = "auto auto 3%";
             function closeup(target, orbit) {
+              stop?.();
               mv.cameraTarget = target;
               mv.cameraOrbit = orbit;
               mv.fieldOfView = "35deg";
@@ -191,6 +194,7 @@ export function mount(stage, m, interactive, ar) {
           status("Drag to rotate · Pinch or scroll to zoom");
           controls((i) => {
             if (i === 2) {
+              stop?.();
               mv.resetTurntableRotation();
               mv.cameraTarget = "auto auto auto";
               mv.cameraOrbit = orbit;

@@ -1,6 +1,6 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.6 lists 221 preview artworks and 18 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.6.tgz` and run `npm install ./atlasforge-3d-0.2.6.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.2.7 lists 234 preview artworks and 22 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.2.7.tgz` and run `npm install ./atlasforge-3d-0.2.7.tgz`.
 
 ## Registry website
 The web interface provides a documentation sidebar, direct versioned Worker tarball installation, asset-category pages, and a lazy-loading GLB viewer. Vendored @google/model-viewer 4.4.0 is included with its Apache 2.0 license. Unsupported WebGL browsers fall back to basic untextured software mesh preview or a download option. No calibration/test asset is shipped.
@@ -63,3 +63,7 @@ For Godot, import the GLB as a scene, enable animation import, and use the gener
 ### Artwork finish update
 
 The 101 new decorative aerial assets now use 512 px base-color textures with subtle pigment variation and a separate varnish roughness map; their static visual geometry is unchanged.
+
+## Fleet preview (SDK 0.2.7)
+
+The naval category now displays as Aircraft carriers. The existing ID stays valid. Filter by destroyers, cruisers, support-ships, drone-carriers or submarines for the other fleet studies. Models with the fleet flag include glTF motion clips. All motion and scale are illustrative. No operational behavior is modeled.

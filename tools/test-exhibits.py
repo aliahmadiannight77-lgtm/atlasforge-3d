@@ -11,7 +11,7 @@ assert source == (dist / "catalog.json").read_bytes()
 models = json.loads(source)["models"]
 by_id = {m["id"]: m for m in models}
 assert len(by_id) == len(models)
-assert len({m["category"] for m in models}) == 17
+assert {m["category"] for m in models} == {c["id"] for c in json.loads(source)["categories"]}
 for key, count in [("aircraft", 9), ("display-props", 39)]:
     group = [m for m in models if m.get("exhibit") and m["category"] == key]
     assert len(group) == len(set(m["sha256"] for m in group)) == count
@@ -43,7 +43,7 @@ assert len(set(parking)) == len(parking) == 24
 assert sum(x > 0 for x, y, angle in parking) == 16
 for model in [by_id[key], *variants.values()]:
     ship, payload = glb(model["file"])
-    assert payload.endswith(binary)
+    assert binary in payload  # animation tracks follow the aircraft data
     deck = ship["nodes"]
     assert len([n for n in deck if n["name"].startswith("Screw")]) == 4
     indices = []

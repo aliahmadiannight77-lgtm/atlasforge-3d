@@ -50,6 +50,11 @@ export function docs(path, v, models) {
       [
         [
           v,
+          "Fleet preview",
+          "13 new ships, dedicated maritime categories and animated library previews including Lincoln 0.6.0.",
+        ],
+        [
+          "0.2.1",
           "Lincoln flight deck",
           "Lincoln 0.5.0 restores all 24 parking positions with the original Kestrel 07 R3 artwork.",
         ],
