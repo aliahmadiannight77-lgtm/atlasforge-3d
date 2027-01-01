@@ -1,0 +1,1 @@
+Visual-only draft, ID 1224. Added nonfunctional ornamental windows, ladders, rails and abstract roof ornament. Original artwork nodes and animation clips remain intact; no weapon control, firing, mechanics, operational simulation or real radar features. Attribution retained. Not published.

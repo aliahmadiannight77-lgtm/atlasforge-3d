@@ -1,11 +1,11 @@
-# AtlasForge 3D SDK v0.3.1
+# AtlasForge 3D SDK v0.3.2
 
 A lightweight index of original, visual-only game assets. The catalog includes 248 artworks across 23 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
 
 Install from the direct package archive:
 
 ```bash
-npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.3.1.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.3.2.tgz
 ```
 
 ```js
@@ -62,3 +62,7 @@ Use `listModels({ category: "frigates" })` for the six new exterior studies. The
 ## Carrier studies (SDK 0.2.9)
 
 Open a carrier and select Propellers for the stern view, Spin props for motion, Dusk for reduced exposure, or Launch jet to follow one aircraft. Reduced motion keeps the wide angle. The downloadable models include the light meshes and animation clips. The follow camera and exposure controls belong to the registry viewer.
+
+## Cosmetic artwork update (SDK 0.3.2)
+
+Model ID 1224 has revised artistic paint textures and decorative windows, ladder strips, railings, and a fictional roof ornament. Nonfunctional exterior artwork only. All other assets and permanent model identifiers are unchanged.

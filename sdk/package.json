@@ -1,1 +1,1 @@
-{"name":"atlasforge-3d","version":"0.3.1","description":"Catalog SDK for visual-only 3D game assets","type":"module","exports":"./index.js","files":["index.js","catalog.json","README.md","model-identifiers.json"],"sideEffects":false,"license":"UNLICENSED"}
+{"name":"atlasforge-3d","version":"0.3.2","description":"Catalog SDK for visual-only 3D game assets","type":"module","exports":"./index.js","files":["index.js","catalog.json","README.md","model-identifiers.json"],"sideEffects":false,"license":"UNLICENSED"}
