@@ -246,5 +246,14 @@
   "citadel-sky": 1245,
   "halo-array": 1246,
   "beacon-arc": 1247,
-  "orion-panel": 1248
+  "orion-panel": 1248,
+  "meridian-horizon": 1249,
+  "aurora-freight": 1250,
+  "aurora-gas-carrier": 1251,
+  "meridian-bulk": 1252,
+  "aurora-ro-ro": 1253,
+  "solstice-voyager": 1254,
+  "atlas-heavy-lift": 1255,
+  "harbor-link": 1256,
+  "prism-harbor-tug": 1257
 }

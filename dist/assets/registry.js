@@ -108,6 +108,7 @@ const types = {
   cruisers: "ship",
   "drone-carriers": "ship",
   "support-ships": "ship",
+  "commercial-ships": "ship",
   armor: "shield",
   vehicles: "truck",
   facilities: "building",
@@ -367,6 +368,14 @@ function boot({ version, models, categories }) {
       Meshes: m.meshCount,
       Materials: m.materialCount,
       Textures: m.textureCount,
+      ...(m.visualDimensionsUnits
+        ? {
+            "Art length (units)": m.visualDimensionsUnits.length,
+            "Art width (units)": m.visualDimensionsUnits.width,
+            "Art height (units)": m.visualDimensionsUnits.height,
+            "Scale relative to carrier": m.visualDimensionsUnits.carrierRatio + "%",
+          }
+        : {}),
       ...(m.visualDimensionsMeters
         ? m.visualDimensionsMeters.width != null
           ? {

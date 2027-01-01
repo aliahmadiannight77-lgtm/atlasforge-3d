@@ -19,6 +19,7 @@ export const domains = [
       "patrol-vessels",
       "submarines",
       "support-ships",
+      "commercial-ships",
     ],
   ],
   [
