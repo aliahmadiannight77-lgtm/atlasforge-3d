@@ -1,11 +1,11 @@
-# AtlasForge 3D SDK v0.3.3
+# AtlasForge 3D SDK v0.3.4
 
 A lightweight index of original, visual-only game assets. The catalog includes 257 artworks across 24 collections with verified mesh/material metadata and separate CC BY 4.0 art licenses.
 
 Install from the direct package archive:
 
 ```bash
-npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.3.3.tgz
+npm install https://raw.githubusercontent.com/aliahmadiannight77-lgtm/atlasforge-3d/main/dist/downloads/atlasforge-3d-0.3.4.tgz
 ```
 
 ```js
@@ -71,3 +71,8 @@ Model ID 1224 has revised artistic paint textures and decorative windows, ladder
 ## Commercial ships (SDK 0.3.3)
 
 Browse nine original civilian surface-vessel art assets with `listModels({category: "commercial-ships"})`. Artistic dimensions are scene units relative to the existing carrier art. Models are static exteriors under CC BY 4.0. Prior IDs remain stable.
+
+
+## Commercial ship visual refinement (SDK 0.3.4)
+
+IDs 1254, 1256 and 1257 reference upgraded v0.2.0 static visual exteriors. Original v0.1.0 GLBs remain accessible through their original URLs. All identifiers, license terms and scene scale remain stable.

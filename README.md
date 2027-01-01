@@ -1,6 +1,6 @@
 # AtlasForge 3D
 
-A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.3.3 lists 257 preview artworks and 24 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.3.3.tgz` and run `npm install ./atlasforge-3d-0.3.3.tgz`.
+A buildless static website and independent JavaScript catalog SDK for nonfunctional 3D game art. SDK 0.3.4 lists 257 preview artworks and 24 collections. Edit `sdk/catalog.json` and regenerate `dist/catalog.json` and the npm tarball with `npm pack --pack-destination <absolute-dist-downloads-path>` when new assets are approved; publish only original or authorized visual content with a license. Website entry point: `dist/index.html`. Package installation: download `dist/downloads/atlasforge-3d-0.3.4.tgz` and run `npm install ./atlasforge-3d-0.3.4.tgz`.
 
 ## Permanent model identifiers
 Each catalog record has a unique numeric `numericId`, starting at 1001. Search by number (including Persian numerals), open `#asset/1001`, or use the SDK. Existing slugs remain compatible. When adding new models, run `python tools/assign-model-ids.py --version <version>` before packing the SDK. Keep the ledger in `sdk/model-identifiers.json` even when a model is retired; its number must never be reassigned.
@@ -92,3 +92,8 @@ Model ID 1224 has revised artistic paint textures and decorative windows, ladder
 ## Commercial ships (SDK 0.3.3)
 
 New original fictional civilian exterior artwork: an oil tanker, a container carrier, a gas carrier, a dry bulk carrier, a Ro-Ro vehicle carrier, a cruise ship, a heavy lift cargo ship, a passenger and vehicle ferry, and a harbor tug. Browse the Commercial ships category in Naval or use `listModels({ category: "commercial-ships" })`. Large merchant vessels are approximately 46–63% of the existing carrier artwork length, and the ferry and harbor tug are intentionally smaller. Dimensions use artistic scene units rather than real-world specifications. All assets are CC BY 4.0 and include reproducible source scripts; no operational machinery or engineering plans are provided. Existing IDs and models are unchanged.
+
+
+## Commercial ship visual refinement (SDK 0.3.4)
+
+Solstice Voyager (1254), Harbor Link (1256), and Prism Harbor (1257) have new v0.2.0 visual exteriors with upgraded detail, forms and materials. The original GLBs, posters, all permanent IDs and other models remain unchanged. Artistic scene-unit scale is preserved.
