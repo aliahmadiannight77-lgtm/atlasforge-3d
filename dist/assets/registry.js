@@ -111,6 +111,7 @@ const types = {
   "commercial-ships": "ship",
   armor: "shield",
   vehicles: "truck",
+  "civilian-vehicles": "car",
   facilities: "building",
   "launch-props": "layers",
   "display-props": "rocket",
@@ -373,7 +374,7 @@ function boot({ version, models, categories }) {
             "Art length (units)": m.visualDimensionsUnits.length,
             "Art width (units)": m.visualDimensionsUnits.width,
             "Art height (units)": m.visualDimensionsUnits.height,
-            "Scale relative to carrier": m.visualDimensionsUnits.carrierRatio + "%",
+            ...(m.visualDimensionsUnits.carrierRatio != null ? { "Scale relative to carrier": m.visualDimensionsUnits.carrierRatio + "%" } : {}),
           }
         : {}),
       ...(m.visualDimensionsMeters

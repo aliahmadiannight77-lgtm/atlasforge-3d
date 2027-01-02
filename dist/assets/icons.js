@@ -54,6 +54,7 @@ const glyphs = {
   ship: '<path d="M4 14h16l-3 6H7l-3-6Zm3 0V8h10v6m-5-6V3m-6 19h12"/>',
   shield:
     '<path d="m12 3 8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M8 12h8"/>',
+  car: '<path d="M3 13l2.5-6h13L21 13v6h-3v-2H6v2H3Zm0 0h18M7 14h2m6 0h2M6 10h12"/>',
   truck:
     '<path d="M2 5h12v12H2zM14 10h4l4 4v3h-8"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',
   building:

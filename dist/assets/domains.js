@@ -26,7 +26,7 @@ export const domains = [
     "land",
     "Ground",
     "truck",
-    ["armor", "vehicles", "engineering-vehicles", "soldiers"],
+    ["armor", "vehicles", "civilian-vehicles", "engineering-vehicles", "soldiers"],
   ],
   [
     "defense",
